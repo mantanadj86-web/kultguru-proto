@@ -425,29 +425,139 @@
     });
   }
 
-  // 2. Interactive Hero Stage Spotlight + Magnetic Buttons
+  // 2. Interactive Hero Stage Spotlight (mouse + touch + auto-sweep dust canvas) + Swipeable Premiere Card
   const heroStage = document.getElementById('heroStage');
   const heroSat = document.getElementById('heroSatellite');
+  const heroBgImg = document.getElementById('heroBgImg');
 
   if (!reducedMotion && heroStage) {
-    heroStage.addEventListener('mousemove', (e) => {
+    const updateSpot = (clientX, clientY, allowTilt) => {
       const r = heroStage.getBoundingClientRect();
-      const relX = e.clientX - r.left;
-      const relY = e.clientY - r.top;
-      const x = (relX / r.width) * 100;
-      const y = (relY / r.height) * 100;
+      const relX = clientX - r.left;
+      const relY = clientY - r.top;
+      const x = Math.max(0, Math.min(100, (relX / r.width) * 100));
+      const y = Math.max(0, Math.min(100, (relY / r.height) * 100));
       heroStage.style.setProperty('--mx', `${x.toFixed(1)}%`);
       heroStage.style.setProperty('--my', `${y.toFixed(1)}%`);
-      if (heroSat && window.innerWidth > 1080) {
+      if (allowTilt && heroSat && window.innerWidth > 1080) {
         const dx = (relX / r.width - 0.5) * 12;
         const dy = (relY / r.height - 0.5) * 10;
         heroSat.style.transform = `perspective(900px) rotateY(${dx * 0.6}deg) rotateX(${-dy * 0.6}deg) translate3d(${dx * 0.35}px, ${dy * 0.35}px, 0)`;
       }
-    });
+    };
+    heroStage.addEventListener('mousemove', (e) => updateSpot(e.clientX, e.clientY, true));
+    heroStage.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) updateSpot(e.touches[0].clientX, e.touches[0].clientY, false);
+    }, { passive: true });
     heroStage.addEventListener('mouseleave', () => {
       if (heroSat) heroSat.style.transform = '';
     });
   }
+
+  // Live Hero Canvas: auto-sweeping chandelier spotlight + golden floating dust (alive on mobile & desktop!)
+  (function initHeroCanvas() {
+    const canvas = document.getElementById('heroDustCanvas');
+    if (!canvas || reducedMotion) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0;
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      w = canvas.width = Math.max(1, Math.round(r.width));
+      h = canvas.height = Math.max(1, Math.round(r.height));
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const motes = Array.from({ length: 32 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.8 + Math.random() * 2.0,
+      vx: (Math.random() - 0.5) * 0.00022,
+      vy: 0.0001 + Math.random() * 0.00022,
+      ph: Math.random() * Math.PI * 2,
+    }));
+
+    const draw = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      const sec = t * 0.001;
+
+      // Sweeping golden spotlight from upper chandelier
+      const sx = w * (0.5 + 0.22 * Math.sin(sec * 0.55));
+      const sy = h * (0.18 + 0.08 * Math.cos(sec * 0.42));
+      const g = ctx.createRadialGradient(sx, sy, 8, sx, sy + h * 0.16, Math.max(w, h) * 0.46);
+      g.addColorStop(0, 'rgba(245, 222, 168, 0.24)');
+      g.addColorStop(0.45, 'rgba(207, 164, 84, 0.09)');
+      g.addColorStop(1, 'rgba(207, 164, 84, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      for (const m of motes) {
+        m.x += m.vx; m.y += m.vy;
+        if (m.y > 1.04) m.y = -0.04;
+        if (m.x < -0.04) m.x = 1.04;
+        if (m.x > 1.04) m.x = -0.04;
+        const a = 0.2 + 0.42 * (0.5 + 0.5 * Math.sin(sec * 2.2 + m.ph));
+        ctx.beginPath();
+        ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245, 222, 168, ${a.toFixed(2)})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  })();
+
+  // Interactive Swipeable Premiere Carousel in Hero
+  (function initHeroCarousel() {
+    const slides = [
+      { id: 'ev-mariinsky-swan', tag: 'Премьера недели · VIP', title: '«Лебединое озеро»', meta: 'Мариинский театр · 6 декабря, 19:00', label: 'Партер и ложи от', price: '58\u00A0000\u00A0₽', cta: 'Выбрать места' },
+      { id: 'ev-liteiny-drama', tag: 'Клубная квота · −80%', title: '«Вишнёвый сад»', meta: 'Театр «На Литейном» · 2 декабря, 19:00', label: 'Для участников клуба', price: '350\u00A0₽', cta: 'Забронировать' },
+      { id: 'ev-prolog-sergeev', tag: 'Авторский лекторий', title: '«Пролог»: Балет', meta: 'Встреча с Александром Сергеевым · 5 дек', label: 'Участие в зале', price: '750\u00A0₽', cta: 'Купить билет' },
+    ];
+    let cur = 0;
+    const bodyEl = document.getElementById('hsBody');
+    const dotsEl = document.getElementById('hsDots');
+    const ctaEl = document.getElementById('hsCta');
+    if (!bodyEl || !dotsEl || !ctaEl) return;
+
+    const renderDots = () => {
+      dotsEl.innerHTML = slides.map((_, i) => `<button type="button" class="hs-dot ${i === cur ? 'is-active' : ''}" data-hs-dot="${i}" aria-label="Слайд ${i + 1}"></button>`).join('');
+      dotsEl.querySelectorAll('.hs-dot').forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.hsDot))));
+    };
+
+    const go = (next) => {
+      cur = (next + slides.length) % slides.length;
+      const s = slides[cur];
+      bodyEl.classList.add('is-switching');
+      setTimeout(() => {
+        document.getElementById('hsTag').textContent = s.tag;
+        document.getElementById('hsTitle').textContent = s.title;
+        document.getElementById('hsMeta').textContent = s.meta;
+        document.getElementById('hsPriceLabel').textContent = s.label;
+        document.getElementById('hsPrice').textContent = s.price;
+        ctaEl.textContent = s.cta;
+        ctaEl.dataset.eventOpen = s.id;
+        renderDots();
+        bodyEl.classList.remove('is-switching');
+      }, 170);
+    };
+
+    document.getElementById('hsPrev').addEventListener('click', () => go(cur - 1));
+    document.getElementById('hsNext').addEventListener('click', () => go(cur + 1));
+
+    // Touch swipe on the premiere card
+    let sx = 0;
+    if (heroSat) {
+      heroSat.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      heroSat.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 36) go(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+
+    renderDots();
+    if (!reducedMotion) setInterval(() => go(cur + 1), 6000);
+  })();
 
   if (!reducedMotion) {
     document.querySelectorAll('.magnetic').forEach((btn) => {
@@ -470,6 +580,9 @@
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (max > 0) progressBar.style.width = `${Math.min(100, (sc / max) * 100)}%`;
     siteHeader.classList.toggle('is-scrolled', sc > 24);
+    if (heroBgImg && !reducedMotion && sc < 900) {
+      heroBgImg.style.transform = `scale(1.04) translateY(${(sc * 0.14).toFixed(1)}px)`;
+    }
     if (vipImg && !reducedMotion) {
       const r = vipImg.getBoundingClientRect();
       if (r.top < window.innerHeight && r.bottom > 0) {

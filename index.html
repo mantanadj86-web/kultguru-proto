@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
 
@@ -105,8 +105,9 @@
       <div class="container">
         <div class="hero__stage" id="heroStage">
           <div class="hero__bg">
-            <img src="assets/hero-theater.jpg" alt="Императорский зрительный зал Санкт-Петербурга" />
+            <img src="assets/hero-theater.jpg" id="heroBgImg" alt="Императорский зрительный зал Санкт-Петербурга" />
           </div>
+          <canvas id="heroDustCanvas" class="hero-dust-canvas" aria-hidden="true"></canvas>
 
           <div class="hero__content">
             <div>
@@ -154,17 +155,23 @@
           <div class="hero__right">
             <div class="stage-spotlight-card" id="heroSatellite">
               <div class="spotlight-card__top">
-                <span class="live-dot">Премьера недели · VIP</span>
-                <span class="pill-tag pill-tag--vip tnum">6+</span>
+                <span class="live-dot" id="hsTag">Премьера недели · VIP</span>
+                <div class="hs-nav">
+                  <button type="button" class="hs-arrow" id="hsPrev" aria-label="Предыдущее событие">‹</button>
+                  <span class="hs-dots" id="hsDots"></span>
+                  <button type="button" class="hs-arrow" id="hsNext" aria-label="Следующее событие">›</button>
+                </div>
               </div>
-              <h2 class="spotlight-card__title">«Лебединое озеро»</h2>
-              <div class="spotlight-card__meta">Мариинский театр · Историческая сцена · 6 декабря, 19:00</div>
+              <div class="hs-body" id="hsBody">
+                <h2 class="spotlight-card__title" id="hsTitle">«Лебединое озеро»</h2>
+                <div class="spotlight-card__meta" id="hsMeta">Мариинский театр · Историческая сцена · 6 декабря, 19:00</div>
+              </div>
               <div class="spotlight-card__foot">
                 <div>
-                  <span style="font-size:11px;color:var(--ink-on-dark-muted);display:block;">Партер и ложи от</span>
-                  <strong class="tnum" style="font-size:22px;color:var(--gold-light);">58 000 ₽</strong>
+                  <span id="hsPriceLabel" style="font-size:11px;color:var(--ink-on-dark-muted);display:block;">Партер и ложи от</span>
+                  <strong class="tnum" id="hsPrice" style="font-size:22px;color:var(--gold-light);">58 000 ₽</strong>
                 </div>
-                <button type="button" class="btn btn--gold btn--sm magnetic" data-event-open="ev-mariinsky-swan">Выбрать места</button>
+                <button type="button" class="btn btn--gold btn--sm magnetic" id="hsCta" data-event-open="ev-mariinsky-swan">Выбрать места</button>
               </div>
             </div>
           </div>
@@ -689,6 +696,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
