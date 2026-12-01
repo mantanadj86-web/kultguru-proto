@@ -408,8 +408,13 @@
     <section class="vip-band" id="vip-ballet" data-reveal>
       <div class="container">
         <div class="vip-grid">
-          <div class="vip-media">
+          <div class="vip-media" id="vipStageMedia">
             <img src="assets/ballet-vip.jpg" id="vipParallaxImg" alt="Классический балет в Санкт-Петербурге" />
+            <video id="vipBalletVideo" class="vip-video" autoplay muted loop playsinline poster="assets/ballet-vip.jpg" aria-hidden="true">
+              <source src="assets/ballet-vip.mp4" type="video/mp4" />
+            </video>
+            <canvas id="vipDustCanvas" class="vip-dust-canvas" aria-hidden="true"></canvas>
+            <div class="vip-spotlight-sweep" aria-hidden="true"></div>
           </div>
           <div>
             <span class="world-badge world-badge--gold">Премиум-консьерж · Чек от 50 000 ₽</span>

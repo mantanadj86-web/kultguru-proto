@@ -1094,6 +1094,53 @@
   }, { threshold: 0.04 });
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
+  // VIP Stage: live golden dust motes in spotlight + automatic seamless video playback if assets/ballet-vip.mp4 exists
+  function initVipStageFx() {
+    const video = document.getElementById('vipBalletVideo');
+    if (video) {
+      video.addEventListener('playing', () => video.classList.add('is-playing'));
+      video.addEventListener('error', () => { video.style.display = 'none'; });
+    }
+    const canvas = document.getElementById('vipDustCanvas');
+    if (!canvas || reducedMotion) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0;
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      w = canvas.width = Math.max(1, Math.round(r.width));
+      h = canvas.height = Math.max(1, Math.round(r.height));
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const motes = Array.from({ length: 34 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.9 + Math.random() * 2.1,
+      vx: -0.00018 - Math.random() * 0.00025,
+      vy: 0.00014 + Math.random() * 0.00028,
+      a: 0.2 + Math.random() * 0.55,
+      phase: Math.random() * Math.PI * 2,
+    }));
+
+    const draw = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      for (const m of motes) {
+        m.x += m.vx;
+        m.y += m.vy;
+        if (m.x < -0.05) m.x = 1.05;
+        if (m.y > 1.05) m.y = -0.05;
+        const flicker = 0.65 + 0.35 * Math.sin(t * 0.002 + m.phase);
+        ctx.beginPath();
+        ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(235, 208, 148, ${(m.a * flicker).toFixed(2)})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+
   // Boot
   renderHallDetail();
   renderDateStrip();
@@ -1106,4 +1153,5 @@
   setTimeout(moveCatSlider, 60);
   revealPassed();
   initEntrance();
+  initVipStageFx();
 })();
