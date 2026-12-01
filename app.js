@@ -369,22 +369,160 @@
   const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n) + '\u00A0₽';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Velvet Curtain Entrance & Count-up Hero Numbers
+  // 1. True Italian Theatrical Velvet Curtain on Canvas (draped folds, gold fringe, swag lift)
   function initEntrance() {
     const curtain = document.getElementById('curtain');
+    const canvas = document.getElementById('curtainCanvas');
     const stage = document.getElementById('heroStage');
-    if (reducedMotion) {
-      curtain.classList.add('is-gone');
+    if (reducedMotion || !canvas) {
+      if (curtain) curtain.classList.add('is-gone');
       stage.classList.add('is-ready');
       runCounters();
       return;
     }
-    setTimeout(() => {
-      curtain.classList.add('is-open');
-      stage.classList.add('is-ready');
-      runCounters();
-    }, 1500);
-    setTimeout(() => curtain.classList.add('is-gone'), 3450);
+
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    const FOLDS = 14;
+    const HOLD_MS = 1400;
+    const OPEN_MS = 2150;
+    const t0 = performance.now();
+    let heroTriggered = false;
+
+    const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+    function drawCurtainSide(side, p, timeSec) {
+      // side: -1 = left, +1 = right
+      const halfW = W / 2;
+      const anchorX = side < 0 ? 0 : W;
+      // Italian swag curve: inner bottom corner lifts upward & outward toward upper wing
+      const pullX = p * halfW * 1.12;
+      const pullY = Math.pow(p, 0.85) * H * 0.78;
+      const topSlide = Math.max(0, (p - 0.18) / 0.82) * halfW * 0.85;
+
+      const innerTopX = halfW + side * topSlide;
+      const innerBotX = halfW + side * pullX;
+      const innerBotY = H - pullY;
+
+      // Build outer & draped bottom path for clipping
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(anchorX, 0);
+      ctx.lineTo(innerTopX, 0);
+      // Inner edge curves gracefully outward like heavy velvet tied by a drawcord
+      const midX = (innerTopX + innerBotX) / 2 + side * (Math.sin(p * Math.PI) * halfW * 0.16);
+      const midY = innerBotY * 0.56;
+      ctx.quadraticCurveTo(midX, midY, innerBotX, innerBotY);
+      // Bottom draped swag curve to outer wall
+      const outerBotY = H - Math.max(0, (p - 0.45) / 0.55) * H * 0.25;
+      const swagCtrlX = (anchorX + innerBotX) / 2;
+      const swagCtrlY = Math.max(innerBotY, outerBotY) + Math.sin(p * Math.PI) * 54;
+      ctx.quadraticCurveTo(swagCtrlX, swagCtrlY, anchorX, outerBotY);
+      ctx.closePath();
+
+      // Deep imperial crimson velvet base
+      const baseGrad = ctx.createLinearGradient(0, 0, 0, H);
+      baseGrad.addColorStop(0, '#3D0712');
+      baseGrad.addColorStop(0.5, '#780F24');
+      baseGrad.addColorStop(1, '#2B040C');
+      ctx.fillStyle = baseGrad;
+      ctx.fill();
+      ctx.clip();
+
+      // Volumetric vertical folds that compress & ripple as curtain draws
+      const span = Math.max(40, Math.abs(innerTopX - anchorX));
+      const foldW = span / FOLDS;
+      for (let i = 0; i < FOLDS; i++) {
+        const wave = Math.sin(timeSec * 2.4 + i * 0.9) * (3 + p * 8);
+        const fx = side < 0 ? anchorX + i * foldW + wave : anchorX - (i + 1) * foldW + wave;
+        const g = ctx.createLinearGradient(fx, 0, fx + foldW, 0);
+        g.addColorStop(0, 'rgba(15, 2, 5, 0.58)');
+        g.addColorStop(0.32, 'rgba(165, 28, 52, 0.28)');
+        g.addColorStop(0.52, 'rgba(235, 208, 148, 0.14)');
+        g.addColorStop(0.75, 'rgba(95, 10, 26, 0.22)');
+        g.addColorStop(1, 'rgba(10, 1, 4, 0.62)');
+        ctx.fillStyle = g;
+        ctx.fillRect(fx, 0, foldW + 1, H + 80);
+      }
+      ctx.restore();
+
+      // Gold braided trim along the curved inner & bottom edge
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(innerTopX, 0);
+      ctx.quadraticCurveTo(midX, midY, innerBotX, innerBotY);
+      ctx.quadraticCurveTo(swagCtrlX, swagCtrlY, anchorX, outerBotY);
+      ctx.strokeStyle = 'rgba(235, 208, 148, 0.85)';
+      ctx.lineWidth = 4;
+      ctx.shadowColor = 'rgba(235, 208, 148, 0.5)';
+      ctx.shadowBlur = 12;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPelmet(p) {
+      // Top golden-trimmed theatrical valance lifting away at the end
+      const lift = Math.max(0, (p - 0.55) / 0.45) * 90;
+      const pelH = 54 - lift * 0.5;
+      if (pelH <= 0) return;
+      ctx.save();
+      const g = ctx.createLinearGradient(0, 0, 0, pelH);
+      g.addColorStop(0, '#26030A');
+      g.addColorStop(1, '#5D0B1B');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, -lift, W, pelH);
+      ctx.fillStyle = 'rgba(235, 208, 148, 0.85)';
+      ctx.fillRect(0, pelH - lift - 3, W, 3);
+      ctx.restore();
+    }
+
+    function frame(now) {
+      const elapsed = now - t0;
+      const timeSec = elapsed * 0.001;
+      let p = 0;
+      if (elapsed > HOLD_MS) {
+        if (!heroTriggered) {
+          heroTriggered = true;
+          curtain.classList.add('is-open');
+          stage.classList.add('is-ready');
+          runCounters();
+        }
+        p = easeInOutCubic(Math.min(1, (elapsed - HOLD_MS) / OPEN_MS));
+      }
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Warm golden stage spotlight blooming from center seam as curtain parts
+      if (p > 0.02 && p < 0.92) {
+        const glowAlpha = Math.sin(p * Math.PI) * 0.42;
+        const rg = ctx.createRadialGradient(W / 2, H * 0.45, 20, W / 2, H * 0.45, W * 0.55);
+        rg.addColorStop(0, `rgba(235, 208, 148, ${glowAlpha.toFixed(3)})`);
+        rg.addColorStop(1, 'rgba(235, 208, 148, 0)');
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      drawCurtainSide(-1, p, timeSec);
+      drawCurtainSide(1, p, timeSec);
+      drawPelmet(p);
+
+      if (elapsed < HOLD_MS + OPEN_MS + 120) {
+        requestAnimationFrame(frame);
+      } else {
+        curtain.classList.add('is-gone');
+      }
+    }
+    requestAnimationFrame(frame);
   }
 
   function runCounters() {
@@ -461,9 +599,47 @@
     revealPassed();
   }, { passive: true });
 
-  // 3. Interactive Theater Hall
+  // 3. Interactive Theater Hall + Live Steerable Stage Spotlights
+  const BEAM_TARGETS = {
+    parterre: { lx: 155, rx: 405, y: 196 },
+    boxes: { lx: 50, rx: 510, y: 245 },
+    beletage: { lx: 120, rx: 440, y: 294 },
+    balcony: { lx: 95, rx: 465, y: 374 },
+  };
+  let curBeam = { lx: 155, rx: 405, y: 196 };
+  let beamRaf = null;
+
+  function animateHallBeams(zoneKey) {
+    const target = BEAM_TARGETS[zoneKey] || BEAM_TARGETS.parterre;
+    const bL = document.getElementById('hallBeamL');
+    const bR = document.getElementById('hallBeamR');
+    if (!bL || !bR) return;
+    if (beamRaf) cancelAnimationFrame(beamRaf);
+    const start = { ...curBeam };
+    const t0 = performance.now();
+    const dur = reducedMotion ? 1 : 480;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      curBeam.lx = start.lx + (target.lx - start.lx) * e;
+      curBeam.rx = start.rx + (target.rx - start.rx) * e;
+      curBeam.y = start.y + (target.y - start.y) * e;
+      const mid = (curBeam.lx + curBeam.rx) / 2;
+      if (zoneKey === 'boxes') {
+        bL.setAttribute('points', `160,72 186,72 135,${curBeam.y} 48,${curBeam.y}`);
+        bR.setAttribute('points', `374,72 400,72 512,${curBeam.y} 425,${curBeam.y}`);
+      } else {
+        bL.setAttribute('points', `160,72 188,72 ${mid + 55},${curBeam.y} ${curBeam.lx},${curBeam.y}`);
+        bR.setAttribute('points', `372,72 400,72 ${curBeam.rx},${curBeam.y} ${mid - 55},${curBeam.y}`);
+      }
+      if (p < 1) beamRaf = requestAnimationFrame(step);
+    };
+    beamRaf = requestAnimationFrame(step);
+  }
+
   function renderHallDetail() {
     const z = HALL_ZONES[state.activeHallZone];
+    animateHallBeams(state.activeHallZone);
     document.querySelectorAll('.hall-zone').forEach((el) => {
       el.classList.toggle('is-active', el.dataset.hallZone === state.activeHallZone);
     });
@@ -729,7 +905,7 @@
       return;
     }
 
-    grid.innerHTML = filtered.map((ev) => {
+    grid.innerHTML = filtered.map((ev, idx) => {
       const isVip = ev.category === 'vip';
       const isClubDiscount = ev.priceClub < ev.pricePublic;
       const showClub = state.role === 'member' && isClubDiscount;
@@ -744,7 +920,7 @@
             : `<span class="price-block__label">Стоимость билета</span><span class="price-block__val tnum">${fmt(ev.pricePublic)}</span>`;
 
       return `
-        <article class="event-card ${isVip ? 'event-card--vip' : ''}">
+        <article class="event-card ${isVip ? 'event-card--vip' : ''}" style="animation-delay:${Math.min(idx, 8) * 55}ms;">
           <div class="event-card__media">
             <img src="${ev.image}" alt="${ev.title}" loading="lazy" />
             <div class="event-card__badges">
@@ -952,10 +1128,17 @@
           <div style="width:54px;height:54px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald);display:grid;place-items:center;margin:0 auto 14px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg></div>
           <h4 style="font-family:var(--font-display);font-size:30px;margin:0 0 6px;">Заказ ${orderId} оформлен!</h4>
           <p style="font-size:14px;color:var(--ink-secondary);margin:0;">Демонстрационный режим — реальное списание не производилось. Билет сформирован для <strong>${email}</strong>.</p>
-          <div class="ticket-preview" style="text-align:left;">
-            <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--crimson);font-weight:700;">Электронный билет · Демо</span><span class="tnum" style="font-weight:700;">${orderId}</span></div>
-            <div style="font-family:var(--font-display);font-size:24px;font-weight:700;margin-bottom:4px;">${firstTitle}</div>
-            <div style="font-size:13px;color:var(--ink-secondary);">Билетов: ${totalQty} · Сумма: <strong class="tnum">${fmt(grandTotal)}</strong></div>
+          <div class="tear-ticket" id="tearTicketBox">
+            <div class="tear-ticket__main">
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--crimson);font-weight:700;margin-bottom:6px;">Электронный билет · КультГуру</div>
+              <div style="font-family:var(--font-display);font-size:24px;font-weight:700;line-height:1.1;margin-bottom:6px;">${firstTitle}</div>
+              <div style="font-size:13px;color:var(--ink-secondary);">Билетов: ${totalQty} · Сумма: <strong class="tnum">${fmt(grandTotal)}</strong></div>
+            </div>
+            <div class="tear-ticket__stub">
+              <span style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85;">КОНТРОЛЬ</span>
+              <strong class="tnum" style="font-size:15px;">${orderId}</strong>
+              <span style="font-size:10px;opacity:0.8;">ОПЛАЧЕНО ✓</span>
+            </div>
           </div>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
             <button type="button" class="btn btn--primary" id="btnGoCabinetAfterOrder">Открыть в Личном кабинете</button>
@@ -963,6 +1146,22 @@
           </div>
         </div>
       `;
+      const tearBox = document.getElementById('tearTicketBox');
+      if (tearBox && !reducedMotion) {
+        setTimeout(() => {
+          tearBox.classList.add('is-torn');
+          for (let i = 0; i < 14; i++) {
+            const sp = document.createElement('span');
+            sp.className = 'tear-spark';
+            sp.style.right = '128px';
+            sp.style.top = `${15 + Math.random() * 70}%`;
+            sp.style.setProperty('--sx', `${(Math.random() - 0.3) * 90}px`);
+            sp.style.setProperty('--sy', `${(Math.random() - 0.5) * 90}px`);
+            tearBox.appendChild(sp);
+            setTimeout(() => sp.remove(), 950);
+          }
+        }, 380);
+      }
       body.querySelector('[data-close-modal]').addEventListener('click', closeAllModals);
       document.getElementById('btnGoCabinetAfterOrder').addEventListener('click', () => { setRole('member', true); openAccountModal(); });
     });

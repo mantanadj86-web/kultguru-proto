@@ -9,17 +9,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- Velvet Curtain Entrance (1.1s, smooth theatrical reveal) -->
+  <!-- True Italian Theatrical Velvet Curtain on Canvas -->
   <div class="curtain" id="curtain" aria-hidden="true">
-    <div class="curtain__panel curtain__panel--left"></div>
-    <div class="curtain__panel curtain__panel--right"></div>
+    <canvas id="curtainCanvas" class="curtain__canvas"></canvas>
     <div class="curtain__center">
       <div class="curtain__emblem">
         <div class="curtain__logo">КультГуру</div>
@@ -217,8 +216,12 @@
                 </linearGradient>
               </defs>
 
-              <!-- Stage light cone -->
-              <polygon points="150,74 410,74 530,380 30,380" fill="url(#stageBeam)"/>
+              <!-- Stage light cone + two live steerable spotlight beams -->
+              <polygon points="150,74 410,74 530,380 30,380" fill="url(#stageBeam)" opacity="0.55"/>
+              <g id="hallBeams" style="mix-blend-mode:screen;pointer-events:none;">
+                <polygon id="hallBeamL" points="165,70 190,70 390,195 170,195" fill="url(#stageBeam)" opacity="0.92"/>
+                <polygon id="hallBeamR" points="370,70 395,70 390,195 170,195" fill="url(#stageBeam)" opacity="0.92"/>
+              </g>
 
               <!-- Stage & Orchestra -->
               <path d="M110,22 L450,22 L430,78 Q280,96 130,78 Z" fill="url(#stageDeck)" stroke="#CFA454" stroke-opacity="0.55" stroke-width="1.5"/>
@@ -674,6 +677,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

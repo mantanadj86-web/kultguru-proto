@@ -106,31 +106,16 @@ button { cursor: pointer; }
   inset: 0;
   z-index: 500;
   pointer-events: none;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   overflow: hidden;
 }
 
-.curtain__panel {
-  position: relative;
+.curtain__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.24) 0px,
-      rgba(255, 255, 255, 0.04) 22px,
-      rgba(0, 0, 0, 0.28) 46px
-    ),
-    linear-gradient(180deg, #4B0916 0%, #7C1025 55%, #2D050D 100%);
-  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.55);
-  transition: transform 1.85s cubic-bezier(0.65, 0, 0.35, 1);
+  display: block;
 }
-
-.curtain__panel--left { transform-origin: left center; }
-.curtain__panel--right { transform-origin: right center; }
-
-.curtain.is-open .curtain__panel--left { transform: translateX(-105%); }
-.curtain.is-open .curtain__panel--right { transform: translateX(105%); }
 
 .curtain__center {
   position: absolute;
@@ -138,12 +123,12 @@ button { cursor: pointer; }
   display: grid;
   place-items: center;
   z-index: 2;
-  transition: opacity 0.45s ease, transform 0.6s var(--ease-out);
+  transition: opacity 0.65s ease, transform 0.85s var(--ease-out);
 }
 
 .curtain.is-open .curtain__center {
   opacity: 0;
-  transform: scale(1.06);
+  transform: scale(1.06) translateY(-12px);
 }
 
 .curtain__emblem {
@@ -1103,6 +1088,18 @@ button { cursor: pointer; }
   flex-direction: column;
   transform-style: preserve-3d;
   transition: transform 0.22s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.25s ease;
+  animation: cardCascade 0.52s var(--ease-out) both;
+}
+
+@keyframes cardCascade {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .event-card::before {
@@ -1844,6 +1841,60 @@ button { cursor: pointer; }
 .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .pay-method { border: 1px solid var(--border-strong); border-radius: 12px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600; background: var(--bg-surface); transition: all 0.18s ease; }
 .pay-method.is-selected { border-color: var(--crimson); background: var(--crimson-soft); color: var(--crimson); }
+
+/* Perforated Tear-Off Ticket Confirmation */
+.tear-ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 132px;
+  margin: 18px 0;
+  text-align: left;
+  filter: drop-shadow(0 12px 24px rgba(23, 19, 26, 0.10));
+}
+
+.tear-ticket__main {
+  background: linear-gradient(135deg, #FAF7F2 0%, #EFE8DC 100%);
+  border: 1px solid rgba(154, 22, 46, 0.32);
+  border-right: 2px dashed rgba(154, 22, 46, 0.45);
+  border-radius: 16px 6px 6px 16px;
+  padding: 18px 20px;
+}
+
+.tear-ticket__stub {
+  background: linear-gradient(135deg, #9A162E 0%, #6E0E20 100%);
+  color: var(--gold-light);
+  border: 1px solid rgba(207, 164, 84, 0.5);
+  border-left: 0;
+  border-radius: 6px 16px 16px 6px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  transform-origin: left top;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+
+.tear-ticket.is-torn .tear-ticket__stub {
+  transform: translate(22px, 14px) rotate(13deg);
+  box-shadow: 0 18px 34px rgba(18, 14, 19, 0.28);
+}
+
+.tear-spark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+  animation: sparkBurst 0.9s var(--ease-out) forwards;
+}
+
+@keyframes sparkBurst {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(0.2); }
+}
 
 .ticket-preview { border: 1px dashed var(--crimson); border-radius: var(--radius-md); padding: 20px; background: var(--bg-canvas); margin: 16px 0; }
 
