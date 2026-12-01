@@ -9,12 +9,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
 
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Natural Velvet Theatrical Curtain (realistic fabric folds + gathering into wings) -->
+  <div class="velvet-curtain" id="velvetCurtain" aria-hidden="true">
+    <div class="velvet-curtain__glow"></div>
+    <div class="velvet-curtain__wing velvet-curtain__wing--left">
+      <div class="velvet-curtain__folds"></div>
+      <div class="velvet-curtain__trim"></div>
+    </div>
+    <div class="velvet-curtain__wing velvet-curtain__wing--right">
+      <div class="velvet-curtain__folds"></div>
+      <div class="velvet-curtain__trim"></div>
+    </div>
+    <div class="velvet-curtain__valance"></div>
+    <div class="velvet-curtain__emblem">
+      <div class="curtain__logo">КультГуру</div>
+      <div class="curtain__sub">Санкт-Петербург · Театральный сезон 2026</div>
+    </div>
+  </div>
 
   <!-- Top Utility Bar -->
   <div class="utility-bar">
@@ -154,22 +172,25 @@
       </div>
     </section>
 
-    <!-- Hero Variant B: Full-Bleed 100vw Fullscreen Theater Photo (for A/B comparison) -->
-    <section class="hero-full" id="heroFull" aria-label="Вариант Hero B на весь экран">
-      <div class="hero-full__media">
-        <img src="assets/hero-theater.jpg" alt="Императорский зрительный зал Санкт-Петербурга во весь экран" />
+    <!-- Hero Variant B: Motion Design (God-rays, chandelier lights, 3D cursor parallax, kinetic rolling headline) -->
+    <section class="hero-full hero-full--motion" id="heroFull" aria-label="Вариант Hero №2 — Моушн-дизайн">
+      <div class="hero-full__media" id="heroMotionMedia">
+        <img src="assets/hero-theater.jpg" alt="Императорский зрительный зал Санкт-Петербурга" />
       </div>
+      <canvas id="heroMotionCanvas" class="hero-motion-canvas" aria-hidden="true"></canvas>
       <div class="hero-full__scrim" aria-hidden="true"></div>
       <div class="container hero-full__inner">
         <div class="hero-full__top">
-          <span class="hero-full__variant-tag">Вариант Hero №2 · Полный экран (для сравнения)</span>
+          <span class="hero-full__variant-tag">Вариант Hero №2 · Моушн-дизайн (живой свет люстры + 3D-параллакс)</span>
           <span class="hero-full__season">Санкт-Петербург · Сезон 2026</span>
         </div>
 
         <div class="hero-full__bottom">
-          <div class="hero-full__copy">
+          <div class="hero-full__copy" id="heroMotionCopy">
             <h2 class="hero-full__title">
-              Культурный Петербург — от <em>клубных билетов</em> до императорских лож
+              Культурный Петербург —<br/>
+              от <span class="kinetic-roll" id="kineticRoll"><em>клубных билетов</em></span><br/>
+              до императорских лож
             </h2>
             <p class="hero-full__desc">
               25 театров города по социальной программе клуба, авторский лекторий о балете и персональный подбор VIP-мест в Мариинский и Михайловский театры.
@@ -181,7 +202,7 @@
             </div>
           </div>
 
-          <div class="hero-full__glass">
+          <div class="hero-full__glass" id="heroMotionGlass">
             <div class="hero-full__stats">
               <div><strong class="tnum">25</strong><span>театров СПб</span></div>
               <div><strong class="tnum">от 30 ₽</strong><span>клубные квоты</span></div>
@@ -193,6 +214,54 @@
                 <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:#fff;line-height:1.1;margin-top:3px;">«Лебединое озеро» · 6 дек</div>
               </div>
               <button type="button" class="btn btn--gold btn--sm" data-event-open="ev-mariinsky-swan">Места</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Variant C: Fullscreen Live Video Background (smooth 14s crossfade loop from V2) -->
+    <section class="hero-full hero-full--video" id="heroVideo" aria-label="Вариант Hero №3 — Живое видео зала">
+      <div class="hero-full__media">
+        <video id="heroBgVideo" class="hero-bg-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-theater.jpg">
+          <source src="assets/hero-theater.mp4?v=11" type="video/mp4" />
+        </video>
+      </div>
+      <div class="hero-full__scrim" aria-hidden="true"></div>
+      <div class="container hero-full__inner">
+        <div class="hero-full__top">
+          <span class="hero-full__variant-tag">Вариант Hero №3 · Живое видео зала (бесшовный луп 14 сек)</span>
+          <button type="button" class="btn btn--outline-dark btn--sm" id="btnToggleHeroVideo">Пауза видео</button>
+        </div>
+
+        <div class="hero-full__bottom">
+          <div class="hero-full__copy">
+            <h2 class="hero-full__title">
+              Театр, балет и лекции —<br/>
+              <em>живая атмосфера</em> Петербурга
+            </h2>
+            <p class="hero-full__desc">
+              Прогулка по историческому залу: от льготных клубных спектаклей в 25 театрах города до императорских лож Мариинского и Михайловского.
+            </p>
+            <div class="hero-full__actions">
+              <a href="#afisha" class="btn btn--gold btn--lg magnetic">Выбрать спектакль</a>
+              <button type="button" class="btn btn--outline-dark btn--lg" data-open-modal="register">Вступить в клуб</button>
+              <button type="button" class="btn btn--outline-dark btn--lg" data-open-modal="vip">Запросить VIP-ложу</button>
+            </div>
+          </div>
+
+          <div class="hero-full__glass">
+            <div class="hero-full__stats">
+              <div><strong class="tnum">25</strong><span>театров СПб</span></div>
+              <div><strong class="tnum">16 100+</strong><span>билетов выдано</span></div>
+              <div><strong class="tnum">−80%</strong><span>выгода в клубе</span></div>
+            </div>
+            <div class="hero-full__next">
+              <div>
+                <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-light);font-weight:700;">Консьерж-подбор</div>
+                <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:#fff;line-height:1.1;margin-top:3px;">Ложи Мариинского · 50 000+</div>
+              </div>
+              <button type="button" class="btn btn--gold btn--sm" data-open-modal="vip">Запрос</button>
             </div>
           </div>
         </div>
@@ -711,6 +780,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

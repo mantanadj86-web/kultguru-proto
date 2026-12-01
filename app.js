@@ -369,13 +369,155 @@
   const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n) + '\u00A0₽';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Clean instant Hero entrance & count-up numbers (no artificial curtain delay)
+  // 1. Natural Velvet Curtain Entrance + Hero Motion (God-rays, chandelier lights, parallax, kinetic roll) + Hero Video controls
   function initEntrance() {
+    const curtain = document.getElementById('velvetCurtain');
     const stage = document.getElementById('heroStage');
-    requestAnimationFrame(() => {
+    if (reducedMotion || !curtain) {
+      if (curtain) curtain.classList.add('is-gone');
       if (stage) stage.classList.add('is-ready');
       runCounters();
-    });
+    } else {
+      setTimeout(() => {
+        curtain.classList.add('is-opening');
+        if (stage) stage.classList.add('is-ready');
+        runCounters();
+      }, 1050);
+      setTimeout(() => curtain.classList.add('is-gone'), 3200);
+    }
+
+    initHeroMotion();
+    initHeroVideo();
+  }
+
+  function initHeroMotion() {
+    const section = document.getElementById('heroFull');
+    const media = document.getElementById('heroMotionMedia');
+    const copy = document.getElementById('heroMotionCopy');
+    const glass = document.getElementById('heroMotionGlass');
+    const canvas = document.getElementById('heroMotionCanvas');
+
+    // Kinetic rolling phrase in Hero #2
+    const rollEl = document.getElementById('kineticRoll');
+    if (rollEl && !reducedMotion) {
+      const phrases = ['клубных билетов', 'авторских лекций', 'императорских лож', 'вечеров балета'];
+      let idx = 0;
+      setInterval(() => {
+        idx = (idx + 1) % phrases.length;
+        rollEl.classList.add('is-out');
+        setTimeout(() => {
+          rollEl.innerHTML = `<em>${phrases[idx]}</em>`;
+          rollEl.classList.remove('is-out');
+          rollEl.classList.add('is-in');
+          void rollEl.offsetWidth;
+          rollEl.classList.remove('is-in');
+        }, 320);
+      }, 3200);
+    }
+
+    // Multi-layer 3D cursor parallax in Hero #2
+    if (section && media && !reducedMotion) {
+      section.addEventListener('mousemove', (e) => {
+        if (window.innerWidth <= 900) return;
+        const r = section.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        media.style.transform = `scale(1.06) translate3d(${(-nx * 24).toFixed(1)}px, ${(-ny * 16).toFixed(1)}px, 0)`;
+        if (copy) copy.style.transform = `translate3d(${(nx * 10).toFixed(1)}px, ${(ny * 8).toFixed(1)}px, 0)`;
+        if (glass) glass.style.transform = `translate3d(${(nx * 18).toFixed(1)}px, ${(ny * 12).toFixed(1)}px, 0)`;
+      });
+      section.addEventListener('mouseleave', () => {
+        media.style.transform = 'scale(1.05)';
+        if (copy) copy.style.transform = '';
+        if (glass) glass.style.transform = '';
+      });
+    }
+
+    // Chandelier god-rays + twinkling balcony sconce lights + golden dust on Canvas
+    if (!canvas || reducedMotion) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0;
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      w = canvas.width = Math.max(1, Math.round(r.width));
+      h = canvas.height = Math.max(1, Math.round(r.height));
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const dust = Array.from({ length: 42 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.8 + Math.random() * 2.0,
+      vx: (Math.random() - 0.5) * 0.00018,
+      vy: 0.00008 + Math.random() * 0.00018,
+      ph: Math.random() * Math.PI * 2,
+    }));
+
+    const sconces = [
+      { x: 0.14, y: 0.34 }, { x: 0.25, y: 0.38 }, { x: 0.37, y: 0.40 },
+      { x: 0.63, y: 0.40 }, { x: 0.75, y: 0.38 }, { x: 0.86, y: 0.34 },
+      { x: 0.19, y: 0.22 }, { x: 0.34, y: 0.25 }, { x: 0.66, y: 0.25 }, { x: 0.81, y: 0.22 },
+    ];
+
+    const draw = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      const sec = t * 0.001;
+
+      // Soft chandelier volumetric rays from top center
+      const rayPulse = 0.11 + 0.05 * Math.sin(sec * 0.9);
+      const cx = w * 0.5 + Math.sin(sec * 0.35) * 18;
+      const g = ctx.createRadialGradient(cx, h * 0.06, 10, cx, h * 0.36, w * 0.48);
+      g.addColorStop(0, `rgba(235, 208, 148, ${(rayPulse * 1.9).toFixed(3)})`);
+      g.addColorStop(0.45, `rgba(207, 164, 84, ${(rayPulse * 0.65).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(207, 164, 84, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Gentle balcony sconce shimmer
+      sconces.forEach((s, i) => {
+        const a = 0.16 + 0.14 * Math.sin(sec * 1.7 + i * 1.3);
+        const sg = ctx.createRadialGradient(s.x * w, s.y * h, 1, s.x * w, s.y * h, 26);
+        sg.addColorStop(0, `rgba(255, 232, 175, ${a.toFixed(3)})`);
+        sg.addColorStop(1, 'rgba(255, 232, 175, 0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, 26, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Floating golden dust motes
+      for (const m of dust) {
+        m.x += m.vx; m.y += m.vy;
+        if (m.y > 1.04) m.y = -0.04;
+        if (m.x < -0.04) m.x = 1.04;
+        if (m.x > 1.04) m.x = -0.04;
+        const a = 0.22 + 0.35 * (0.5 + 0.5 * Math.sin(sec * 2.1 + m.ph));
+        ctx.beginPath();
+        ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(235, 208, 148, ${a.toFixed(2)})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+
+  function initHeroVideo() {
+    const vid = document.getElementById('heroBgVideo');
+    const btn = document.getElementById('btnToggleHeroVideo');
+    if (vid) vid.play().catch(() => {});
+    if (vid && btn) {
+      btn.addEventListener('click', () => {
+        if (vid.paused) {
+          vid.play().catch(() => {});
+          btn.textContent = 'Пауза видео';
+        } else {
+          vid.pause();
+          btn.textContent = 'Включить видео';
+        }
+      });
+    }
   }
 
   function runCounters() {
