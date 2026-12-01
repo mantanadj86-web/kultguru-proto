@@ -425,30 +425,9 @@
     });
   }
 
-  // 2. Interactive Hero Stage Spotlight + Hero Binocular ×2.2 Mode + Magnetic Buttons
+  // 2. Interactive Hero Stage Spotlight + Magnetic Buttons
   const heroStage = document.getElementById('heroStage');
   const heroSat = document.getElementById('heroSatellite');
-  const btnHeroBino = document.getElementById('btnHeroBino');
-  const heroBinoLabel = document.getElementById('heroBinoLabel');
-  const heroBinoLens = document.getElementById('heroBinoLens');
-  const binoBarrelL = document.getElementById('binoBarrelL');
-  const binoBarrelR = document.getElementById('binoBarrelR');
-  let binoActive = false;
-
-  if (btnHeroBino && heroStage) {
-    btnHeroBino.addEventListener('click', () => {
-      binoActive = !binoActive;
-      heroStage.classList.toggle('is-binocular-mode', binoActive);
-      btnHeroBino.classList.toggle('is-active', binoActive);
-      btnHeroBino.setAttribute('aria-pressed', String(binoActive));
-      heroBinoLabel.textContent = binoActive ? 'Убрать бинокль' : 'Посмотреть в бинокль';
-      if (!binoActive && heroBinoLens) heroBinoLens.classList.remove('is-visible');
-      else showToast('Водите мышкой по залу — оптика ×2.2 активна');
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && binoActive) btnHeroBino.click();
-    });
-  }
 
   if (!reducedMotion && heroStage) {
     heroStage.addEventListener('mousemove', (e) => {
@@ -459,22 +438,7 @@
       const y = (relY / r.height) * 100;
       heroStage.style.setProperty('--mx', `${x.toFixed(1)}%`);
       heroStage.style.setProperty('--my', `${y.toFixed(1)}%`);
-
-      if (binoActive && heroBinoLens && binoBarrelL && binoBarrelR) {
-        const zoom = 2.2;
-        const bw = r.width * zoom;
-        const bh = r.height * zoom;
-        heroBinoLens.classList.add('is-visible');
-        heroBinoLens.style.transform = `translate3d(${(relX - 134).toFixed(1)}px, ${(relY - 75).toFixed(1)}px, 0) scale(1)`;
-        // Left & right barrels offset slightly for realistic binocular parallax
-        const lx = -(relX - 60) * zoom + 74;
-        const ly = -relY * zoom + 74;
-        const rx = -(relX + 60) * zoom + 74;
-        binoBarrelL.style.backgroundSize = `${bw.toFixed(0)}px ${bh.toFixed(0)}px`;
-        binoBarrelL.style.backgroundPosition = `${lx.toFixed(0)}px ${ly.toFixed(0)}px`;
-        binoBarrelR.style.backgroundSize = `${bw.toFixed(0)}px ${bh.toFixed(0)}px`;
-        binoBarrelR.style.backgroundPosition = `${rx.toFixed(0)}px ${ly.toFixed(0)}px`;
-      } else if (heroSat && window.innerWidth > 1080) {
+      if (heroSat && window.innerWidth > 1080) {
         const dx = (relX / r.width - 0.5) * 12;
         const dy = (relY / r.height - 0.5) * 10;
         heroSat.style.transform = `perspective(900px) rotateY(${dx * 0.6}deg) rotateX(${-dy * 0.6}deg) translate3d(${dx * 0.35}px, ${dy * 0.35}px, 0)`;
@@ -482,7 +446,6 @@
     });
     heroStage.addEventListener('mouseleave', () => {
       if (heroSat) heroSat.style.transform = '';
-      if (heroBinoLens) heroBinoLens.classList.remove('is-visible');
     });
   }
 
