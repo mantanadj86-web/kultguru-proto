@@ -9,23 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
 
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- True Italian Theatrical Velvet Curtain on Canvas -->
-  <div class="curtain" id="curtain" aria-hidden="true">
-    <canvas id="curtainCanvas" class="curtain__canvas"></canvas>
-    <div class="curtain__center">
-      <div class="curtain__emblem">
-        <div class="curtain__logo">КультГуру</div>
-        <div class="curtain__sub">Санкт-Петербург · Занавес поднимается</div>
-      </div>
-    </div>
-  </div>
 
   <!-- Top Utility Bar -->
   <div class="utility-bar">
@@ -159,6 +148,51 @@
                 </div>
                 <button type="button" class="btn btn--gold btn--sm magnetic" data-event-open="ev-mariinsky-swan">Выбрать места</button>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Variant B: Full-Bleed 100vw Fullscreen Theater Photo (for A/B comparison) -->
+    <section class="hero-full" id="heroFull" aria-label="Вариант Hero B на весь экран">
+      <div class="hero-full__media">
+        <img src="assets/hero-theater.jpg" alt="Императорский зрительный зал Санкт-Петербурга во весь экран" />
+      </div>
+      <div class="hero-full__scrim" aria-hidden="true"></div>
+      <div class="container hero-full__inner">
+        <div class="hero-full__top">
+          <span class="hero-full__variant-tag">Вариант Hero №2 · Полный экран (для сравнения)</span>
+          <span class="hero-full__season">Санкт-Петербург · Сезон 2026</span>
+        </div>
+
+        <div class="hero-full__bottom">
+          <div class="hero-full__copy">
+            <h2 class="hero-full__title">
+              Культурный Петербург — от <em>клубных билетов</em> до императорских лож
+            </h2>
+            <p class="hero-full__desc">
+              25 театров города по социальной программе клуба, авторский лекторий о балете и персональный подбор VIP-мест в Мариинский и Михайловский театры.
+            </p>
+            <div class="hero-full__actions">
+              <a href="#afisha" class="btn btn--gold btn--lg magnetic">Открыть афишу</a>
+              <button type="button" class="btn btn--outline-dark btn--lg" data-open-modal="register">Вступить в клуб</button>
+              <button type="button" class="btn btn--outline-dark btn--lg" data-open-modal="vip">VIP-ложи 50 000+</button>
+            </div>
+          </div>
+
+          <div class="hero-full__glass">
+            <div class="hero-full__stats">
+              <div><strong class="tnum">25</strong><span>театров СПб</span></div>
+              <div><strong class="tnum">от 30 ₽</strong><span>клубные квоты</span></div>
+              <div><strong class="tnum">50 000+ ₽</strong><span>VIP-балет и ложи</span></div>
+            </div>
+            <div class="hero-full__next">
+              <div>
+                <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-light);font-weight:700;">Ближайший VIP-вечер</div>
+                <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:#fff;line-height:1.1;margin-top:3px;">«Лебединое озеро» · 6 дек</div>
+              </div>
+              <button type="button" class="btn btn--gold btn--sm" data-event-open="ev-mariinsky-swan">Места</button>
             </div>
           </div>
         </div>
@@ -677,6 +711,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
