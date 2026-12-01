@@ -1,5 +1,5 @@
 /* ==========================================================================
-   КультГуру — Interactive Prototype State & Logic
+   КультГуру v2 — «Свет рампы и живой театр» Interactive Motion Engine
    ========================================================================== */
 
 (() => {
@@ -17,6 +17,55 @@
     { id: '2026-12-15', day: '15', wk: 'вт', weekend: false },
     { id: '2026-12-19', day: '19', wk: 'сб', weekend: true },
   ];
+
+  const HALL_ZONES = {
+    parterre: {
+      badge: 'Премиум-коллекция · Мариинский / Михайловский',
+      title: 'Партер, 1–4 ряд (VIP)',
+      desc: 'Максимальное погружение в хореографию и живой звук оркестра. Видно каждое движение, мимику и детали исторических костюмов.',
+      view: 'Прямой обзор 100%',
+      acoustics: 'Эталонная · Центр зала',
+      price: 'от 52 000 ₽',
+      access: 'Доступно без клуба',
+      ctaText: 'Выбрать VIP-партер',
+      actionType: 'event',
+      eventId: 'ev-mariinsky-swan',
+    },
+    boxes: {
+      badge: 'Императорские и бенуар-ложи',
+      title: 'Ложи бенуара и Царская ложа',
+      desc: 'Приватное пространство для пары, семьи или деловых гостей. Отдельный вход, персональный консьерж, возможность заказать вводную лекцию и шампанское в антракте.',
+      view: 'Панорамный · Приватный',
+      acoustics: 'Объёмный звук',
+      price: '108 000 – 240 000 ₽',
+      access: 'Консьерж-сервис',
+      ctaText: 'Запросить ложу у консьержа',
+      actionType: 'vip',
+    },
+    beletage: {
+      badge: 'Социальная программа · Клуб КультГуру',
+      title: 'Бельэтаж и амфитеатр',
+      desc: 'Золотая середина для регулярных походов в 25 театров Петербурга: отличный обзор всей сцены по специальной клубной квоте со скидкой до 80%.',
+      view: 'Панорама всей сцены',
+      acoustics: 'Чистый баланс',
+      price: '350 – 650 ₽ в клубе',
+      access: 'По квоте клуба',
+      ctaText: 'Смотреть клубные спектакли',
+      actionType: 'cat',
+      cat: 'club',
+    },
+    balcony: {
+      badge: 'Льготные акции · Фонд «Сфера будущего»',
+      title: 'Балкон и социальные квоты',
+      desc: 'Самый доступный формат для пенсионеров, многодетных семей, студентов и участников программы. На отдельные концерты действует символический оргсбор от 30 ₽.',
+      view: 'Высокий общий план',
+      acoustics: 'Отличная для оркестра',
+      price: 'от 30 ₽ (оргсбор)',
+      access: 'Социальная квота',
+      ctaText: 'Вступить в клуб за 1 минуту',
+      actionType: 'register',
+    },
+  };
 
   const EVENTS = [
     {
@@ -183,9 +232,7 @@
       desc: 'Семейный спектакль выходного дня — идеально для многодетных семей и походов с внуками по клубной программе.',
       pricePublic: 1400,
       priceClub: 250,
-      tiers: [
-        { name: 'Клубный билет (детский / взрослый)', price: 250, publicPrice: 1400 },
-      ],
+      tiers: [{ name: 'Клубный билет (детский / взрослый)', price: 250, publicPrice: 1400 }],
     },
     {
       id: 'ev-akimova-comedy',
@@ -224,9 +271,7 @@
       desc: 'Камерная пешеходная экскурсия с радиогидом и финальным чаепитием в историческом арт-кафе. Группа до 18 человек.',
       pricePublic: 1900,
       priceClub: 1350,
-      tiers: [
-        { name: 'Участие в группе (с радиогидом)', price: 1350, publicPrice: 1900 },
-      ],
+      tiers: [{ name: 'Участие в группе (с радиогидом)', price: 1350, publicPrice: 1900 }],
     },
     {
       id: 'ev-kapella-organ',
@@ -244,9 +289,7 @@
       desc: 'Бах, Вивальди и Франк в одном из лучших акустических залов Европы.',
       pricePublic: 1600,
       priceClub: 300,
-      tiers: [
-        { name: 'Балкон / Партер (клубная квота)', price: 300, publicPrice: 1600 },
-      ],
+      tiers: [{ name: 'Балкон / Партер (клубная квота)', price: 300, publicPrice: 1600 }],
     },
     {
       id: 'ev-mariinsky-giselle',
@@ -300,65 +343,276 @@
   ];
 
   const FAQS = [
-    {
-      q: 'Как стать участником клуба «КультГуру» и открыть льготные цены?',
-      a: 'Нажмите «Вступить в клуб», заполните короткую анкету (телефон, ФИО, почта и категория льготы) и оформите разовый организационный взнос. Сразу после подтверждения в личном кабинете открываются клубные цены от 30 ₽ во все 25 театров.',
-    },
-    {
-      q: 'Нужно ли вступать в клуб, чтобы купить билет на балет VIP или лекцию?',
-      a: 'Нет. Направления «Балет VIP (от 50 000 ₽)», «Лекции и Музиторий» и авторские экскурсии доступны всем гостям сразу, без регистрации в социальной программе.',
-    },
-    {
-      q: 'Сколько времени даётся на оплату заказа?',
-      a: 'После перехода к оплате билеты резервируются за вами на 25 минут — этого спокойно хватает, чтобы оплатить картой, по QR-коду СБП или через Яндекс Сплит без случайной отмены заказа.',
-    },
-    {
-      q: 'Где найти купон или электронный билет после оплаты?',
-      a: 'Билет и электронный купон сразу приходят на указанный e-mail и навсегда сохраняются в вашем Личном кабинете в разделе «Мои билеты и купоны».',
-    },
-    {
-      q: 'Можно ли оформить билеты на балет или лекцию в подарок?',
-      a: 'Да. В окне выбора билета просто переключите вкладку на «В подарок» — мы оформим именной электронный или печатный подарочный сертификат без указания цены.',
-    },
+    { q: 'Как стать участником клуба «КультГуру» и открыть льготные цены?', a: 'Нажмите «Вступить в клуб», заполните анкету (телефон, ФИО, почта и категория льготы) и оформите разовый организационный взнос. Сразу после подтверждения открываются клубные цены от 30 ₽ во все 25 театров.' },
+    { q: 'Нужно ли вступать в клуб, чтобы купить билет на балет VIP или лекцию?', a: 'Нет. Направления «Балет VIP (от 50 000 ₽)», «Лекторий» и авторские экскурсии доступны всем гостям сразу, без регистрации в социальной программе.' },
+    { q: 'Сколько времени даётся на оплату заказа?', a: 'После перехода к оплате билеты резервируются на 25 минут — этого спокойно хватает для оплаты картой, по QR-коду СБП или через Яндекс Сплит.' },
+    { q: 'Где найти купон или электронный билет после оплаты?', a: 'Билет сразу приходит на указанный e-mail и сохраняется в вашем Личном кабинете.' },
+    { q: 'Можно ли оформить билеты в подарок?', a: 'Да. В окне выбора билета переключите вкладку на «В подарок» — мы оформим именной подарочный сертификат без указания цены.' },
   ];
 
-  // App State
   const state = {
-    role: 'guest', // 'guest' | 'member'
-    user: {
-      name: 'Елена Сергеевна',
-      phone: '+7 (911) 230-02-25',
-      email: 'guest@kultguru.ru',
-      benefit: 'Гражданин РФ',
-    },
+    role: 'guest',
+    user: { name: 'Елена Сергеевна', phone: '+7 (911) 230-02-25', email: 'guest@kultguru.ru', benefit: 'Гражданин РФ' },
+    activeHallZone: 'parterre',
     selectedDate: 'all',
     selectedCat: 'all',
     selectedVenue: 'all',
     searchQuery: '',
     cart: [],
-    orders: [
-      {
-        id: 'KG-24953',
-        date: '30.11.2026',
-        title: '«Вишнёвый сад» · Театр «На Литейном»',
-        qty: 2,
-        total: 700,
-        status: 'Оплачен · Купон готов',
-      },
-    ],
+    orders: [{ id: 'KG-24953', date: '30.11.2026', title: '«Вишнёвый сад» · Театр «На Литейном»', qty: 2, total: 700, status: 'Оплачен · Купон готов' }],
     activeEvent: null,
-    config: {
-      tierIndex: 0,
-      qty: 1,
-      mode: 'self', // 'self' | 'gift'
-      promoApplied: false,
-    },
+    config: { tierIndex: 0, qty: 1, mode: 'self', promoApplied: false },
     payMethod: 'sbp',
+    ticketMode: 'vip',
   };
 
   const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n) + '\u00A0₽';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Toast helper
+  // 1. Velvet Curtain Entrance & Count-up Hero Numbers
+  function initEntrance() {
+    const curtain = document.getElementById('curtain');
+    const stage = document.getElementById('heroStage');
+    if (reducedMotion) {
+      curtain.classList.add('is-gone');
+      stage.classList.add('is-ready');
+      runCounters();
+      return;
+    }
+    setTimeout(() => {
+      curtain.classList.add('is-open');
+      stage.classList.add('is-ready');
+      runCounters();
+    }, 520);
+    setTimeout(() => curtain.classList.add('is-gone'), 1650);
+  }
+
+  function runCounters() {
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const target = Number(el.dataset.count);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      if (reducedMotion) {
+        el.textContent = prefix + new Intl.NumberFormat('ru-RU').format(target) + suffix;
+        return;
+      }
+      const dur = 1100;
+      const start = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.round(target * eased);
+        el.textContent = prefix + new Intl.NumberFormat('ru-RU').format(val) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // 2. Interactive Hero Stage Spotlight + Magnetic Buttons + Parallax + Scroll Progress
+  const heroStage = document.getElementById('heroStage');
+  const heroSat = document.getElementById('heroSatellite');
+  if (!reducedMotion && heroStage) {
+    heroStage.addEventListener('mousemove', (e) => {
+      const r = heroStage.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      const y = ((e.clientY - r.top) / r.height) * 100;
+      heroStage.style.setProperty('--mx', `${x.toFixed(1)}%`);
+      heroStage.style.setProperty('--my', `${y.toFixed(1)}%`);
+      if (heroSat && window.innerWidth > 1080) {
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 12;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 10;
+        heroSat.style.transform = `perspective(900px) rotateY(${dx * 0.6}deg) rotateX(${-dy * 0.6}deg) translate3d(${dx * 0.35}px, ${dy * 0.35}px, 0)`;
+      }
+    });
+    heroStage.addEventListener('mouseleave', () => {
+      if (heroSat) heroSat.style.transform = '';
+    });
+  }
+
+  if (!reducedMotion) {
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.16;
+        const y = (e.clientY - r.top - r.height / 2) * 0.18;
+        btn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+  }
+
+  const progressBar = document.getElementById('scrollProgress');
+  const siteHeader = document.getElementById('siteHeader');
+  const vipImg = document.getElementById('vipParallaxImg');
+
+  window.addEventListener('scroll', () => {
+    const sc = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max > 0) progressBar.style.width = `${Math.min(100, (sc / max) * 100)}%`;
+    siteHeader.classList.toggle('is-scrolled', sc > 24);
+    if (vipImg && !reducedMotion) {
+      const r = vipImg.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) {
+        const offset = ((r.top / window.innerHeight) - 0.5) * -28;
+        vipImg.style.transform = `scale(1.1) translateY(${offset.toFixed(1)}px)`;
+      }
+    }
+    revealPassed();
+  }, { passive: true });
+
+  // 3. Interactive Theater Hall
+  function renderHallDetail() {
+    const z = HALL_ZONES[state.activeHallZone];
+    document.querySelectorAll('.hall-zone').forEach((el) => {
+      el.classList.toggle('is-active', el.dataset.hallZone === state.activeHallZone);
+    });
+    const wrap = document.getElementById('hallDetail');
+    wrap.innerHTML = `
+      <div>
+        <div class="hall-tier-pills">
+          ${Object.entries(HALL_ZONES).map(([k, v]) => `
+            <button type="button" class="hall-tier-btn ${k === state.activeHallZone ? 'is-active' : ''}" data-pick-zone="${k}">
+              ${k === 'parterre' ? 'Партер VIP' : k === 'boxes' ? 'Ложи VIP' : k === 'beletage' ? 'Бельэтаж · Клуб' : 'Балкон · Клуб'}
+            </button>
+          `).join('')}
+        </div>
+        <div style="margin-top:18px;">
+          <div class="eyebrow eyebrow--gold" style="margin-bottom:8px;">${z.badge}</div>
+          <h3 class="hall-detail__title">${z.title}</h3>
+          <p class="hall-detail__desc">${z.desc}</p>
+        </div>
+      </div>
+
+      <div class="hall-specs">
+        <div class="hall-spec"><span>Обзор сцены</span><strong>${z.view}</strong></div>
+        <div class="hall-spec"><span>Акустика</span><strong>${z.acoustics}</strong></div>
+        <div class="hall-spec"><span>Ориентир цены</span><strong class="tnum" style="color:var(--gold-light);">${z.price}</strong></div>
+        <div class="hall-spec"><span>Доступ</span><strong>${z.access}</strong></div>
+      </div>
+
+      <button type="button" class="btn ${z.actionType === 'vip' || z.actionType === 'event' ? 'btn--gold' : 'btn--primary'} btn--lg" id="hallCtaBtn" style="width:100%;">${z.ctaText}</button>
+    `;
+
+    wrap.querySelectorAll('[data-pick-zone]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.activeHallZone = b.dataset.pickZone;
+        renderHallDetail();
+      });
+    });
+
+    document.getElementById('hallCtaBtn').addEventListener('click', () => {
+      if (z.actionType === 'event') openEventModal(z.eventId);
+      else if (z.actionType === 'vip') openModal('vip');
+      else if (z.actionType === 'register') openModal('register');
+      else if (z.actionType === 'cat') jumpToCategory(z.cat);
+    });
+  }
+
+  document.querySelectorAll('.hall-zone').forEach((el) => {
+    const activate = () => {
+      state.activeHallZone = el.dataset.hallZone;
+      renderHallDetail();
+    };
+    el.addEventListener('click', activate);
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+  });
+
+  // 4. Sliding Pill Tabs (designbookmark.com/motion)
+  function moveCatSlider() {
+    const slider = document.getElementById('catSlider');
+    const active = document.querySelector('#catTabs .cat-tab.is-active');
+    if (!slider || !active || window.innerWidth <= 720) return;
+    slider.style.width = `${active.offsetWidth}px`;
+    slider.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+    slider.style.backgroundColor = active.dataset.cat === 'vip' ? '#120E13' : '#17131A';
+  }
+
+  window.addEventListener('resize', moveCatSlider);
+
+  function jumpToCategory(cat) {
+    state.selectedCat = cat;
+    state.selectedDate = 'all';
+    state.selectedVenue = 'all';
+    document.getElementById('venueFilter').value = 'all';
+    document.querySelectorAll('#catTabs .cat-tab').forEach((t) => t.classList.toggle('is-active', t.dataset.cat === cat));
+    moveCatSlider();
+    renderDateStrip();
+    renderEvents();
+    document.getElementById('afisha').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // 5. Interactive 3D Holographic Ticket Studio + Savings Calculator
+  const liveTicket = document.getElementById('liveTicket');
+  const ticketNameInput = document.getElementById('ticketNameInput');
+
+  const TICKET_PRESETS = {
+    vip: { cls: '', tag: 'МАРИИНСКИЙ ТЕАТР · VIP-ЛОЖА', code: '№ KG-25041', title: '«Лебединое озеро»', meta: '6 декабря · Воскресенье · 19:00 · Партер, ряд 2', price: '58 000 ₽', priceColor: 'var(--gold-light)' },
+    club: { cls: 'is-club', tag: 'КЛУБ КУЛЬТГУРУ · ЛЬГОТНЫЙ КУПОН', code: '№ KG-24988', title: '«Вишнёвый сад»', meta: '2 декабря · Среда · 19:00 · Театр «На Литейном»', price: '350 ₽', priceColor: 'var(--emerald)' },
+    gift: { cls: 'is-gift', tag: 'ИМЕННОЙ ПОДАРОЧНЫЙ СЕРТИФИКАТ', code: '№ GIFT-2026', title: 'Вечер балета на двоих', meta: 'Открытая дата · Мариинский или Михайловский театр', price: 'Без цены на бланке', priceColor: 'var(--gold-light)' },
+  };
+
+  function renderLiveTicket(animate = true) {
+    const p = TICKET_PRESETS[state.ticketMode];
+    liveTicket.classList.remove('is-club', 'is-gift', 'is-flipping');
+    if (p.cls) liveTicket.classList.add(p.cls);
+    if (animate && !reducedMotion) {
+      void liveTicket.offsetWidth;
+      liveTicket.classList.add('is-flipping');
+    }
+    document.getElementById('ltTag').textContent = p.tag;
+    document.getElementById('ltTag').style.color = state.ticketMode === 'club' ? 'var(--crimson)' : 'var(--gold-light)';
+    document.getElementById('ltCode').textContent = p.code;
+    document.getElementById('ltTitle').textContent = p.title;
+    document.getElementById('ltMeta').textContent = p.meta;
+    const pr = document.getElementById('ltPrice');
+    pr.textContent = p.price;
+    pr.style.color = p.priceColor;
+    document.getElementById('ltGuest').textContent = ticketNameInput.value.trim() || 'Анна Евгеньевна';
+  }
+
+  document.querySelectorAll('[data-tmode]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.ticketMode = b.dataset.tmode;
+      document.querySelectorAll('[data-tmode]').forEach((x) => x.classList.toggle('is-active', x === b));
+      renderLiveTicket(true);
+    });
+  });
+
+  ticketNameInput.addEventListener('input', () => {
+    document.getElementById('ltGuest').textContent = ticketNameInput.value.trim() || 'Анна Евгеньевна';
+  });
+
+  if (!reducedMotion && liveTicket) {
+    liveTicket.addEventListener('mousemove', (e) => {
+      const r = liveTicket.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const rx = (0.5 - py) * 14;
+      const ry = (px - 0.5) * 16;
+      liveTicket.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+      liveTicket.style.setProperty('--foil-x', `${((px - 0.5) * 120).toFixed(0)}%`);
+    });
+    liveTicket.addEventListener('mouseleave', () => {
+      liveTicket.style.transform = '';
+      liveTicket.style.setProperty('--foil-x', '-30%');
+    });
+  }
+
+  const calcSlider = document.getElementById('calcSlider');
+  function updateCalc() {
+    const visits = Number(calcSlider.value);
+    const regular = visits * 2 * 2200;
+    const club = visits * 2 * 350;
+    const savings = regular - club;
+    document.getElementById('calcVisitsVal').textContent = `${visits} ${visits >= 5 && visits <= 20 ? 'раз' : visits % 10 === 1 ? 'раз' : 'раза'}`;
+    document.getElementById('calcRegular').textContent = fmt(regular);
+    document.getElementById('calcSavings').textContent = fmt(savings);
+  }
+  calcSlider.addEventListener('input', updateCalc);
+  updateCalc();
+
+  // Toast & Modals
   let toastTimer;
   function showToast(msg) {
     const el = document.getElementById('toast');
@@ -368,12 +622,8 @@
     toastTimer = setTimeout(() => el.classList.remove('is-visible'), 3200);
   }
 
-  // Modal manager
   function openModal(id) {
-    document.querySelectorAll('.modal-backdrop.is-open').forEach((m) => {
-      m.classList.remove('is-open');
-      m.setAttribute('aria-hidden', 'true');
-    });
+    document.querySelectorAll('.modal-backdrop.is-open').forEach((m) => { m.classList.remove('is-open'); m.setAttribute('aria-hidden', 'true'); });
     const el = document.getElementById(`modal-${id}`);
     if (!el) return;
     el.classList.add('is-open');
@@ -382,33 +632,18 @@
   }
 
   function closeAllModals() {
-    document.querySelectorAll('.modal-backdrop.is-open').forEach((m) => {
-      m.classList.remove('is-open');
-      m.setAttribute('aria-hidden', 'true');
-    });
+    document.querySelectorAll('.modal-backdrop.is-open').forEach((m) => { m.classList.remove('is-open'); m.setAttribute('aria-hidden', 'true'); });
     document.body.classList.remove('modal-open');
   }
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAllModals();
-  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllModals(); });
+  document.querySelectorAll('.modal-backdrop').forEach((bd) => bd.addEventListener('click', (e) => { if (e.target === bd) closeAllModals(); }));
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => btn.addEventListener('click', closeAllModals));
 
-  document.querySelectorAll('.modal-backdrop').forEach((bd) => {
-    bd.addEventListener('click', (e) => {
-      if (e.target === bd) closeAllModals();
-    });
-  });
-
-  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-    btn.addEventListener('click', closeAllModals);
-  });
-
-  // Role switching (Guest vs Member)
+  // Role Switching
   function setRole(role, silent = false) {
     state.role = role;
-    document.querySelectorAll('.role-switcher__btn').forEach((b) => {
-      b.classList.toggle('is-active', b.dataset.role === role);
-    });
+    document.querySelectorAll('.role-switcher__btn').forEach((b) => b.classList.toggle('is-active', b.dataset.role === role));
     const banner = document.getElementById('memberBanner');
     const bannerText = document.getElementById('memberBannerText');
     const joinBtn = document.getElementById('bannerJoinBtn');
@@ -423,127 +658,72 @@
       accLabel.textContent = 'Кабинет';
     } else {
       banner.classList.add('is-guest');
-      bannerText.innerHTML = '<strong>Вы просматриваете афишу как Гость.</strong> Премиум-балет и лекции доступны сразу; чтобы открыть льготные цены (от 30 ₽), вступите в клуб или переключите демо-режим.';
+      bannerText.innerHTML = '<strong>Режим «Гость».</strong> Премиум-балет и лекции доступны сразу; переключите на «Участник клуба», чтобы увидеть льготные цены от 30 ₽.';
       joinBtn.style.display = '';
       toggleBtn.textContent = 'Включить вид «Участник»';
       accLabel.textContent = 'Войти';
     }
-
     renderEvents();
-    if (!silent) {
-      showToast(role === 'member' ? 'Режим «Участник клуба» активирован — открыты льготные цены' : 'Переключено в режим «Гость»');
-    }
+    if (!silent) showToast(role === 'member' ? 'Режим «Участник клуба» активирован' : 'Переключено в режим «Гость»');
   }
 
-  document.querySelectorAll('.role-switcher__btn').forEach((btn) => {
-    btn.addEventListener('click', () => setRole(btn.dataset.role));
-  });
+  document.querySelectorAll('.role-switcher__btn').forEach((btn) => btn.addEventListener('click', () => setRole(btn.dataset.role)));
+  document.getElementById('bannerToggleRoleBtn').addEventListener('click', () => setRole(state.role === 'guest' ? 'member' : 'guest'));
 
-  document.getElementById('bannerToggleRoleBtn').addEventListener('click', () => {
-    setRole(state.role === 'guest' ? 'member' : 'guest');
-  });
-
-  // Render Date Strip
+  // Date Strip & Filters
   function renderDateStrip() {
     const wrap = document.getElementById('dateStrip');
     wrap.innerHTML = DATES.map((d) => `
-      <button type="button"
-        class="date-pill ${d.weekend ? 'is-weekend' : ''} ${state.selectedDate === d.id ? 'is-active' : ''}"
-        data-date="${d.id}"
-        role="tab"
-        aria-selected="${state.selectedDate === d.id}">
+      <button type="button" class="date-pill ${d.weekend ? 'is-weekend' : ''} ${state.selectedDate === d.id ? 'is-active' : ''}" data-date="${d.id}" role="tab" aria-selected="${state.selectedDate === d.id}">
         <span class="date-pill__day tnum">${d.day}</span>
         <span class="date-pill__wk">${d.wk}</span>
       </button>
     `).join('');
-
     wrap.querySelectorAll('.date-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.selectedDate = btn.dataset.date;
-        renderDateStrip();
-        renderEvents();
-      });
+      btn.addEventListener('click', () => { state.selectedDate = btn.dataset.date; renderDateStrip(); renderEvents(); });
     });
   }
 
-  // Populate Venue Dropdown
   function populateVenueDropdown() {
     const sel = document.getElementById('venueFilter');
-    const uniqueVenues = [...new Set(EVENTS.map((e) => e.venue))];
-    uniqueVenues.forEach((v) => {
-      const opt = document.createElement('option');
-      opt.value = v;
-      opt.textContent = v;
-      sel.appendChild(opt);
+    [...new Set(EVENTS.map((e) => e.venue))].forEach((v) => {
+      const opt = document.createElement('option'); opt.value = v; opt.textContent = v; sel.appendChild(opt);
     });
-    sel.addEventListener('change', () => {
-      state.selectedVenue = sel.value;
-      renderEvents();
-    });
+    sel.addEventListener('change', () => { state.selectedVenue = sel.value; renderEvents(); });
   }
 
-  // Category Tabs
   document.querySelectorAll('#catTabs .cat-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
       state.selectedCat = tab.dataset.cat;
       document.querySelectorAll('#catTabs .cat-tab').forEach((t) => t.classList.toggle('is-active', t === tab));
+      moveCatSlider();
       renderEvents();
     });
   });
 
-  document.querySelectorAll('[data-jump-cat]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.jumpCat;
-      state.selectedCat = cat;
-      state.selectedDate = 'all';
-      state.selectedVenue = 'all';
-      document.getElementById('venueFilter').value = 'all';
-      document.querySelectorAll('#catTabs .cat-tab').forEach((t) => t.classList.toggle('is-active', t.dataset.cat === cat));
-      renderDateStrip();
-      renderEvents();
-      document.getElementById('afisha').scrollIntoView({ behavior: 'smooth' });
-    });
-  });
+  document.querySelectorAll('[data-jump-cat]').forEach((btn) => btn.addEventListener('click', () => jumpToCategory(btn.dataset.jumpCat)));
+  document.getElementById('searchInput').addEventListener('input', (e) => { state.searchQuery = e.target.value.trim().toLowerCase(); renderEvents(); });
 
-  document.getElementById('searchInput').addEventListener('input', (e) => {
-    state.searchQuery = e.target.value.trim().toLowerCase();
-    renderEvents();
-  });
-
-  // Render Event Cards
+  // Render Event Cards with 3D Tilt & Cursor Spotlight
   function renderEvents() {
     const grid = document.getElementById('eventsGrid');
     const filtered = EVENTS.filter((ev) => {
       if (state.selectedDate !== 'all' && ev.dateId !== state.selectedDate) return false;
       if (state.selectedCat !== 'all' && ev.category !== state.selectedCat) return false;
       if (state.selectedVenue !== 'all' && ev.venue !== state.selectedVenue) return false;
-      if (state.searchQuery) {
-        const hay = `${ev.title} ${ev.venue} ${ev.desc} ${ev.categoryLabel}`.toLowerCase();
-        if (!hay.includes(state.searchQuery)) return false;
-      }
+      if (state.searchQuery && !`${ev.title} ${ev.venue} ${ev.desc} ${ev.categoryLabel}`.toLowerCase().includes(state.searchQuery)) return false;
       return true;
     });
 
     document.getElementById('eventsCountLabel').textContent = `Показано: ${filtered.length} из ${EVENTS.length}`;
 
     if (!filtered.length) {
-      grid.innerHTML = `
-        <div class="empty-state">
-          <h3 style="margin:0 0 8px;font-family:var(--font-display);font-size:28px;">На выбранные фильтры событий нет</h3>
-          <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14px;">Попробуйте выбрать «Все даты» или сбросить фильтр по площадке.</p>
-          <button type="button" class="btn btn--primary" id="btnResetFilters">Показать всю афишу</button>
-        </div>
-      `;
+      grid.innerHTML = `<div class="empty-state"><h3 style="margin:0 0 8px;font-family:var(--font-display);font-size:28px;">На выбранные фильтры событий нет</h3><p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14px;">Попробуйте выбрать «Все даты» или сбросить фильтр.</p><button type="button" class="btn btn--primary" id="btnResetFilters">Показать всю афишу</button></div>`;
       document.getElementById('btnResetFilters').addEventListener('click', () => {
-        state.selectedDate = 'all';
-        state.selectedCat = 'all';
-        state.selectedVenue = 'all';
-        state.searchQuery = '';
-        document.getElementById('venueFilter').value = 'all';
-        document.getElementById('searchInput').value = '';
+        state.selectedDate = 'all'; state.selectedCat = 'all'; state.selectedVenue = 'all'; state.searchQuery = '';
+        document.getElementById('venueFilter').value = 'all'; document.getElementById('searchInput').value = '';
         document.querySelectorAll('#catTabs .cat-tab').forEach((t) => t.classList.toggle('is-active', t.dataset.cat === 'all'));
-        renderDateStrip();
-        renderEvents();
+        moveCatSlider(); renderDateStrip(); renderEvents();
       });
       return;
     }
@@ -552,20 +732,15 @@
       const isVip = ev.category === 'vip';
       const isClubDiscount = ev.priceClub < ev.pricePublic;
       const showClub = state.role === 'member' && isClubDiscount;
-      const pillClass = ev.category === 'vip' ? 'pill-tag--vip'
-        : ev.category === 'lecture' ? 'pill-tag--lecture'
-        : ev.category === 'excursion' ? 'pill-tag--excursion'
-        : 'pill-tag--club';
+      const pillClass = isVip ? 'pill-tag--vip' : ev.category === 'lecture' ? 'pill-tag--lecture' : ev.category === 'excursion' ? 'pill-tag--excursion' : 'pill-tag--club';
 
       const priceHtml = isVip
-        ? `<span class="price-block__label">VIP-подбор от</span><span class="price-block__val tnum" style="color:#E8C988;">${fmt(ev.pricePublic)}</span>`
+        ? `<span class="price-block__label">VIP-подбор от</span><span class="price-block__val tnum" style="color:var(--gold-light);">${fmt(ev.pricePublic)}</span>`
         : showClub
-          ? `<span class="price-block__label" style="color:var(--accent-emerald);font-weight:600;">Клубная цена</span><span class="price-block__val tnum">${fmt(ev.priceClub)}<span class="price-block__old">${fmt(ev.pricePublic)}</span></span>`
+          ? `<span class="price-block__label" style="color:var(--emerald);font-weight:600;">Клубная цена</span><span class="price-block__val tnum">${fmt(ev.priceClub)}<span class="price-block__old">${fmt(ev.pricePublic)}</span></span>`
           : isClubDiscount
             ? `<span class="price-block__label">Обычная / в клубе от ${fmt(ev.priceClub)}</span><span class="price-block__val tnum">${fmt(ev.pricePublic)}</span>`
             : `<span class="price-block__label">Стоимость билета</span><span class="price-block__val tnum">${fmt(ev.pricePublic)}</span>`;
-
-      const ctaClass = isVip ? 'btn--gold' : 'btn--primary';
 
       return `
         <article class="event-card ${isVip ? 'event-card--vip' : ''}">
@@ -589,19 +764,33 @@
             <p class="event-card__desc">${ev.desc}</p>
             <div class="event-card__foot">
               <div>${priceHtml}</div>
-              <button type="button" class="btn ${ctaClass} btn--sm" data-event-open="${ev.id}">Выбрать билет</button>
+              <button type="button" class="btn ${isVip ? 'btn--gold' : 'btn--primary'} btn--sm" data-event-open="${ev.id}">Выбрать билет</button>
             </div>
           </div>
         </article>
       `;
     }).join('');
 
-    grid.querySelectorAll('[data-event-open]').forEach((btn) => {
-      btn.addEventListener('click', () => openEventModal(btn.dataset.eventOpen));
-    });
+    grid.querySelectorAll('[data-event-open]').forEach((btn) => btn.addEventListener('click', () => openEventModal(btn.dataset.eventOpen)));
+
+    if (!reducedMotion && window.innerWidth > 900) {
+      grid.querySelectorAll('.event-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          card.style.setProperty('--cx', `${x}px`);
+          card.style.setProperty('--cy', `${y}px`);
+          const rx = ((0.5 - y / r.height) * 5).toFixed(2);
+          const ry = ((x / r.width - 0.5) * 6).toFixed(2);
+          card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+    }
   }
 
-  // Event Detail & Ticket Configurator Modal (Pryamaya.ru inline/modal UX)
+  // Event Configurator Modal
   function openEventModal(eventId) {
     const ev = EVENTS.find((e) => e.id === eventId);
     if (!ev) return;
@@ -611,11 +800,7 @@
     openModal('event');
   }
 
-  function getTierPrice(ev, tier) {
-    if (ev.category === 'vip') return tier.price;
-    if (state.role === 'member') return tier.price;
-    return tier.publicPrice || tier.price;
-  }
+  const getTierPrice = (ev, tier) => (ev.category === 'vip' || state.role === 'member') ? tier.price : (tier.publicPrice || tier.price);
 
   function renderEventModalContent() {
     const ev = state.activeEvent;
@@ -631,7 +816,7 @@
     document.getElementById('eventModalTitle').textContent = ev.title;
 
     document.getElementById('eventModalBody').innerHTML = `
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;" class="event-modal-grid">
+      <div style="display:grid;grid-template-columns:${window.innerWidth <= 720 ? '1fr' : '1fr 1fr'};gap:24px;align-items:start;">
         <div>
           <img src="${ev.image}" alt="${ev.title}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:14px;" />
           <p style="margin:0 0 14px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">${ev.desc}</p>
@@ -640,53 +825,33 @@
             <div><strong>Продолжительность:</strong> ${ev.duration}</div>
             <div><strong>Возраст:</strong> ${ev.age} · <strong>Осталось мест:</strong> ${ev.seats}</div>
           </div>
-          ${needsClubTip ? `
-            <div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--accent-emerald-soft);color:#13533D;font-size:13px;">
-              <strong>Клубная цена: ${fmt(tier.price)}</strong> вместо ${fmt(tier.publicPrice || ev.pricePublic)}.
-              <button type="button" id="modalQuickJoin" style="background:none;border:0;color:var(--accent-crimson);font-weight:700;text-decoration:underline;padding:0;margin-left:4px;">Открыть клубную цену</button>
-            </div>
-          ` : ''}
+          ${needsClubTip ? `<div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--emerald-soft);color:#11513B;font-size:13px;"><strong>Клубная цена: ${fmt(tier.price)}</strong> вместо ${fmt(tier.publicPrice || ev.pricePublic)}. <button type="button" id="modalQuickJoin" style="background:none;border:0;color:var(--crimson);font-weight:700;text-decoration:underline;padding:0;margin-left:4px;">Открыть клубную цену</button></div>` : ''}
         </div>
-
         <div class="form-grid">
-          <div class="segmented" role="group" aria-label="Формат покупки">
+          <div class="segmented" role="group">
             <button type="button" class="segmented__btn ${cfg.mode === 'self' ? 'is-active' : ''}" data-mode="self">Для себя</button>
             <button type="button" class="segmented__btn ${cfg.mode === 'gift' ? 'is-active' : ''}" data-mode="gift">В подарок</button>
           </div>
-          ${cfg.mode === 'gift' ? `<div style="font-size:12px;color:var(--accent-crimson);background:var(--accent-crimson-soft);padding:8px 12px;border-radius:10px;">Оформим именной подарочный сертификат без указания цены на бланке.</div>` : ''}
-
+          ${cfg.mode === 'gift' ? `<div style="font-size:12px;color:var(--crimson);background:var(--crimson-soft);padding:8px 12px;border-radius:10px;">Оформим именной подарочный сертификат без указания цены.</div>` : ''}
           <div>
             <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Категория мест</div>
             <div class="tier-options">
-              ${ev.tiers.map((t, idx) => `
-                <button type="button" class="tier-opt ${cfg.tierIndex === idx ? 'is-selected' : ''}" data-tier="${idx}">
-                  <span style="font-size:13px;font-weight:600;text-align:left;">${t.name}</span>
-                  <strong class="tnum" style="font-size:14px;white-space:nowrap;margin-left:10px;">${fmt(getTierPrice(ev, t))}</strong>
-                </button>
-              `).join('')}
+              ${ev.tiers.map((t, idx) => `<button type="button" class="tier-opt ${cfg.tierIndex === idx ? 'is-selected' : ''}" data-tier="${idx}"><span style="font-size:13px;font-weight:600;text-align:left;">${t.name}</span><strong class="tnum" style="font-size:14px;white-space:nowrap;margin-left:10px;">${fmt(getTierPrice(ev, t))}</strong></button>`).join('')}
             </div>
           </div>
-
           <div style="display:flex;align-items:center;justify-content:space-between;">
             <span style="font-size:13px;font-weight:600;">Количество билетов</span>
-            <div class="stepper">
-              <button type="button" id="qtyMinus" aria-label="Уменьшить">−</button>
-              <span class="tnum">${cfg.qty}</span>
-              <button type="button" id="qtyPlus" aria-label="Увеличить">+</button>
-            </div>
+            <div class="stepper"><button type="button" id="qtyMinus">−</button><span class="tnum">${cfg.qty}</span><button type="button" id="qtyPlus">+</button></div>
           </div>
-
           <div class="promo-row">
-            <input type="text" id="promoInput" placeholder="Промокод (попробуйте GURU10)" value="${cfg.promoApplied ? 'GURU10' : ''}" style="padding:9px 12px;border-radius:10px;border:1px solid var(--border-strong);font-size:13px;" />
+            <input type="text" id="promoInput" placeholder="Промокод (GURU10)" value="${cfg.promoApplied ? 'GURU10' : ''}" style="padding:9px 12px;border-radius:10px;border:1px solid var(--border-strong);font-size:13px;" />
             <button type="button" class="btn btn--outline btn--sm" id="btnApplyPromo">${cfg.promoApplied ? 'Применён' : 'Применить'}</button>
           </div>
-
           <div class="summary-box">
             <div class="summary-line"><span>Билеты (${cfg.qty} шт.)</span><span class="tnum">${fmt(subtotal)}</span></div>
-            ${discount ? `<div class="summary-line" style="color:var(--accent-emerald);"><span>Скидка по промокоду GURU10</span><span class="tnum">−${fmt(discount)}</span></div>` : ''}
+            ${discount ? `<div class="summary-line" style="color:var(--emerald);"><span>Скидка GURU10</span><span class="tnum">−${fmt(discount)}</span></div>` : ''}
             <div class="summary-line summary-line--total"><span>Итого</span><span class="tnum">${fmt(total)}</span></div>
           </div>
-
           <div style="display:grid;gap:8px;">
             <button type="button" class="btn btn--primary btn--lg" id="btnBuyNow" style="width:100%;">Перейти к оформлению</button>
             <button type="button" class="btn btn--outline" id="btnAddToCart" style="width:100%;">Добавить в корзину</button>
@@ -695,83 +860,23 @@
       </div>
     `;
 
-    // Responsive adjustment for event modal on mobile
-    if (window.innerWidth <= 720) {
-      const g = document.querySelector('.event-modal-grid');
-      if (g) g.style.gridTemplateColumns = '1fr';
-    }
-
-    document.querySelectorAll('[data-mode]').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.config.mode = b.dataset.mode;
-        renderEventModalContent();
-      });
-    });
-
-    document.querySelectorAll('[data-tier]').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.config.tierIndex = Number(b.dataset.tier);
-        renderEventModalContent();
-      });
-    });
-
-    document.getElementById('qtyMinus').addEventListener('click', () => {
-      if (state.config.qty > 1) {
-        state.config.qty -= 1;
-        renderEventModalContent();
-      }
-    });
-
-    document.getElementById('qtyPlus').addEventListener('click', () => {
-      if (state.config.qty < Math.min(6, ev.seats)) {
-        state.config.qty += 1;
-        renderEventModalContent();
-      }
-    });
-
+    document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { state.config.mode = b.dataset.mode; renderEventModalContent(); }));
+    document.querySelectorAll('[data-tier]').forEach((b) => b.addEventListener('click', () => { state.config.tierIndex = Number(b.dataset.tier); renderEventModalContent(); }));
+    document.getElementById('qtyMinus').addEventListener('click', () => { if (state.config.qty > 1) { state.config.qty -= 1; renderEventModalContent(); } });
+    document.getElementById('qtyPlus').addEventListener('click', () => { if (state.config.qty < Math.min(6, ev.seats)) { state.config.qty += 1; renderEventModalContent(); } });
     document.getElementById('btnApplyPromo').addEventListener('click', () => {
-      const code = document.getElementById('promoInput').value.trim().toUpperCase();
-      if (code === 'GURU10') {
-        state.config.promoApplied = true;
-        showToast('Промокод GURU10 применён (−10%)');
-        renderEventModalContent();
-      } else {
-        showToast('Попробуйте демо-промокод GURU10');
-      }
+      if (document.getElementById('promoInput').value.trim().toUpperCase() === 'GURU10') { state.config.promoApplied = true; showToast('Промокод GURU10 применён (−10%)'); renderEventModalContent(); }
+      else showToast('Попробуйте демо-промокод GURU10');
     });
-
-    const quickJoin = document.getElementById('modalQuickJoin');
-    if (quickJoin) {
-      quickJoin.addEventListener('click', () => openModal('register'));
-    }
+    const qj = document.getElementById('modalQuickJoin');
+    if (qj) qj.addEventListener('click', () => openModal('register'));
 
     const pushToCart = () => {
-      state.cart.push({
-        uid: Date.now() + Math.random(),
-        eventId: ev.id,
-        title: ev.title,
-        dateLabel: ev.dateLabel,
-        venue: ev.venue,
-        tierName: tier.name,
-        mode: cfg.mode,
-        qty: cfg.qty,
-        unitPrice,
-        discount,
-        total,
-      });
+      state.cart.push({ uid: Date.now() + Math.random(), eventId: ev.id, title: ev.title, dateLabel: ev.dateLabel, venue: ev.venue, tierName: tier.name, mode: cfg.mode, qty: cfg.qty, total });
       updateCartBadge();
     };
-
-    document.getElementById('btnAddToCart').addEventListener('click', () => {
-      pushToCart();
-      closeAllModals();
-      showToast('Билеты добавлены в корзину');
-    });
-
-    document.getElementById('btnBuyNow').addEventListener('click', () => {
-      pushToCart();
-      openCartModal();
-    });
+    document.getElementById('btnAddToCart').addEventListener('click', () => { pushToCart(); closeAllModals(); showToast('Билеты добавлены в корзину'); });
+    document.getElementById('btnBuyNow').addEventListener('click', () => { pushToCart(); openCartModal(); });
   }
 
   function updateCartBadge() {
@@ -779,35 +884,19 @@
     const count = state.cart.reduce((acc, i) => acc + i.qty, 0);
     badge.textContent = count;
     badge.classList.toggle('is-empty', count === 0);
-    badge.classList.remove('is-bump');
-    void badge.offsetWidth;
-    badge.classList.add('is-bump');
+    badge.classList.remove('is-bump'); void badge.offsetWidth; badge.classList.add('is-bump');
   }
 
-  // Cart & Demo Checkout Modal
-  function openCartModal() {
-    renderCartModal();
-    openModal('cart');
-  }
+  function openCartModal() { renderCartModal(); openModal('cart'); }
 
   function renderCartModal() {
     const body = document.getElementById('cartModalBody');
     if (!state.cart.length) {
-      body.innerHTML = `
-        <div style="text-align:center;padding:28px 10px;">
-          <p style="font-size:15px;color:var(--ink-secondary);margin:0 0 18px;">Корзина пока пуста. Выберите спектакль, балет или лекцию в афише.</p>
-          <button type="button" class="btn btn--primary" id="emptyCartGo">Перейти к афише</button>
-        </div>
-      `;
-      document.getElementById('emptyCartGo').addEventListener('click', () => {
-        closeAllModals();
-        document.getElementById('afisha').scrollIntoView({ behavior: 'smooth' });
-      });
+      body.innerHTML = `<div style="text-align:center;padding:28px 10px;"><p style="font-size:15px;color:var(--ink-secondary);margin:0 0 18px;">Корзина пока пуста.</p><button type="button" class="btn btn--primary" id="emptyCartGo">Перейти к афише</button></div>`;
+      document.getElementById('emptyCartGo').addEventListener('click', () => { closeAllModals(); document.getElementById('afisha').scrollIntoView({ behavior: 'smooth' }); });
       return;
     }
-
     const grandTotal = state.cart.reduce((s, i) => s + i.total, 0);
-
     body.innerHTML = `
       <div class="form-grid" style="gap:18px;">
         <div style="display:grid;gap:10px;">
@@ -820,191 +909,105 @@
               </div>
               <div style="text-align:right;flex-shrink:0;">
                 <div class="tnum" style="font-weight:700;font-size:16px;">${fmt(item.total)}</div>
-                <button type="button" data-remove-cart="${idx}" style="background:none;border:0;color:var(--accent-crimson);font-size:12px;padding:4px 0;font-weight:600;">Удалить</button>
+                <button type="button" data-remove-cart="${idx}" style="background:none;border:0;color:var(--crimson);font-size:12px;padding:4px 0;font-weight:600;">Удалить</button>
               </div>
             </div>
           `).join('')}
         </div>
-
         <form id="checkoutForm" class="form-grid">
           <div class="form-row-2">
-            <div class="field">
-              <label for="chkName">ФИО получателя *</label>
-              <input id="chkName" type="text" required value="${state.user.name}" />
-            </div>
-            <div class="field">
-              <label for="chkPhone">Телефон *</label>
-              <input id="chkPhone" type="tel" required value="${state.user.phone}" />
-            </div>
+            <div class="field"><label for="chkName">ФИО получателя *</label><input id="chkName" type="text" required value="${state.user.name}" /></div>
+            <div class="field"><label for="chkPhone">Телефон *</label><input id="chkPhone" type="tel" required value="${state.user.phone}" /></div>
           </div>
-          <div class="field">
-            <label for="chkEmail">E-mail для электронного билета *</label>
-            <input id="chkEmail" type="email" required value="${state.user.email}" />
-          </div>
-
+          <div class="field"><label for="chkEmail">E-mail для билета *</label><input id="chkEmail" type="email" required value="${state.user.email}" /></div>
           <div>
-            <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Способ оплаты (демо-имитация Robokassa)</div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Способ оплаты (демо Robokassa)</div>
             <div class="pay-methods">
               <button type="button" class="pay-method ${state.payMethod === 'sbp' ? 'is-selected' : ''}" data-pay="sbp">СБП · QR-код</button>
               <button type="button" class="pay-method ${state.payMethod === 'card' ? 'is-selected' : ''}" data-pay="card">Банковская карта</button>
               <button type="button" class="pay-method ${state.payMethod === 'split' ? 'is-selected' : ''}" data-pay="split">Яндекс Сплит</button>
             </div>
           </div>
-
           <div class="summary-box">
-            <div class="summary-line"><span>Резерв билетов при оплате</span><strong>25 минут</strong></div>
+            <div class="summary-line"><span>Резерв билетов</span><strong>25 минут</strong></div>
             <div class="summary-line summary-line--total"><span>К оплате (демо)</span><span class="tnum">${fmt(grandTotal)}</span></div>
           </div>
-
           <button type="submit" class="btn btn--primary btn--lg" style="width:100%;">Оформить демо-заказ (без списания)</button>
         </form>
       </div>
     `;
-
-    body.querySelectorAll('[data-remove-cart]').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.cart.splice(Number(b.dataset.removeCart), 1);
-        updateCartBadge();
-        renderCartModal();
-      });
-    });
-
-    body.querySelectorAll('[data-pay]').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.payMethod = b.dataset.pay;
-        renderCartModal();
-      });
-    });
-
+    body.querySelectorAll('[data-remove-cart]').forEach((b) => b.addEventListener('click', () => { state.cart.splice(Number(b.dataset.removeCart), 1); updateCartBadge(); renderCartModal(); }));
+    body.querySelectorAll('[data-pay]').forEach((b) => b.addEventListener('click', () => { state.payMethod = b.dataset.pay; renderCartModal(); }));
     document.getElementById('checkoutForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const orderId = 'KG-' + Math.floor(25000 + Math.random() * 4999);
       const email = document.getElementById('chkEmail').value.trim();
       const firstTitle = state.cart[0].title + (state.cart.length > 1 ? ` и ещё ${state.cart.length - 1}` : '');
       const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
-
-      state.orders.unshift({
-        id: orderId,
-        date: '01.12.2026',
-        title: firstTitle,
-        qty: totalQty,
-        total: grandTotal,
-        status: 'Демо-оплата подтверждена',
-      });
-
-      state.cart = [];
-      updateCartBadge();
-
+      state.orders.unshift({ id: orderId, date: '01.12.2026', title: firstTitle, qty: totalQty, total: grandTotal, status: 'Демо-оплата подтверждена' });
+      state.cart = []; updateCartBadge();
       body.innerHTML = `
         <div style="text-align:center;padding:8px 0;">
-          <div style="width:54px;height:54px;border-radius:50%;background:var(--accent-emerald-soft);color:var(--accent-emerald);display:grid;place-items:center;margin:0 auto 14px;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
+          <div style="width:54px;height:54px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald);display:grid;place-items:center;margin:0 auto 14px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg></div>
           <h4 style="font-family:var(--font-display);font-size:30px;margin:0 0 6px;">Заказ ${orderId} оформлен!</h4>
-          <p style="font-size:14px;color:var(--ink-secondary);margin:0;">Это демонстрационный режим прототипа — реальное списание не производилось. В боевой версии сюда подключается Robokassa и автоотправка билета на <strong>${email}</strong>.</p>
-
+          <p style="font-size:14px;color:var(--ink-secondary);margin:0;">Демонстрационный режим — реальное списание не производилось. Билет сформирован для <strong>${email}</strong>.</p>
           <div class="ticket-preview" style="text-align:left;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent-crimson);font-weight:700;">Электронный билет · Демо</span>
-              <span class="tnum" style="font-weight:700;">${orderId}</span>
-            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--crimson);font-weight:700;">Электронный билет · Демо</span><span class="tnum" style="font-weight:700;">${orderId}</span></div>
             <div style="font-family:var(--font-display);font-size:24px;font-weight:700;margin-bottom:4px;">${firstTitle}</div>
             <div style="font-size:13px;color:var(--ink-secondary);">Билетов: ${totalQty} · Сумма: <strong class="tnum">${fmt(grandTotal)}</strong></div>
           </div>
-
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
             <button type="button" class="btn btn--primary" id="btnGoCabinetAfterOrder">Открыть в Личном кабинете</button>
             <button type="button" class="btn btn--outline" data-close-modal>Вернуться к афише</button>
           </div>
         </div>
       `;
-
       body.querySelector('[data-close-modal]').addEventListener('click', closeAllModals);
-      document.getElementById('btnGoCabinetAfterOrder').addEventListener('click', () => {
-        setRole('member', true);
-        openAccountModal();
-      });
+      document.getElementById('btnGoCabinetAfterOrder').addEventListener('click', () => { setRole('member', true); openAccountModal(); });
     });
   }
 
-  // Account Modal
   function openAccountModal() {
     const body = document.getElementById('accountModalBody');
     if (state.role === 'guest') {
       body.innerHTML = `
         <form id="loginForm" class="form-grid">
-          <p style="margin:0;font-size:14px;color:var(--ink-secondary);">Войдите по номеру телефона, чтобы открыть клубные цены и ваши купоны (в прототипе подойдёт любой номер).</p>
-          <div class="field">
-            <label for="loginPhone">Номер телефона</label>
-            <input id="loginPhone" type="tel" required value="+7 (911) 230-02-25" />
-          </div>
-          <div class="field">
-            <label for="loginPass">Пароль</label>
-            <input id="loginPass" type="password" required value="••••••••" />
-          </div>
+          <p style="margin:0;font-size:14px;color:var(--ink-secondary);">Войдите по номеру телефона (в прототипе подойдёт любой номер).</p>
+          <div class="field"><label for="loginPhone">Номер телефона</label><input id="loginPhone" type="tel" required value="+7 (911) 230-02-25" /></div>
+          <div class="field"><label for="loginPass">Пароль</label><input id="loginPass" type="password" required value="••••••••" /></div>
           <button type="submit" class="btn btn--primary btn--lg" style="width:100%;">Войти в личный кабинет</button>
-          <div style="text-align:center;font-size:13px;color:var(--ink-secondary);">
-            Нет аккаунта? <button type="button" id="switchToReg" style="background:none;border:0;color:var(--accent-crimson);font-weight:700;text-decoration:underline;">Вступить в клуб</button>
-          </div>
+          <div style="text-align:center;font-size:13px;color:var(--ink-secondary);">Нет аккаунта? <button type="button" id="switchToReg" style="background:none;border:0;color:var(--crimson);font-weight:700;text-decoration:underline;">Вступить в клуб</button></div>
         </form>
       `;
-      document.getElementById('loginForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        state.user.phone = document.getElementById('loginPhone').value.trim();
-        setRole('member', true);
-        openAccountModal();
-        showToast('Добро пожаловать в Личный кабинет!');
-      });
+      document.getElementById('loginForm').addEventListener('submit', (e) => { e.preventDefault(); state.user.phone = document.getElementById('loginPhone').value.trim(); setRole('member', true); openAccountModal(); showToast('Добро пожаловать в Личный кабинет!'); });
       document.getElementById('switchToReg').addEventListener('click', () => openModal('register'));
     } else {
       body.innerHTML = `
         <div class="form-grid" style="gap:18px;">
-          <div style="padding:16px;border-radius:14px;background:var(--accent-emerald-soft);color:#13533D;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="padding:16px;border-radius:14px;background:var(--emerald-soft);color:#11513B;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <div>
-              <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Активный участник клуба</div>
+              <div style="font-size:12px;font-weight:700;text-transform:uppercase;">Активный участник клуба</div>
               <div style="font-size:17px;font-weight:700;margin-top:2px;">${state.user.name}</div>
               <div style="font-size:13px;opacity:0.85;">${state.user.phone} · Льгота: ${state.user.benefit}</div>
             </div>
             <button type="button" class="btn btn--outline btn--sm" id="btnLogout">Выйти</button>
           </div>
-
           <div>
             <h4 style="margin:0 0 10px;font-size:15px;">Мои билеты и купоны (${state.orders.length})</h4>
             <div style="display:grid;gap:8px;">
-              ${state.orders.map((o) => `
-                <div style="padding:12px 14px;border:1px solid var(--border-hairline);border-radius:12px;background:var(--bg-canvas);display:flex;justify-content:space-between;gap:10px;align-items:center;">
-                  <div>
-                    <div style="font-weight:600;font-size:14px;">${o.title}</div>
-                    <div style="font-size:12px;color:var(--ink-muted);">${o.id} · ${o.date} · ${o.qty} шт.</div>
-                  </div>
-                  <div style="text-align:right;">
-                    <div class="tnum" style="font-weight:700;font-size:14px;">${fmt(o.total)}</div>
-                    <div style="font-size:11px;color:var(--accent-emerald);font-weight:600;">${o.status}</div>
-                  </div>
-                </div>
-              `).join('')}
+              ${state.orders.map((o) => `<div style="padding:12px 14px;border:1px solid var(--border-hairline);border-radius:12px;background:var(--bg-canvas);display:flex;justify-content:space-between;gap:10px;align-items:center;"><div><div style="font-weight:600;font-size:14px;">${o.title}</div><div style="font-size:12px;color:var(--ink-muted);">${o.id} · ${o.date} · ${o.qty} шт.</div></div><div style="text-align:right;"><div class="tnum" style="font-weight:700;font-size:14px;">${fmt(o.total)}</div><div style="font-size:11px;color:var(--emerald);font-weight:600;">${o.status}</div></div></div>`).join('')}
             </div>
           </div>
         </div>
       `;
-      document.getElementById('btnLogout').addEventListener('click', () => {
-        setRole('guest');
-        closeAllModals();
-      });
+      document.getElementById('btnLogout').addEventListener('click', () => { setRole('guest'); closeAllModals(); });
     }
     openModal('account');
   }
 
-  // Render 25 Venues Grid
   function renderVenues() {
     const grid = document.getElementById('venuesGrid');
-    grid.innerHTML = VENUES_25.map((v) => `
-      <button type="button" class="venue-chip" data-venue-name="${v.name}" data-venue-addr="${v.addr}">
-        <span class="venue-chip__name">${v.name}</span>
-        <span class="venue-chip__addr">${v.addr}</span>
-      </button>
-    `).join('');
-
+    grid.innerHTML = VENUES_25.map((v) => `<button type="button" class="venue-chip" data-venue-name="${v.name}" data-venue-addr="${v.addr}"><span class="venue-chip__name">${v.name}</span><span class="venue-chip__addr">${v.addr}</span></button>`).join('');
     grid.querySelectorAll('.venue-chip').forEach((btn) => {
       btn.addEventListener('click', () => {
         const name = btn.dataset.venueName;
@@ -1012,50 +1015,25 @@
         document.getElementById('infoModalTitle').textContent = name;
         document.getElementById('infoModalBody').innerHTML = `
           <p style="margin:0 0 12px;font-size:14px;color:var(--ink-secondary);"><strong>Адрес:</strong> Санкт-Петербург, ${addr}</p>
-          <p style="margin:0 0 18px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">
-            Квоты и билеты на спектакли этой площадки публикуются в общей афише и дублируются в Telegram-канале <strong>@rsdbonus</strong>. В отличие от старого сайта, страница площадки всегда открыта без ошибки 404.
-          </p>
+          <p style="margin:0 0 18px;font-size:14px;color:var(--ink-secondary);line-height:1.6;">Квоты и билеты площадки публикуются в общей афише и Telegram-канале <strong>@rsdbonus</strong> — без ошибок 404.</p>
           <form id="venueAlertForm" class="form-grid">
-            <div class="field">
-              <label for="vaContact">Получать уведомления о новых билетах в «${name}»</label>
-              <input id="vaContact" type="text" required placeholder="Ваш Telegram или телефон" />
-            </div>
-            <button type="submit" class="btn btn--primary" style="width:100%;">Подписаться на квоты площадки</button>
+            <div class="field"><label for="vaContact">Подписаться на новые квоты в «${name}»</label><input id="vaContact" type="text" required placeholder="Ваш Telegram или телефон" /></div>
+            <button type="submit" class="btn btn--primary" style="width:100%;">Подписаться на квоты</button>
           </form>
         `;
-        document.getElementById('venueAlertForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          closeAllModals();
-          showToast(`Подписка на квоты «${name}» оформлена (демо)`);
-        });
+        document.getElementById('venueAlertForm').addEventListener('submit', (e) => { e.preventDefault(); closeAllModals(); showToast(`Подписка на «${name}» оформлена (демо)`); });
         openModal('info');
       });
     });
   }
 
-  // Render FAQ
   function renderFaq() {
     const list = document.getElementById('faqList');
-    list.innerHTML = FAQS.map((f, idx) => `
-      <div class="faq-item ${idx === 0 ? 'is-open' : ''}">
-        <button type="button" class="faq-q" aria-expanded="${idx === 0}">
-          <span>${f.q}</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-a">${f.a}</div>
-      </div>
-    `).join('');
-
-    list.querySelectorAll('.faq-q').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const open = item.classList.toggle('is-open');
-        btn.setAttribute('aria-expanded', open);
-      });
-    });
+    list.innerHTML = FAQS.map((f, idx) => `<div class="faq-item ${idx === 0 ? 'is-open' : ''}"><button type="button" class="faq-q" aria-expanded="${idx === 0}"><span>${f.q}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a">${f.a}</div></div>`).join('');
+    list.querySelectorAll('.faq-q').forEach((btn) => btn.addEventListener('click', () => { const item = btn.closest('.faq-item'); btn.setAttribute('aria-expanded', item.classList.toggle('is-open')); }));
   }
 
-  // Form Handlers
+  // Forms & Global Triggers
   document.getElementById('registerForm').addEventListener('submit', (e) => {
     e.preventDefault();
     state.user.phone = document.getElementById('regPhone').value.trim();
@@ -1063,50 +1041,24 @@
     state.user.email = document.getElementById('regEmail').value.trim();
     const checked = document.querySelector('input[name="benefit"]:checked');
     if (checked) state.user.benefit = checked.value;
-    setRole('member', true);
-    closeAllModals();
-    showToast(`Готово! Вы в клубе (${state.user.benefit}) — льготные цены открыты`);
+    setRole('member', true); closeAllModals(); showToast(`Вы в клубе (${state.user.benefit}) — льготные цены открыты`);
   });
 
-  document.getElementById('vipForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const theater = document.getElementById('vipTheater').value;
-    closeAllModals();
-    showToast(`VIP-заявка на «${theater}» отправлена консьержу (демо)`);
-    e.target.reset();
-  });
+  document.getElementById('vipForm').addEventListener('submit', (e) => { e.preventDefault(); closeAllModals(); showToast(`VIP-заявка на «${document.getElementById('vipTheater').value}» отправлена (демо)`); e.target.reset(); });
+  document.getElementById('supportForm').addEventListener('submit', (e) => { e.preventDefault(); closeAllModals(); showToast('Обращение отправлено (демо)'); e.target.reset(); });
 
-  document.getElementById('supportForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    closeAllModals();
-    showToast('Обращение отправлено — менеджер свяжется с вами (демо)');
-    e.target.reset();
-  });
-
-  // Global Triggers
-  document.querySelectorAll('[data-open-modal]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const m = btn.dataset.openModal;
-      if (m === 'account') openAccountModal();
-      else openModal(m);
-    });
-  });
-
-  document.querySelectorAll('[data-event-open]').forEach((btn) => {
-    btn.addEventListener('click', () => openEventModal(btn.dataset.eventOpen));
-  });
-
+  document.querySelectorAll('[data-open-modal]').forEach((btn) => btn.addEventListener('click', () => { btn.dataset.openModal === 'account' ? openAccountModal() : openModal(btn.dataset.openModal); }));
+  document.querySelectorAll('[data-event-open]').forEach((btn) => btn.addEventListener('click', () => openEventModal(btn.dataset.eventOpen)));
   document.getElementById('btnAccount').addEventListener('click', openAccountModal);
   document.getElementById('btnCart').addEventListener('click', openCartModal);
 
-  // Docs & Mobile Menu in Info Modal
   document.querySelectorAll('[data-open-doc]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const isOferta = btn.dataset.openDoc === 'oferta';
       document.getElementById('infoModalTitle').textContent = isOferta ? 'Публичная оферта' : 'Политика конфиденциальности';
       document.getElementById('infoModalBody').innerHTML = isOferta
-        ? `<p style="font-size:14px;color:var(--ink-secondary);line-height:1.65;">Договор оказания информационно-консультативных услуг и бронирования культурных мероприятий. Исполнитель: <strong>ИП Шалякина Анна Евгеньевна</strong> (ИНН 782000473804, ОГРНИП 323784700344140), г. Санкт-Петербург, при поддержке Фонда «Сфера будущего».</p><p style="font-size:14px;color:var(--ink-secondary);line-height:1.65;">В боевой версии сюда подтягивается полный актуальный текст оферты и правил возврата билетов.</p>`
-        : `<p style="font-size:14px;color:var(--ink-secondary);line-height:1.65;">Мы обрабатываем персональные данные (ФИО, телефон, e-mail, категорию льготы) строго для оформления билетов, купонов и информирования об изменениях в репертуаре в соответствии с 152-ФЗ.</p>`;
+        ? `<p style="font-size:14px;color:var(--ink-secondary);line-height:1.65;">Договор оказания информационно-консультативных услуг. Исполнитель: <strong>ИП Шалякина Анна Евгеньевна</strong> (ИНН 782000473804, ОГРНИП 323784700344140), г. Санкт-Петербург, при поддержке Фонда «Сфера будущего».</p>`
+        : `<p style="font-size:14px;color:var(--ink-secondary);line-height:1.65;">Персональные данные обрабатываются строго для оформления билетов, купонов и уведомлений о репертуаре в соответствии с 152-ФЗ.</p>`;
       openModal('info');
     });
   });
@@ -1115,53 +1067,42 @@
     document.getElementById('infoModalTitle').textContent = 'Навигация';
     document.getElementById('infoModalBody').innerHTML = `
       <div class="form-grid" style="gap:10px;">
+        <a href="#hall" class="btn btn--outline" data-mob-link>Интерактивный зал</a>
         <a href="#afisha" class="btn btn--outline" data-mob-link>Афиша событий</a>
+        <a href="#ticket-studio" class="btn btn--outline" data-mob-link>Живой билет и калькулятор</a>
         <a href="#vip-ballet" class="btn btn--dark" data-mob-link>Балет VIP 50 000+</a>
         <a href="#theaters" class="btn btn--outline" data-mob-link>25 театров СПб</a>
-        <a href="#club" class="btn btn--outline" data-mob-link>О клубе и льготах</a>
-        <a href="#faq" class="btn btn--outline" data-mob-link>Частые вопросы</a>
-        <button type="button" class="btn btn--primary" id="mobRoleToggle">
-          ${state.role === 'guest' ? 'Включить демо-вид «Участник клуба»' : 'Переключить на вид «Гость»'}
-        </button>
+        <button type="button" class="btn btn--primary" id="mobRoleToggle">${state.role === 'guest' ? 'Включить вид «Участник клуба»' : 'Переключить на «Гость»'}</button>
         <a href="tel:88005119727" class="btn btn--ghost tnum">8 800 511-97-27</a>
       </div>
     `;
     document.querySelectorAll('[data-mob-link]').forEach((a) => a.addEventListener('click', closeAllModals));
-    document.getElementById('mobRoleToggle').addEventListener('click', () => {
-      setRole(state.role === 'guest' ? 'member' : 'guest');
-      closeAllModals();
-    });
+    document.getElementById('mobRoleToggle').addEventListener('click', () => { setRole(state.role === 'guest' ? 'member' : 'guest'); closeAllModals(); });
     openModal('info');
   });
 
-  // Scroll Reveal Observer (also reveals passed sections on fast anchor jumps)
+  // Scroll Reveal
   const revealPassed = () => {
     const vh = window.innerHeight || 800;
     document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((el) => {
-      if (el.getBoundingClientRect().top < vh + 80) {
-        el.classList.add('is-revealed');
-      }
+      if (el.getBoundingClientRect().top < vh + 100) el.classList.add('is-revealed');
     });
   };
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-revealed');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.05 });
-
+    entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-revealed'); io.unobserve(entry.target); } });
+  }, { threshold: 0.04 });
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-  window.addEventListener('scroll', revealPassed, { passive: true });
-  window.addEventListener('hashchange', () => setTimeout(revealPassed, 120));
-  revealPassed();
 
-  // Initial render
+  // Boot
+  renderHallDetail();
   renderDateStrip();
   populateVenueDropdown();
   renderEvents();
+  renderLiveTicket(false);
   renderVenues();
   renderFaq();
   updateCartBadge();
+  setTimeout(moveCatSlider, 60);
+  revealPassed();
+  initEntrance();
 })();
