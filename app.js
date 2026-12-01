@@ -1094,8 +1094,24 @@
   }, { threshold: 0.04 });
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
-  // VIP Stage: golden dust motes in spotlight
+  // VIP Stage: click to pause/resume seamless ballerina pirouette + golden dust motes
   function initVipStageFx() {
+    const media = document.getElementById('vipStageMedia');
+    const video = document.getElementById('vipBalletVideo');
+    if (video) {
+      video.play().catch(() => {});
+    }
+    if (media && video) {
+      media.addEventListener('click', () => {
+        if (video.paused) {
+          video.play().catch(() => {});
+          showToast('Балерина снова кружится');
+        } else {
+          video.pause();
+          showToast('Видео на паузе');
+        }
+      });
+    }
     const canvas = document.getElementById('vipDustCanvas');
     if (!canvas || reducedMotion) return;
     const ctx = canvas.getContext('2d');
