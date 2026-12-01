@@ -1477,8 +1477,9 @@ button { cursor: pointer; }
 .vip-video-real {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #0D0A0E;
   filter: contrast(1.06) saturate(1.04) brightness(0.96);
   will-change: transform;
 }
