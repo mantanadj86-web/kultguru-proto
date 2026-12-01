@@ -1094,25 +1094,8 @@
   }, { threshold: 0.04 });
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
-  // VIP Stage: click to pause/resume live ballerina video + golden dust motes in spotlight
+  // VIP Stage: golden dust motes in spotlight
   function initVipStageFx() {
-    const media = document.getElementById('vipStageMedia');
-    const video = document.getElementById('vipBalletVideo');
-    if (video) {
-      video.playbackRate = 0.85;
-      video.play().catch(() => {});
-    }
-    if (media && video) {
-      media.addEventListener('click', () => {
-        if (video.paused) {
-          video.play().catch(() => {});
-          showToast('Воспроизведение продолжено');
-        } else {
-          video.pause();
-          showToast('Видео на паузе');
-        }
-      });
-    }
     const canvas = document.getElementById('vipDustCanvas');
     if (!canvas || reducedMotion) return;
     const ctx = canvas.getContext('2d');
