@@ -1094,15 +1094,14 @@
   }, { threshold: 0.04 });
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
-  // VIP Stage: live golden dust motes in spotlight + automatic seamless video playback if assets/ballet-vip.mp4 exists
+  // VIP Stage: click to pause/resume spinning ballerina + golden dust motes in spotlight
   function initVipStageFx() {
-    const video = document.getElementById('vipBalletVideo');
-    if (video) {
-      video.addEventListener('playing', () => {
-        video.hidden = false;
-        video.classList.add('is-playing');
+    const media = document.getElementById('vipStageMedia');
+    if (media) {
+      media.addEventListener('click', () => {
+        const paused = media.classList.toggle('is-paused');
+        showToast(paused ? 'Пируэт на паузе' : 'Балерина снова кружится');
       });
-      video.addEventListener('error', () => { video.hidden = true; });
     }
     const canvas = document.getElementById('vipDustCanvas');
     if (!canvas || reducedMotion) return;
