@@ -1373,6 +1373,87 @@
     requestAnimationFrame(draw);
   }
 
+  // Mobile Fullscreen Theater Stories Hero + Liquid Glass Dock
+  function initMobileStories() {
+    const root = document.getElementById('mobStories');
+    const mobDockCart = document.getElementById('mobDockCart');
+    if (mobDockCart) mobDockCart.addEventListener('click', openCartModal);
+    if (!root) return;
+
+    const mobVid = document.getElementById('mobHeroVideo');
+    if (mobVid) mobVid.play().catch(() => {});
+
+    const stories = [
+      {
+        pill: 'Балет VIP · Мариинский и Михайловский',
+        title: 'Императорские ложи и <em>живой балет</em>',
+        desc: 'Партер 1–4 ряд и бенуар-ложи на аншлаговые премьеры с персональным консьержем.',
+        cta: 'Выбрать VIP-места',
+        action: () => openEventModal('ev-mariinsky-swan'),
+      },
+      {
+        pill: 'Клуб КультГуру · 25 театров СПб',
+        title: 'Театр Петербурга <em>от 30 ₽</em>',
+        desc: 'Льготные билеты и электронные купоны со скидкой до 80% для участников социальной программы.',
+        cta: 'Открыть афишу',
+        action: () => jumpToCategory('club'),
+      },
+      {
+        pill: 'Авторский лекторий · «Пролог»',
+        title: 'Встречи с <em>артистами балета</em>',
+        desc: 'Камерные лекции-беседы перед спектаклем с Александром Сергеевым и цикл по истории балета.',
+        cta: 'Смотреть лекции',
+        action: () => jumpToCategory('lecture'),
+      },
+    ];
+
+    const slides = root.querySelectorAll('[data-ms-slide]');
+    const fills = root.querySelectorAll('[data-ms-fill]');
+    const content = document.getElementById('msContent');
+    const primaryBtn = document.getElementById('msPrimaryBtn');
+    let cur = 0;
+    let startTs = performance.now();
+    const DUR = 5600;
+
+    function showStory(next) {
+      cur = (next + stories.length) % stories.length;
+      startTs = performance.now();
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === cur));
+      fills.forEach((f, i) => { f.style.width = i < cur ? '100%' : '0%'; });
+      content.classList.add('is-switching');
+      setTimeout(() => {
+        const st = stories[cur];
+        document.getElementById('msPill').textContent = st.pill;
+        document.getElementById('msTitle').innerHTML = st.title;
+        document.getElementById('msDesc').textContent = st.desc;
+        primaryBtn.textContent = st.cta;
+        document.getElementById('msCounter').textContent = `${cur + 1} / ${stories.length}`;
+        content.classList.remove('is-switching');
+      }, 160);
+    }
+
+    primaryBtn.addEventListener('click', () => stories[cur].action());
+    document.getElementById('msTapPrev').addEventListener('click', () => showStory(cur - 1));
+    document.getElementById('msTapNext').addEventListener('click', () => showStory(cur + 1));
+
+    let sx = 0;
+    root.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) showStory(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    const tick = (now) => {
+      if (window.innerWidth <= 720 && !reducedMotion) {
+        const p = Math.min(1, (now - startTs) / DUR);
+        if (fills[cur]) fills[cur].style.width = `${(p * 100).toFixed(1)}%`;
+        if (p >= 1) showStory(cur + 1);
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   // Boot
   renderHallDetail();
   renderDateStrip();
@@ -1386,4 +1467,5 @@
   revealPassed();
   initEntrance();
   initVipStageFx();
+  initMobileStories();
 })();

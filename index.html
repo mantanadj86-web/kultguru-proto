@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
 
@@ -100,7 +100,45 @@
   </header>
 
   <main id="top">
-    <!-- Cinematic Velvet Hero with Interactive Cursor Spotlight -->
+    <!-- Mobile-Only Fullscreen Interactive Theater Stories Hero (<=720px) -->
+    <section class="mob-stories" id="mobStories" aria-label="Интерактивные сцены КультГуру">
+      <div class="mob-stories__bars" aria-hidden="true">
+        <div class="mob-stories__bar"><span class="mob-stories__fill" data-ms-fill="0"></span></div>
+        <div class="mob-stories__bar"><span class="mob-stories__fill" data-ms-fill="1"></span></div>
+        <div class="mob-stories__bar"><span class="mob-stories__fill" data-ms-fill="2"></span></div>
+      </div>
+
+      <div class="mob-stories__media">
+        <div class="mob-stories__slide is-active" data-ms-slide="0">
+          <video id="mobHeroVideo" autoplay muted loop playsinline preload="auto" poster="assets/ballet-vip.jpg">
+            <source src="assets/ballet-vip.mp4?v=7" type="video/mp4" />
+          </video>
+        </div>
+        <div class="mob-stories__slide" data-ms-slide="1">
+          <img src="assets/hero-theater.jpg" alt="Императорский зрительный зал Санкт-Петербурга" />
+        </div>
+        <div class="mob-stories__slide" data-ms-slide="2">
+          <img src="assets/drama-stage.jpg" alt="Драматическая сцена и лекторий" />
+        </div>
+      </div>
+
+      <div class="mob-stories__scrim" aria-hidden="true"></div>
+      <div class="mob-stories__tap mob-stories__tap--l" id="msTapPrev" aria-label="Предыдущая сцена"></div>
+      <div class="mob-stories__tap mob-stories__tap--r" id="msTapNext" aria-label="Следующая сцена"></div>
+
+      <div class="mob-stories__content" id="msContent">
+        <div class="mob-stories__pill" id="msPill">Балет VIP · Мариинский и Михайловский</div>
+        <h1 class="mob-stories__title" id="msTitle">Императорские ложи и <em>живой балет</em></h1>
+        <p class="mob-stories__desc" id="msDesc">Партер 1–4 ряд и бенуар-ложи на аншлаговые премьеры с персональным консьержем.</p>
+        <div class="mob-stories__actions">
+          <button type="button" class="btn btn--gold btn--lg" id="msPrimaryBtn" style="flex:1;">Выбрать VIP-места</button>
+          <button type="button" class="btn btn--outline-dark btn--lg" data-open-modal="register">В клуб</button>
+        </div>
+        <div class="mob-stories__hint">Свайпайте или нажимайте по краям экрана · <span id="msCounter" class="tnum">1 / 3</span></div>
+      </div>
+    </section>
+
+    <!-- Desktop Cinematic Velvet Hero -->
     <section class="hero">
       <div class="container">
         <div class="hero__stage" id="heroStage">
@@ -550,6 +588,30 @@
     <span>Чат с поддержкой</span>
   </button>
 
+  <!-- Mobile-Only iOS Liquid Glass Bottom Tab Bar -->
+  <nav class="mob-dock" aria-label="Мобильная навигация">
+    <a href="#afisha" class="mob-dock__item">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Афиша</span>
+    </a>
+    <a href="#hall" class="mob-dock__item">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 14h3"/><path d="M5.5 10.5l1.5-4h2l1 4"/><path d="M18.5 10.5l-1.5-4h-2l-1 4"/></svg>
+      <span>Зал</span>
+    </a>
+    <button type="button" class="mob-dock__item mob-dock__item--gold" data-open-modal="vip">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>VIP</span>
+    </button>
+    <button type="button" class="mob-dock__item" id="mobDockClub" data-open-modal="register">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Клуб</span>
+    </button>
+    <button type="button" class="mob-dock__item" id="mobDockCart">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>Корзина</span>
+    </button>
+  </nav>
+
   <!-- 7 Working Modals -->
   <div class="modal-backdrop" id="modal-event" aria-hidden="true">
     <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
@@ -696,6 +758,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
