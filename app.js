@@ -383,8 +383,8 @@
       curtain.classList.add('is-open');
       stage.classList.add('is-ready');
       runCounters();
-    }, 520);
-    setTimeout(() => curtain.classList.add('is-gone'), 1650);
+    }, 1500);
+    setTimeout(() => curtain.classList.add('is-gone'), 3450);
   }
 
   function runCounters() {
@@ -1098,8 +1098,11 @@
   function initVipStageFx() {
     const video = document.getElementById('vipBalletVideo');
     if (video) {
-      video.addEventListener('playing', () => video.classList.add('is-playing'));
-      video.addEventListener('error', () => { video.style.display = 'none'; });
+      video.addEventListener('playing', () => {
+        video.hidden = false;
+        video.classList.add('is-playing');
+      });
+      video.addEventListener('error', () => { video.hidden = true; });
     }
     const canvas = document.getElementById('vipDustCanvas');
     if (!canvas || reducedMotion) return;
