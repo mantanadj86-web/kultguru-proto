@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <title>КультГуру — Театры Санкт-Петербурга, Балет VIP и Лекторий</title>
+  <meta name="description" content="Единая культурная платформа Санкт-Петербурга: льготные билеты в 25 театров по клубной программе, VIP-ложи на балет и авторские лекции-беседы." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__left">
+        <span class="utility-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Санкт-Петербург · Фонд «Сфера будущего»
+        </span>
+        <span class="utility-item">Ежедневно 09:00–21:00</span>
+        <span class="utility-pill">Интерактивный прототип · Все формы работают</span>
+      </div>
+      <div class="utility-bar__right">
+        <a class="utility-item utility-item--phone tnum" href="tel:88005119727">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          8 800 511-97-27
+        </a>
+        <a class="utility-item" href="https://t.me/rsdbonus" target="_blank" rel="noopener">Telegram</a>
+        <a class="utility-item" href="https://vk.com/cultguru" target="_blank" rel="noopener">ВКонтакте</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="КультГуру — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16"/>
+            <path d="M6 19V9a6 6 0 0 1 12 0v10"/>
+            <path d="M9 19v-5a3 3 0 0 1 6 0v5"/>
+            <circle cx="12" cy="6.5" r="1"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">КультГуру</span>
+          <span class="brand__sub">Театр · Балет · Лекции</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#afisha">Афиша</a>
+        <a href="#vip-ballet" class="nav-vip">Балет VIP 50 000+</a>
+        <a href="#theaters">25 театров СПб</a>
+        <a href="#club">О клубе</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="role-switcher" role="group" aria-label="Демо-переключатель роли">
+          <button type="button" class="role-switcher__btn is-active" data-role="guest">Гость</button>
+          <button type="button" class="role-switcher__btn" data-role="member">Участник клуба</button>
+        </div>
+
+        <button type="button" class="btn btn--ghost" id="btnAccount">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="accountBtnLabel">Войти</span>
+        </button>
+
+        <button type="button" class="btn btn--ghost cart-btn" id="btnCart" aria-label="Открыть корзину">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge is-empty tnum" id="cartBadge">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__card">
+          <div class="hero__content">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow__dot"></span>
+                Культурная платформа Санкт-Петербурга
+              </div>
+              <h1 class="hero__title">
+                Театр, балет и авторские лекции — от <em>клубных билетов</em> до императорских лож
+              </h1>
+              <p class="hero__desc">
+                Объединили социальную программу с льготными билетами в 25 театров Петербурга, авторский лекторий о балете и персональный подбор VIP-мест в Мариинский и Михайловский театры.
+              </p>
+              <div class="hero__actions">
+                <a href="#afisha" class="btn btn--primary btn--lg">Смотреть афишу</a>
+                <button type="button" class="btn btn--outline btn--lg" data-open-modal="register">Вступить в клуб</button>
+              </div>
+            </div>
+
+            <div class="hero__metrics">
+              <div>
+                <div class="metric__val tnum">25</div>
+                <div class="metric__lbl">Театров и залов СПб</div>
+              </div>
+              <div>
+                <div class="metric__val tnum">16 100+</div>
+                <div class="metric__lbl">Оформленных билетов</div>
+              </div>
+              <div>
+                <div class="metric__val tnum">25 мин</div>
+                <div class="metric__lbl">Спокойный резерв при оплате</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__media">
+            <img src="assets/hero-theater.jpg" alt="Исторический зрительный зал театра в Санкт-Петербурге" />
+            <div class="hero__satellite">
+              <div>
+                <div class="satellite__tag">Выбор недели · Премиум-коллекция</div>
+                <div class="satellite__title">«Лебединое озеро» · VIP-ложа</div>
+                <div class="satellite__meta">Мариинский театр · 6 декабря, 19:00</div>
+              </div>
+              <button type="button" class="btn btn--gold btn--sm" data-event-open="ev-mariinsky-swan">Выбрать места</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two Worlds Section -->
+    <section class="section section--tight" data-reveal>
+      <div class="container">
+        <div class="worlds-grid">
+          <article class="world-card world-card--social">
+            <div>
+              <span class="world-badge world-badge--emerald">Социальная программа · Клуб КультГуру</span>
+              <h3>Льготные билеты в 25 театров Петербурга</h3>
+              <p>Открытая афиша для всех гостей и закрытые клубные квоты со скидкой до 80% для граждан РФ, пенсионеров, многодетных семей, студентов и участников программы.</p>
+              <ul class="world-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B7455" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  ТЮЗ, Театр на Литейном, Балтийский дом, Театр Акимова, Филармония
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B7455" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  Электронный купон сразу в личном кабинете и на почте
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B7455" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  Без «404-стен»: сначала видите спектакли, потом вступаете в клуб
+                </li>
+              </ul>
+            </div>
+            <div class="world-card__foot">
+              <div class="world-price">Клубные квоты <strong class="tnum">от 30 ₽ до 600 ₽</strong></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn--primary" data-jump-cat="club">Клубная афиша</button>
+                <button type="button" class="btn btn--outline" data-open-modal="register">Стать участником</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="world-card world-card--vip">
+            <div>
+              <span class="world-badge world-badge--gold">Премиум-направление · Балет и Лекторий</span>
+              <h3>Императорские ложи, партер и авторские лекции</h3>
+              <p>Лучшие места на главные балетные премьеры Мариинского и Михайловского театров с персональным консьержем, а также камерные лекции-беседы с артистами балета.</p>
+              <ul class="world-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8C988" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  VIP-ложи, первые ряды партера и подарочные сертификаты
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8C988" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  Лекции-беседы «Пролог» с Александром Сергеевым и цикл об истории балета
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8C988" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  Доступно без членства в клубе · Оплата для физлиц и компаний
+                </li>
+              </ul>
+            </div>
+            <div class="world-card__foot">
+              <div class="world-price">Лекции и VIP-балет <strong class="tnum">750 ₽ — 180 000 ₽</strong></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn--gold" data-open-modal="vip">Запросить VIP-ложу</button>
+                <button type="button" class="btn btn--outline-dark" data-jump-cat="lecture">Лекторий</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Afisha Section -->
+    <section class="section" id="afisha" data-reveal>
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__dot"></span>Декабрь 2026</div>
+            <h2 class="section__title">Афиша событий Санкт-Петербурга</h2>
+          </div>
+          <p class="section__sub">Выберите дату, направление или театр. Нажмите «Выбрать билет» на любой карточке, чтобы протестировать выбор мест, промокод <strong>GURU10</strong> и всплывающую оплату.</p>
+        </div>
+
+        <div class="member-banner is-guest" id="memberBanner">
+          <div id="memberBannerText">
+            <strong>Вы просматриваете афишу как Гость.</strong> Премиум-балет и лекции доступны сразу; чтобы открыть льготные цены (от 30 ₽), вступите в клуб или переключите демо-режим.
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn--sm btn--primary" data-open-modal="register" id="bannerJoinBtn">Вступить в клуб</button>
+            <button type="button" class="btn btn--sm btn--outline" id="bannerToggleRoleBtn">Включить вид «Участник»</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Date Strip (Pryamaya.ru pattern) -->
+        <div class="date-strip-wrap">
+          <div class="date-strip__label">
+            <span>Календарь · Декабрь</span>
+            <span id="eventsCountLabel" class="tnum">Показано: 12 событий</span>
+          </div>
+          <div class="date-strip" id="dateStrip" role="tablist" aria-label="Фильтр по дате"></div>
+        </div>
+
+        <!-- Category Tabs & Search -->
+        <div class="filter-bar">
+          <div class="cat-tabs" id="catTabs" role="tablist">
+            <button type="button" class="cat-tab is-active" data-cat="all">Все события</button>
+            <button type="button" class="cat-tab" data-cat="club">Театр (Клуб)</button>
+            <button type="button" class="cat-tab" data-cat="vip">Балет VIP 50 000+</button>
+            <button type="button" class="cat-tab" data-cat="lecture">Лекции и Музиторий</button>
+            <button type="button" class="cat-tab" data-cat="excursion">Экскурсии</button>
+          </div>
+          <div class="filter-controls">
+            <select id="venueFilter" class="input-control" aria-label="Фильтр по площадке">
+              <option value="all">Все площадки СПб</option>
+            </select>
+            <input type="search" id="searchInput" class="input-control" placeholder="Поиск спектакля или театра..." aria-label="Поиск по афише" />
+          </div>
+        </div>
+
+        <!-- Dynamic Event Cards -->
+        <div class="events-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIP Ballet Spotlight Band -->
+    <section class="vip-band" id="vip-ballet" data-reveal>
+      <div class="container">
+        <div class="vip-grid">
+          <div class="vip-media">
+            <img src="assets/ballet-vip.jpg" alt="Классический балет на императорской сцене Санкт-Петербурга" />
+          </div>
+          <div>
+            <span class="world-badge world-badge--gold">Премиум-консьерж · Чек от 50 000 ₽</span>
+            <h2 class="section__title" style="color:#fff;margin-top:14px;">Балет в Мариинском и Михайловском — лучшие ложи без поиска</h2>
+            <p style="color:var(--ink-on-dark-muted);margin:14px 0 0;font-size:15px;line-height:1.65;">
+              Организуем визиты на знаковые балеты («Щелкунчик», «Лебединое озеро», «Баядерка», «Жизель»), закрытые предспектаклевые лекции-беседы с артистами и корпоративные вечера в исторических ложах.
+            </p>
+            <div class="vip-features">
+              <div class="vip-feature">
+                <strong>Гарантия лучших мест</strong>
+                <span>Царская и бенуар-ложи, 1–5 ряды партера даже на аншлаговые даты.</span>
+              </div>
+              <div class="vip-feature">
+                <strong>Персональный консьерж</strong>
+                <span>Подбор спектакля, сопровождение, шампанское в антракте и подарочная упаковка.</span>
+              </div>
+              <div class="vip-feature">
+                <strong>Лекция перед спектаклем</strong>
+                <span>Возможность заказать вводную беседу «Пролог» с искусствоведом.</span>
+              </div>
+              <div class="vip-feature">
+                <strong>Для компаний и гостей</strong>
+                <span>Оплата по счёту с закрывающими документами или картой / СБП.</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="button" class="btn btn--gold btn--lg" data-open-modal="vip">Подобрать VIP-билеты</button>
+              <button type="button" class="btn btn--outline-dark btn--lg" data-jump-cat="vip">Смотреть VIP в афише</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 25 Real St. Petersburg Venues -->
+    <section class="section" id="theaters" data-reveal>
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__dot"></span>Партнёрские площадки</div>
+            <h2 class="section__title">25 театров и концертных залов Санкт-Петербурга</h2>
+          </div>
+          <p class="section__sub">Нажмите на любую площадку — отфильтруем афишу или покажем информацию о театре и подписку на квоты (никаких ошибок 404).</p>
+        </div>
+        <div class="venues-grid" id="venuesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3-Step Club Onboarding -->
+    <section class="section" id="club" data-reveal>
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__dot"></span>Социальная программа</div>
+            <h2 class="section__title">Как стать участником клуба за 3 шага</h2>
+          </div>
+          <button type="button" class="btn btn--primary" data-open-modal="register">Зарегистрироваться в клубе</button>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-card__num tnum">01</div>
+            <h3>Регистрация за 1 минуту</h3>
+            <p>Заполните анкету: номер телефона (+7), ФИО, почту и выберите категорию льготы (гражданин РФ, пенсионер, многодетная семья, студент, военнослужащий или инвалид).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-card__num tnum">02</div>
+            <h3>Активация статуса участника</h3>
+            <p>Оформите разовый организационный взнос — сразу после подтверждения система автоматически откроет доступ ко всем клубным квотам в личном кабинете.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-card__num tnum">03</div>
+            <h3>Бронирование и купон на почту</h3>
+            <p>Выбирайте спектакли от 30 ₽, оплачивайте картой или по СБП QR (с комфортным резервом 25 минут) и получайте электронный купон в личном кабинете.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" data-reveal>
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__dot"></span>Помощь и правила</div>
+            <h2 class="section__title">Частые вопросы</h2>
+          </div>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:14px;">
+            <span class="brand__mark" style="background:rgba(255,255,255,0.08);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16"/><path d="M6 19V9a6 6 0 0 1 12 0v10"/><path d="M9 19v-5a3 3 0 0 1 6 0v5"/></svg>
+            </span>
+            <span class="brand__text">
+              <span class="brand__name" style="color:#fff;">КультГуру</span>
+              <span class="brand__sub" style="color:rgba(255,255,255,0.55);">Театр · Балет · Лекции</span>
+            </span>
+          </div>
+          <p style="margin:0 0 12px;line-height:1.6;">
+            ИП Шалякина Анна Евгеньевна, г. Санкт-Петербург.<br/>
+            ИНН 782000473804 · ОГРНИП 323784700344140.<br/>
+            При поддержке Фонда содействия развитию потенциала граждан «Сфера будущего».
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Направления</h4>
+          <ul class="footer-links">
+            <li><a href="#afisha">Афиша спектаклей</a></li>
+            <li><a href="#vip-ballet">Балет VIP и ложи</a></li>
+            <li><button type="button" data-jump-cat="lecture">Лекции и Музиторий</button></li>
+            <li><button type="button" data-jump-cat="excursion">Авторские экскурсии</button></li>
+            <li><a href="#theaters">25 театров СПб</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Участникам</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-open-modal="register">Стать участником клуба</button></li>
+            <li><button type="button" data-open-modal="account">Личный кабинет</button></li>
+            <li><button type="button" data-open-modal="vip">Запрос на VIP-ложу</button></li>
+            <li><button type="button" data-open-doc="oferta">Публичная оферта</button></li>
+            <li><button type="button" data-open-doc="privacy">Политика конфиденциальности</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Контакты и поддержка</h4>
+          <ul class="footer-links">
+            <li><a href="tel:88005119727" class="tnum" style="color:#fff;font-weight:600;">8 800 511-97-27</a></li>
+            <li><a href="mailto:cultguru@mail.ru">cultguru@mail.ru</a></li>
+            <li><a href="https://t.me/rsdbonus" target="_blank" rel="noopener">Telegram: Афиша и акции</a></li>
+            <li><a href="https://t.me/cultureguru" target="_blank" rel="noopener">Telegram: Чат участников</a></li>
+            <li><a href="https://vk.com/cultguru" target="_blank" rel="noopener">ВКонтакте: КультГуру</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2016–2026 КультГуру · Санкт-Петербург. Демонстрационный интерактивный прототип (без реального списания средств).</span>
+        <span>Подготовлено для презентации и согласования концепции</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Support Button (Sp-zp.ru trust pattern) -->
+  <button type="button" class="support-fab" data-open-modal="support" aria-label="Чат с поддержкой">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Чат с поддержкой</span>
+  </button>
+
+  <!-- ======================================================================
+       MODALS (All Popups Fully Functional)
+       ====================================================================== -->
+
+  <!-- 1. Event Detail & Ticket Configurator Modal -->
+  <div class="modal-backdrop" id="modal-event" aria-hidden="true">
+    <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+      <div class="modal__header">
+        <div>
+          <div id="eventModalBadge" class="eyebrow" style="margin-bottom:6px;"></div>
+          <h3 class="modal__title" id="eventModalTitle">Событие</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body" id="eventModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 2. Cart & Demo Checkout Modal -->
+  <div class="modal-backdrop" id="modal-cart" aria-hidden="true">
+    <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+      <div class="modal__header">
+        <h3 class="modal__title" id="cartModalTitle">Корзина и оформление</h3>
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body" id="cartModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 3. Club Registration Modal (Ultimate Member fields) -->
+  <div class="modal-backdrop" id="modal-register" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+      <div class="modal__header">
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px;">Клуб КультГуру</div>
+          <h3 class="modal__title" id="regModalTitle">Вступление в клубную программу</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p style="margin:0 0 18px;font-size:14px;color:var(--ink-secondary);">
+          После отправки формы прототип сразу переключит сайт в режим <strong>«Участник клуба»</strong> и откроет льготные цены в 25 театрах Санкт-Петербурга.
+        </p>
+        <form id="registerForm" class="form-grid">
+          <div class="field">
+            <label for="regPhone">Номер телефона (логин) *</label>
+            <input id="regPhone" type="tel" required placeholder="+7 (911) 000-00-00" value="+7 (911) " />
+          </div>
+          <div class="field">
+            <label for="regName">Фамилия Имя Отчество *</label>
+            <input id="regName" type="text" required placeholder="Иванова Елена Сергеевна" />
+          </div>
+          <div class="field">
+            <label for="regEmail">E-mail (сюда приходят билеты и купоны) *</label>
+            <input id="regEmail" type="email" required placeholder="name@mail.ru" />
+          </div>
+          <div class="field">
+            <label>Статус льготы *</label>
+            <div class="radio-pills">
+              <label class="radio-pill"><input type="radio" name="benefit" value="Гражданин РФ" checked /><span>Гражданин РФ</span></label>
+              <label class="radio-pill"><input type="radio" name="benefit" value="Пенсионер" /><span>Пенсионер</span></label>
+              <label class="radio-pill"><input type="radio" name="benefit" value="Многодетный" /><span>Многодетный</span></label>
+              <label class="radio-pill"><input type="radio" name="benefit" value="Студент" /><span>Студент</span></label>
+              <label class="radio-pill"><input type="radio" name="benefit" value="Военнослужащий" /><span>Военнослужащий</span></label>
+              <label class="radio-pill"><input type="radio" name="benefit" value="Инвалид / член семьи" /><span>Инвалид / член семьи</span></label>
+            </div>
+          </div>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-secondary);cursor:pointer;">
+            <input type="checkbox" required checked style="width:16px;height:16px;margin-top:2px;accent-color:var(--accent-crimson);" />
+            <span>Соглашаюсь с условиями публичной оферты и политикой обработки персональных данных</span>
+          </label>
+          <button type="submit" class="btn btn--primary btn--lg" style="width:100%;">Зарегистрироваться и открыть клубные цены</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Account / Login Modal -->
+  <div class="modal-backdrop" id="modal-account" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="accModalTitle">
+      <div class="modal__header">
+        <h3 class="modal__title" id="accModalTitle">Личный кабинет</h3>
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body" id="accountModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 5. VIP Ballet Concierge Modal -->
+  <div class="modal-backdrop" id="modal-vip" aria-hidden="true">
+    <div class="modal modal--dark" role="dialog" aria-modal="true" aria-labelledby="vipModalTitle">
+      <div class="modal__header">
+        <div>
+          <span class="world-badge world-badge--gold" style="margin-bottom:8px;">VIP-консьерж · Балет и ложи</span>
+          <h3 class="modal__title" id="vipModalTitle" style="color:#fff;">Индивидуальный подбор мест</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <form id="vipForm" class="form-grid">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="vipTheater">Театр</label>
+              <select id="vipTheater">
+                <option>Мариинский театр (Историческая сцена)</option>
+                <option>Мариинский-2 (Новая сцена)</option>
+                <option>Михайловский театр</option>
+                <option>Александринский театр</option>
+                <option>Эрмитажный театр</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vipBudget">Ориентировочный бюджет</label>
+              <select id="vipBudget">
+                <option>50 000 – 100 000 ₽ (Партер / 2 билета)</option>
+                <option>100 000 – 200 000 ₽ (Бенуар / VIP)</option>
+                <option>200 000+ ₽ (Ложа целиком / Корпоратив)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="vipName">Ваше имя *</label>
+              <input id="vipName" type="text" required placeholder="Анна" />
+            </div>
+            <div class="field">
+              <label for="vipPhone">Телефон или Telegram *</label>
+              <input id="vipPhone" type="text" required placeholder="+7 (911) 000-00-00" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="vipNote">Пожелания (дата, спектакль, нужна ли вводная лекция или подарок)</label>
+            <textarea id="vipNote" rows="3" placeholder="Например: «Щелкунчик» в декабре, 2 места в партере + подарочный сертификат"></textarea>
+          </div>
+          <button type="submit" class="btn btn--gold btn--lg" style="width:100%;">Отправить заявку консьержу</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Support / Callback Modal -->
+  <div class="modal-backdrop" id="modal-support" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="supModalTitle">
+      <div class="modal__header">
+        <h3 class="modal__title" id="supModalTitle">Поддержка КультГуру</h3>
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p style="margin:0 0 16px;font-size:14px;color:var(--ink-secondary);">
+          Отвечаем ежедневно с 09:00 до 21:00. По срочным вопросам с билетами звоните <a href="tel:88005119727" style="color:var(--accent-crimson);font-weight:700;">8 800 511-97-27</a> или напишите в Telegram.
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+          <a href="https://t.me/cultureguru" target="_blank" rel="noopener" class="btn btn--dark btn--sm">Чат в Telegram</a>
+          <a href="https://vk.com/cultguru" target="_blank" rel="noopener" class="btn btn--outline btn--sm">Написать ВКонтакте</a>
+        </div>
+        <form id="supportForm" class="form-grid">
+          <div class="field">
+            <label for="supName">Ваше имя *</label>
+            <input id="supName" type="text" required placeholder="Елена" />
+          </div>
+          <div class="field">
+            <label for="supPhone">Телефон для связи *</label>
+            <input id="supPhone" type="tel" required placeholder="+7 (911) 000-00-00" />
+          </div>
+          <div class="field">
+            <label for="supMsg">Ваш вопрос *</label>
+            <textarea id="supMsg" rows="3" required placeholder="Подскажите, как получить купон или вернуть билет..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg" style="width:100%;">Отправить обращение</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Generic Info / Venue / Docs / Mobile Menu Modal -->
+  <div class="modal-backdrop" id="modal-info" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <div class="modal__header">
+        <h3 class="modal__title" id="infoModalTitle">Информация</h3>
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
