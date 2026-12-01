@@ -2363,30 +2363,107 @@ button { cursor: pointer; }
 }
 
 @media (max-width: 720px) {
-  .container { padding: 0 16px; }
+  .container { padding: 0 14px; }
   .utility-bar { display: none; }
   .role-switcher { display: none; }
-  .header__inner { gap: 8px; min-height: 62px; }
+  .header__inner { gap: 8px; min-height: 58px; }
   .brand { gap: 8px; }
   .brand__mark { width: 34px; height: 34px; border-radius: 10px; }
-  .brand__name { font-size: 22px; }
+  .brand__name { font-size: 21px; }
   .brand__sub { display: none; }
   .header__actions { gap: 6px; flex-shrink: 0; }
-  .header__actions .btn--ghost { padding: 8px 10px; min-height: 40px; }
+  .header__actions .btn--ghost { padding: 7px 10px; min-height: 38px; }
   #accountBtnLabel { display: none; }
-  .mobile-menu-btn { width: 40px; height: 40px; }
-  .hero__content { padding: 28px 22px; }
-  .hero__right { padding: 0 22px 26px; }
-  .hero__metrics { grid-template-columns: 1fr; gap: 10px; }
-  .hall-shell, .ticket-stage, .calc-card { padding: 20px; }
+  .mobile-menu-btn { width: 38px; height: 38px; }
+
+  /* Mobile Hero: bright upper theater vista + compact 3-col metrics + clean buttons */
+  .hero { padding: 12px 0 22px; }
+  .hero__stage {
+    min-height: auto;
+    border-radius: 22px;
+  }
+  .hero__bg img {
+    opacity: 0.90;
+    object-position: center 22%;
+  }
+  .hero__bg::after {
+    background: linear-gradient(
+      180deg,
+      rgba(18, 12, 18, 0.28) 0%,
+      rgba(18, 12, 18, 0.48) 32%,
+      rgba(18, 12, 18, 0.86) 62%,
+      rgba(18, 12, 18, 0.96) 100%
+    );
+  }
+  .hero__content {
+    padding: 130px 18px 20px;
+    gap: 18px;
+  }
+  .hero__title {
+    font-size: 32px;
+    line-height: 1.06;
+    margin: 10px 0 12px;
+  }
+  .hero__desc {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .hero__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .hero__actions .btn--lg {
+    padding: 11px 12px;
+    min-height: 44px;
+    font-size: 13px;
+    width: 100%;
+  }
+  .hero__actions .btn:first-child {
+    grid-column: 1 / -1;
+  }
+  .hero__metrics {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding-top: 16px;
+    text-align: center;
+  }
+  .metric__val { font-size: 22px; }
+  .metric__lbl { font-size: 10.5px; line-height: 1.25; }
+
+  .hero__right {
+    padding: 0 18px 18px;
+  }
+  .stage-spotlight-card {
+    max-width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .spotlight-card__title { font-size: 22px; }
+  .spotlight-card__meta { font-size: 12px; margin-bottom: 12px; }
+  .spotlight-card__foot { padding-top: 10px; }
+
+  /* Mobile Sections & Opera Glasses Viewport */
+  .section { padding: 44px 0; }
+  .section__title { font-size: 28px; }
+  .hall-shell, .ticket-stage, .calc-card { padding: 18px; border-radius: 22px; }
+  .hall-bino-viewport { max-width: 266px; height: 134px; }
+  .hall-bino-eye { width: 126px; height: 126px; }
+  .hall-bino-eye--l { left: 8px; }
+  .hall-bino-eye--r { right: 8px; }
   .cat-slider { display: none; }
-  .cat-tabs-wrap { border-radius: 16px; }
+  .cat-tabs-wrap { border-radius: 16px; width: 100%; }
+  .cat-tab { padding: 7px 12px; font-size: 13px; }
   .cat-tab.is-active { background: var(--ink-primary); }
   .input-control { min-width: 0; width: 100%; }
+  .search-bino-wrap { width: 100%; }
   .filter-controls { width: 100%; }
   .events-grid, .vip-features, .form-row-2, .pay-methods, .hall-specs, .calc-result { grid-template-columns: 1fr; }
-  .venues-grid { grid-template-columns: repeat(2, 1fr); }
+  .venues-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .venue-chip { padding: 11px 12px; }
   .footer-grid { grid-template-columns: 1fr; }
+  .support-fab { right: 14px; bottom: 14px; padding: 12px; }
   .support-fab span { display: none; }
   .modal__header, .modal__body { padding-left: 18px; padding-right: 18px; }
 }
