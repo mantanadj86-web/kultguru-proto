@@ -580,9 +580,6 @@
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (max > 0) progressBar.style.width = `${Math.min(100, (sc / max) * 100)}%`;
     siteHeader.classList.toggle('is-scrolled', sc > 24);
-    if (heroBgImg && !reducedMotion && sc < 900) {
-      heroBgImg.style.transform = `scale(1.04) translateY(${(sc * 0.14).toFixed(1)}px)`;
-    }
     if (vipImg && !reducedMotion) {
       const r = vipImg.getBoundingClientRect();
       if (r.top < window.innerHeight && r.bottom > 0) {
