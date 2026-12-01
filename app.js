@@ -30,6 +30,10 @@
       ctaText: 'Выбрать VIP-партер',
       actionType: 'event',
       eventId: 'ev-mariinsky-swan',
+      binoImg: 'assets/ballet-vip.jpg',
+      binoScale: 1.55,
+      binoPos: '52% 42%',
+      binoLabel: 'Вид в бинокль · Крупный план (1–4 ряд)',
     },
     boxes: {
       badge: 'Императорские и бенуар-ложи',
@@ -41,6 +45,10 @@
       access: 'Консьерж-сервис',
       ctaText: 'Запросить ложу у консьержа',
       actionType: 'vip',
+      binoImg: 'assets/ballet-vip.jpg',
+      binoScale: 1.32,
+      binoPos: '68% 46%',
+      binoLabel: 'Вид в бинокль · Ракурс бенуар-ложи',
     },
     beletage: {
       badge: 'Социальная программа · Клуб КультГуру',
@@ -53,6 +61,10 @@
       ctaText: 'Смотреть клубные спектакли',
       actionType: 'cat',
       cat: 'club',
+      binoImg: 'assets/hero-theater.jpg',
+      binoScale: 1.24,
+      binoPos: '50% 56%',
+      binoLabel: 'Вид в бинокль · Панорама бельэтажа',
     },
     balcony: {
       badge: 'Льготные акции · Фонд «Сфера будущего»',
@@ -64,6 +76,10 @@
       access: 'Социальная квота',
       ctaText: 'Вступить в клуб за 1 минуту',
       actionType: 'register',
+      binoImg: 'assets/hero-theater.jpg',
+      binoScale: 1.05,
+      binoPos: '50% 34%',
+      binoLabel: 'Вид в бинокль · Высокий ракурс с люстрой',
     },
   };
 
@@ -409,24 +425,64 @@
     });
   }
 
-  // 2. Interactive Hero Stage Spotlight + Magnetic Buttons + Parallax + Scroll Progress
+  // 2. Interactive Hero Stage Spotlight + Hero Binocular ×2.2 Mode + Magnetic Buttons
   const heroStage = document.getElementById('heroStage');
   const heroSat = document.getElementById('heroSatellite');
+  const btnHeroBino = document.getElementById('btnHeroBino');
+  const heroBinoLabel = document.getElementById('heroBinoLabel');
+  const heroBinoLens = document.getElementById('heroBinoLens');
+  const binoBarrelL = document.getElementById('binoBarrelL');
+  const binoBarrelR = document.getElementById('binoBarrelR');
+  let binoActive = false;
+
+  if (btnHeroBino && heroStage) {
+    btnHeroBino.addEventListener('click', () => {
+      binoActive = !binoActive;
+      heroStage.classList.toggle('is-binocular-mode', binoActive);
+      btnHeroBino.classList.toggle('is-active', binoActive);
+      btnHeroBino.setAttribute('aria-pressed', String(binoActive));
+      heroBinoLabel.textContent = binoActive ? 'Убрать бинокль' : 'Посмотреть в бинокль';
+      if (!binoActive && heroBinoLens) heroBinoLens.classList.remove('is-visible');
+      else showToast('Водите мышкой по залу — оптика ×2.2 активна');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && binoActive) btnHeroBino.click();
+    });
+  }
+
   if (!reducedMotion && heroStage) {
     heroStage.addEventListener('mousemove', (e) => {
       const r = heroStage.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width) * 100;
-      const y = ((e.clientY - r.top) / r.height) * 100;
+      const relX = e.clientX - r.left;
+      const relY = e.clientY - r.top;
+      const x = (relX / r.width) * 100;
+      const y = (relY / r.height) * 100;
       heroStage.style.setProperty('--mx', `${x.toFixed(1)}%`);
       heroStage.style.setProperty('--my', `${y.toFixed(1)}%`);
-      if (heroSat && window.innerWidth > 1080) {
-        const dx = ((e.clientX - r.left) / r.width - 0.5) * 12;
-        const dy = ((e.clientY - r.top) / r.height - 0.5) * 10;
+
+      if (binoActive && heroBinoLens && binoBarrelL && binoBarrelR) {
+        const zoom = 2.2;
+        const bw = r.width * zoom;
+        const bh = r.height * zoom;
+        heroBinoLens.classList.add('is-visible');
+        heroBinoLens.style.transform = `translate3d(${(relX - 134).toFixed(1)}px, ${(relY - 75).toFixed(1)}px, 0) scale(1)`;
+        // Left & right barrels offset slightly for realistic binocular parallax
+        const lx = -(relX - 60) * zoom + 74;
+        const ly = -relY * zoom + 74;
+        const rx = -(relX + 60) * zoom + 74;
+        binoBarrelL.style.backgroundSize = `${bw.toFixed(0)}px ${bh.toFixed(0)}px`;
+        binoBarrelL.style.backgroundPosition = `${lx.toFixed(0)}px ${ly.toFixed(0)}px`;
+        binoBarrelR.style.backgroundSize = `${bw.toFixed(0)}px ${bh.toFixed(0)}px`;
+        binoBarrelR.style.backgroundPosition = `${rx.toFixed(0)}px ${ly.toFixed(0)}px`;
+      } else if (heroSat && window.innerWidth > 1080) {
+        const dx = (relX / r.width - 0.5) * 12;
+        const dy = (relY / r.height - 0.5) * 10;
         heroSat.style.transform = `perspective(900px) rotateY(${dx * 0.6}deg) rotateX(${-dy * 0.6}deg) translate3d(${dx * 0.35}px, ${dy * 0.35}px, 0)`;
       }
     });
     heroStage.addEventListener('mouseleave', () => {
       if (heroSat) heroSat.style.transform = '';
+      if (heroBinoLens) heroBinoLens.classList.remove('is-visible');
     });
   }
 
@@ -522,6 +578,17 @@
         </div>
       </div>
 
+      <div class="hall-bino-box">
+        <div class="hall-bino-viewport is-focusing" id="hallBinoViewport" title="Поводите мышкой, чтобы осмотреть зал в бинокль">
+          <div class="hall-bino-barrels">
+            <div class="hall-bino-eye hall-bino-eye--l"><img src="${z.binoImg}" alt="Вид со своего яруса" style="transform:scale(${z.binoScale});object-position:${z.binoPos};" /></div>
+            <div class="hall-bino-eye hall-bino-eye--r"><img src="${z.binoImg}" alt="Вид со своего яруса" style="transform:scale(${z.binoScale});object-position:${z.binoPos};" /></div>
+            <div class="hall-bino-bridge"></div>
+          </div>
+        </div>
+        <span class="hall-bino-caption">${z.binoLabel} · поводите мышкой</span>
+      </div>
+
       <div class="hall-specs">
         <div class="hall-spec"><span>Обзор сцены</span><strong>${z.view}</strong></div>
         <div class="hall-spec"><span>Акустика</span><strong>${z.acoustics}</strong></div>
@@ -531,6 +598,23 @@
 
       <button type="button" class="btn ${z.actionType === 'vip' || z.actionType === 'event' ? 'btn--gold' : 'btn--primary'} btn--lg" id="hallCtaBtn" style="width:100%;">${z.ctaText}</button>
     `;
+
+    const vp = document.getElementById('hallBinoViewport');
+    if (vp) {
+      setTimeout(() => vp.classList.remove('is-focusing'), 140);
+      if (!reducedMotion) {
+        const imgs = vp.querySelectorAll('img');
+        vp.addEventListener('mousemove', (e) => {
+          const r = vp.getBoundingClientRect();
+          const dx = ((e.clientX - r.left) / r.width - 0.5) * -22;
+          const dy = ((e.clientY - r.top) / r.height - 0.5) * -14;
+          imgs.forEach((im) => { im.style.transform = `scale(${z.binoScale}) translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`; });
+        });
+        vp.addEventListener('mouseleave', () => {
+          imgs.forEach((im) => { im.style.transform = `scale(${z.binoScale})`; });
+        });
+      }
+    }
 
     wrap.querySelectorAll('[data-pick-zone]').forEach((b) => {
       b.addEventListener('click', () => {

@@ -692,8 +692,219 @@ button { cursor: pointer; }
   padding: 36px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: flex-end;
+  gap: 20px;
+}
+
+/* Feature #2: Interactive Opera Glasses Toggle & Floating ×2.2 Optical Lens */
+.hero-bino-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 14, 19, 0.64);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(235, 208, 148, 0.45);
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.22s var(--ease-out);
+  z-index: 6;
+}
+
+.hero-bino-toggle:hover,
+.hero-bino-toggle.is-active {
+  background: var(--gold);
+  border-color: var(--gold-light);
+  color: #141016;
+  box-shadow: 0 8px 24px rgba(207, 164, 84, 0.36);
+}
+
+.hero__stage.is-binocular-mode {
+  cursor: none;
+}
+
+.hero__stage.is-binocular-mode .hero-bino-toggle {
+  cursor: pointer;
+}
+
+.hero-bino-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 268px;
+  height: 150px;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0) scale(0.85);
+  transition: opacity 0.22s ease;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.68));
+}
+
+.hero__stage.is-binocular-mode .hero-bino-lens.is-visible {
+  opacity: 1;
+}
+
+.hero-bino-lens__barrel {
+  position: absolute;
+  top: 0;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  border: 3px solid var(--gold-light);
+  background-image: url('assets/hero-theater.jpg');
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 26px rgba(10, 6, 12, 0.85),
+    inset 0 0 0 2px rgba(235, 208, 148, 0.28);
+  overflow: hidden;
+}
+
+.hero-bino-lens__barrel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 42%, transparent 72%, rgba(235, 208, 148, 0.14) 100%);
+}
+
+.hero-bino-lens__barrel--l { left: 0; }
+.hero-bino-lens__barrel--r { right: 0; }
+
+.hero-bino-lens__bridge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #EBD094, #8D6420);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+.hero-bino-lens__zoom {
+  position: absolute;
+  left: 50%;
+  bottom: -24px;
+  transform: translateX(-50%);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 14, 19, 0.85);
+  border: 1px solid rgba(235, 208, 148, 0.45);
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Feature #1: Opera Glasses Tier View inside #hallDetail */
+.hall-bino-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.hall-bino-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  height: 158px;
+  cursor: move;
+  user-select: none;
+}
+
+.hall-bino-barrels {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hall-bino-eye {
+  position: absolute;
+  top: 4px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid rgba(235, 208, 148, 0.78);
+  background: #0D0A0E;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.hall-bino-eye--l { left: 10px; }
+.hall-bino-eye--r { right: 10px; }
+
+.hall-bino-eye img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out), object-position 0.55s var(--ease-out), filter 0.4s ease;
+  will-change: transform;
+}
+
+.hall-bino-viewport.is-focusing .hall-bino-eye img {
+  filter: blur(4px);
+}
+
+.hall-bino-eye::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 24px rgba(10, 6, 12, 0.85);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hall-bino-bridge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 5px;
+  background: linear-gradient(180deg, #EBD094, #8D6420);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hall-bino-caption {
+  font-size: 11px;
+  color: var(--ink-on-dark-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Feature #3: Opera Glasses Icon in Afisha Search */
+.search-bino-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.search-bino-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--crimson);
+  pointer-events: none;
+  transition: transform 0.25s var(--ease-spring), color 0.2s ease;
+}
+
+.search-bino-wrap:focus-within .search-bino-icon {
+  transform: scale(1.12);
+  color: var(--gold);
+}
+
+.input-control--bino {
+  padding-left: 40px;
 }
 
 .stage-spotlight-card {
