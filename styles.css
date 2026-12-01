@@ -779,6 +779,8 @@ button { cursor: pointer; }
 
 .hall-canvas-wrap {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   background: radial-gradient(ellipse at 50% 0%, rgba(207, 164, 84, 0.22) 0%, rgba(24, 17, 27, 0.95) 68%);
   border-radius: var(--radius-lg);
   border: 1px solid rgba(255, 255, 255, 0.10);
@@ -847,6 +849,8 @@ button { cursor: pointer; }
 }
 
 .hall-detail {
+  min-width: 0;
+  max-width: 100%;
   background: var(--bg-velvet-card);
   border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: var(--radius-lg);
@@ -855,6 +859,7 @@ button { cursor: pointer; }
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
+  overflow: hidden;
 }
 
 .hall-tier-pills {
@@ -1047,16 +1052,17 @@ button { cursor: pointer; }
   z-index: 1;
   border: 0;
   background: transparent;
-  color: var(--ink-secondary);
+  color: var(--ink-primary);
+  opacity: 0.72;
   padding: 9px 16px;
   border-radius: var(--radius-pill);
   font-size: 14px;
   font-weight: 600;
-  transition: color 0.22s ease;
+  transition: color 0.22s ease, opacity 0.22s ease;
 }
 
-.cat-tab:hover { color: var(--ink-primary); }
-.cat-tab.is-active { color: #fff; }
+.cat-tab:hover { opacity: 1; }
+.cat-tab.is-active { color: #fff; opacity: 1; }
 .cat-tab[data-cat="vip"].is-active { color: var(--gold-light); }
 
 .filter-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }

@@ -523,8 +523,9 @@
     const slider = document.getElementById('catSlider');
     const active = document.querySelector('#catTabs .cat-tab.is-active');
     if (!slider || !active || window.innerWidth <= 720) return;
-    slider.style.width = `${active.offsetWidth}px`;
-    slider.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+    const w = Math.ceil(active.getBoundingClientRect().width) + 2;
+    slider.style.width = `${w}px`;
+    slider.style.transform = `translateX(${active.offsetLeft - 5}px)`;
     slider.style.backgroundColor = active.dataset.cat === 'vip' ? '#120E13' : '#17131A';
   }
 
