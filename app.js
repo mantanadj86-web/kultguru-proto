@@ -356,7 +356,7 @@
     payMethod: 'sbp',
   };
 
-  const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+  const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n) + '\u00A0₽';
 
   // Toast helper
   let toastTimer;
@@ -1134,7 +1134,15 @@
     openModal('info');
   });
 
-  // Scroll Reveal Observer
+  // Scroll Reveal Observer (also reveals passed sections on fast anchor jumps)
+  const revealPassed = () => {
+    const vh = window.innerHeight || 800;
+    document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((el) => {
+      if (el.getBoundingClientRect().top < vh + 80) {
+        el.classList.add('is-revealed');
+      }
+    });
+  };
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -1142,9 +1150,12 @@
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.05 });
 
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+  window.addEventListener('scroll', revealPassed, { passive: true });
+  window.addEventListener('hashchange', () => setTimeout(revealPassed, 120));
+  revealPassed();
 
   // Initial render
   renderDateStrip();

@@ -907,7 +907,8 @@ button {
   background: var(--bg-surface);
   color: var(--ink-primary);
   font-size: 14px;
-  min-width: 200px;
+  line-height: 1.2;
+  min-width: 245px;
 }
 
 .input-control:focus {
@@ -1583,9 +1584,19 @@ button {
   gap: 8px;
 }
 
+.radio-pill {
+  position: relative;
+  display: inline-block;
+}
+
 .radio-pill input {
   position: absolute;
   opacity: 0;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -1793,6 +1804,17 @@ button {
   .container { padding: 0 16px; }
   .utility-bar { display: none; }
   .role-switcher { display: none; }
+  .header__inner { gap: 8px; min-height: 62px; }
+  .brand { gap: 8px; }
+  .brand__mark { width: 34px; height: 34px; border-radius: 10px; }
+  .brand__name { font-size: 22px; }
+  .brand__sub { display: none; }
+  .header__actions { gap: 6px; flex-shrink: 0; }
+  .header__actions .btn--ghost { padding: 8px 10px; min-height: 40px; }
+  #accountBtnLabel { display: none; }
+  .mobile-menu-btn { width: 40px; height: 40px; }
+  .input-control { min-width: 0; width: 100%; }
+  .filter-controls { width: 100%; }
   .hero__content { padding: 28px 22px; }
   .hero__metrics { grid-template-columns: 1fr; gap: 10px; }
   .worlds-grid,
