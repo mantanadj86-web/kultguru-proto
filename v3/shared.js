@@ -238,7 +238,7 @@ window.KG3 = (function () {
             <span class="brand-mark">К</span>
             <span class="brand-text">
               <span class="brand-name">КультГуру</span>
-              <span class="brand-sub">Театр · Балет · Экскурсии · Лекторий</span>
+              <span class="brand-sub">Санкт-Петербург</span>
             </span>
           </a>
 
@@ -266,8 +266,9 @@ window.KG3 = (function () {
               <span class="role-dot"></span>
               <span id="authHeaderLabel">${state.isMember ? state.user.name.split(' ')[0] + ' · Клуб ✓' : 'Войти'}</span>
             </button>
-            <button type="button" class="icon-btn" data-open-modal="cartModal">
-              Корзина <span class="cart-badge tabular" id="cartBadge">0</span>
+            <button type="button" class="icon-btn" data-open-modal="cartModal" aria-label="Корзина">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H7"/></svg>
+              <span class="cart-badge tabular" id="cartBadge">0</span>
             </button>
           </div>
         </div>

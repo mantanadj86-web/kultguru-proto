@@ -107,8 +107,8 @@ button, input, select, textarea { font-family: inherit; }
 
 .main-nav { display: flex; align-items: center; gap: 4px; }
 .nav-link {
-  padding: 9px 15px; border-radius: var(--radius-pill);
-  font-size: 15.5px; font-weight: 500; color: var(--ink-secondary);
+  padding: 8px 13px; border-radius: var(--radius-pill);
+  font-size: 15px; font-weight: 500; color: var(--ink-secondary);
   transition: all 0.2s; white-space: nowrap;
 }
 .nav-link:hover { color: var(--ink-primary); background: var(--bg-subtle); }
@@ -135,8 +135,9 @@ button, input, select, textarea { font-family: inherit; }
 }
 .more-dropdown a:hover, .more-dropdown button:hover { background: var(--bg-subtle); }
 
-.header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.header-phone { font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bg-subtle); white-space: nowrap; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.header-phone { font-size: 14px; font-weight: 600; color: var(--ink-secondary); padding: 6px 8px; white-space: nowrap; }
+.header-phone:hover { color: var(--ink-primary); }
 .role-toggle {
   display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline); background: var(--bg-surface); font-size: 13.5px; font-weight: 600; cursor: pointer;
