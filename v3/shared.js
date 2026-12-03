@@ -227,7 +227,7 @@ window.KG3 = (function () {
           <div class="v3-ribbon-links">
             <a href="../index.html" class="v3-ribbon-btn">v1 Оригинал</a>
             <a href="../v2.html" class="v3-ribbon-btn">v2 Одностраничник</a>
-            <button type="button" class="v3-ribbon-btn v3-ribbon-btn--admin" data-open-modal="adminModal">Админка (демо)</button>
+            <a href="admin.html" class="v3-ribbon-btn v3-ribbon-btn--admin">Открыть админку →</a>
           </div>
         </div>
       </div>
@@ -253,8 +253,8 @@ window.KG3 = (function () {
               <button type="button" class="more-btn" id="moreMenuBtn" aria-label="Ещё разделы">•••</button>
               <div class="more-dropdown" id="moreDropdown">
                 <a href="certificates.html">Подарочные сертификаты</a>
+                <a href="admin.html">Админ-панель (Анна · Полина · Яна)</a>
                 <button type="button" data-open-modal="clubModal">Вступить в клуб (300 ₽)</button>
-                <button type="button" data-open-modal="adminModal">Демо-админка Полины</button>
               </div>
             </div>
           </nav>

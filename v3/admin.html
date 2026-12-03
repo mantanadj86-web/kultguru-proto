@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ-панель КультГуру — Анна · Полина · Яна</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4F0; --surface: #FFFFFF; --dark: #141216; --ink: #18161A; --muted: #625D6A;
+      --crimson: #9E1B32; --gold: #C59B4E; --emerald: #1F7A5A; --border: rgba(24,22,26,0.1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', sans-serif; font-size: 15px; background: var(--bg); color: var(--ink); }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar { background: var(--dark); color: #F7F4EE; padding: 24px 18px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; }
+    .sb-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 12px; }
+    .sb-mark { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--crimson), #5E0C1B); color: #E5C27A; display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; }
+    .sb-btn {
+      display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 11px 14px;
+      border-radius: 12px; border: none; background: transparent; color: rgba(247,244,238,0.78);
+      font-size: 14.5px; font-weight: 500; cursor: pointer; text-align: left; transition: all 0.18s;
+    }
+    .sb-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .sb-btn.is-active { background: var(--crimson); color: #fff; font-weight: 600; }
+    .sb-badge { padding: 2px 8px; border-radius: 99px; background: rgba(229,194,122,0.2); color: #E5C27A; font-size: 11.5px; font-weight: 700; }
+    .sb-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); display: grid; gap: 8px; }
+    .sb-back { display: block; text-align: center; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22); color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    .sb-back:hover { border-color: #E5C27A; background: rgba(255,255,255,0.08); }
+
+    /* Main workspace */
+    .main { padding: 28px 34px 56px; max-width: 1260px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .page-h1 { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; margin: 0; line-height: 1.05; }
+    .team-pills { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+    .team-pill { padding: 5px 12px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); font-weight: 600; color: var(--ink); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 26px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .kpi-lbl { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .kpi-val { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700; line-height: 1; }
+    .kpi-sub { font-size: 12.5px; color: var(--emerald); font-weight: 600; margin-top: 6px; }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; margin-bottom: 22px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .panel-title { font-size: 19px; font-weight: 700; margin: 0; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid transparent; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-sm { padding: 7px 13px; font-size: 13px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th { text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    td { padding: 13px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .thumb { width: 56px; height: 38px; border-radius: 8px; object-fit: cover; }
+    .tag { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+    .tag-club { background: rgba(158,27,50,0.1); color: var(--crimson); }
+    .tag-vip { background: rgba(197,155,78,0.18); color: #7C5A18; }
+    .tag-exc { background: rgba(31,122,90,0.12); color: var(--emerald); }
+    .tag-new { background: #FFF2D6; color: #9A5B00; }
+    .tag-ok { background: #E3F6EE; color: var(--emerald); }
+
+    .editor-grid { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 22px; align-items: start; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border); background: #FAF8F5; font-size: 14.5px; font-family: inherit; }
+    .cover-preview { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #141216; }
+    .cover-preview img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+    .cover-cap { padding: 10px 14px; font-size: 12.5px; color: #E5C27A; }
+
+    .export-box { background: #FAF8F5; border: 1px solid var(--border); border-radius: 14px; padding: 16px; font-family: ui-monospace, monospace; font-size: 14px; white-space: pre-line; line-height: 1.7; }
+    .tab-pane { display: none; }
+    .tab-pane.is-active { display: block; }
+
+    .toast { position: fixed; right: 24px; bottom: 24px; background: var(--dark); color: #fff; padding: 12px 20px; border-radius: 99px; border: 1px solid rgba(229,194,122,0.5); font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 99; }
+    .toast.is-show { opacity: 1; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { height: auto; position: static; flex-direction: row; flex-wrap: wrap; padding: 14px; }
+      .sb-brand, .sb-footer { width: 100%; }
+      .sb-btn { width: auto; }
+      .kpi-grid, .editor-grid, .form-row { grid-template-columns: 1fr; }
+      .main { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-mark">К</div>
+        <div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;line-height:1">КультГуру</div><div style="font-size:11px;opacity:.7">Общая админка</div></div>
+      </div>
+      <button type="button" class="sb-btn is-active" data-tab="dash"><span>Сводка и аналитика</span></button>
+      <button type="button" class="sb-btn" data-tab="shows"><span>Афиша (5 разделов)</span><span class="sb-badge tabular" id="showsCnt">6</span></button>
+      <button type="button" class="sb-btn" data-tab="export"><span>Списки для театров</span></button>
+      <button type="button" class="sb-btn" data-tab="vip"><span>VIP-заявки MAX / TG</span><span class="sb-badge">3</span></button>
+      <button type="button" class="sb-btn" data-tab="users"><span>Пользователи</span><span class="sb-badge tabular">4 294</span></button>
+      <div class="sb-footer">
+        <a href="index.html" class="sb-back">← Вернуться на сайт (v3)</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 class="page-h1" id="tabTitle">Сводка и аналитика</h1>
+          <div style="font-size:14px;color:var(--muted)">Единый кабинет для команды — все заказы, VIP-заявки и квоты видны сразу.</div>
+        </div>
+        <div class="team-pills">
+          <span class="team-pill">Анна (Основатель)</span>
+          <span class="team-pill">Полина (Театры)</span>
+          <span class="team-pill">Яна (VIP / Бот)</span>
+        </div>
+      </div>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section class="tab-pane is-active" id="pane-dash">
+        <div class="kpi-grid tabular">
+          <div class="kpi"><div class="kpi-lbl">Пользователей в базе</div><div class="kpi-val">4 294</div><div class="kpi-sub">Перенесено из WordPress</div></div>
+          <div class="kpi"><div class="kpi-lbl">Активных в клубе (300 ₽)</div><div class="kpi-val">2 313</div><div class="kpi-sub">53.8% конверсия в клуб</div></div>
+          <div class="kpi"><div class="kpi-lbl">Исторических заказов</div><div class="kpi-val">19 507</div><div class="kpi-sub">16 208 оплачено · 0 сбоев</div></div>
+          <div class="kpi"><div class="kpi-lbl">VIP-заявок сегодня</div><div class="kpi-val">3</div><div class="kpi-sub">Дубль в MAX + Telegram</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2 class="panel-title">Быстрые действия Полины и Яны</h2></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" onclick="switchTab('shows')">+ Добавить или дублировать спектакль</button>
+            <button type="button" class="btn btn-emerald" onclick="switchTab('export')">Выгрузить список «ФИО — кол-во» в театр</button>
+            <button type="button" class="btn btn-outline" onclick="switchTab('vip')">Открыть новые VIP-заявки (3)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SHOWS & DUPLICATE WITH AUTO COVER -->
+      <section class="tab-pane" id="pane-shows">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title" id="editorHeading">Добавить событие (6 полей — вместо 40 вкладок WordPress)</h2>
+            <span style="font-size:13px;color:var(--muted)">При выборе театра обложка подставляется автоматически</span>
+          </div>
+          <form class="editor-grid" id="showForm">
+            <div>
+              <div class="form-row">
+                <div>
+                  <label>Раздел сайта</label>
+                  <select id="fCat">
+                    <option value="club">По спискам (Клуб 300 ₽)</option>
+                    <option value="vip">VIP театр и Прологи</option>
+                    <option value="excursion">Авторская экскурсия</option>
+                    <option value="lecture">Онлайн-лекторий (запись)</option>
+                    <option value="promo">По промокоду (партнёр)</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Театр / Площадка (автообложка)</label>
+                  <select id="fVenue">
+                    <option value="ТЮЗ им. Брянцева|../assets/drama-stage.jpg">ТЮЗ им. Брянцева</option>
+                    <option value="Театр на Литейном|../assets/theater-comedy.jpg">Театр на Литейном</option>
+                    <option value="Мариинский театр|../assets/ballet-vip.jpg">Мариинский театр (VIP)</option>
+                    <option value="Особняк Кельха|../assets/excursion-mansion.jpg">Особняк Кельха</option>
+                    <option value="Театральный музей|../assets/excursion-museum.jpg">Театральный музей</option>
+                    <option value="Филармония им. Шостаковича|../assets/opera-gala.jpg">Филармония им. Шостаковича</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div><label>Название спектакля / экскурсии</label><input type="text" id="fTitle" value="Ревизор" required /></div>
+                <div><label>Дата и время</label><input type="text" id="fDate" value="21 дек · 19:00" required /></div>
+              </div>
+              <div class="form-row">
+                <div><label>Цена (₽)</label><input type="number" id="fPrice" value="350" required /></div>
+                <div><label>Квота (кол-во мест)</label><input type="number" id="fSeats" value="18" required /></div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:8px">
+                <button type="submit" class="btn btn-primary">Опубликовать в афишу</button>
+                <button type="button" class="btn btn-outline" id="fReset">Очистить</button>
+              </div>
+            </div>
+            <div class="cover-preview">
+              <img id="coverImg" src="../assets/drama-stage.jpg" alt="Превью обложки" />
+              <div class="cover-cap" id="coverCap">Дефолтная обложка: ТЮЗ им. Брянцева (можно заменить своим фото для VIP)</div>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2 class="panel-title">Текущая афиша (нажмите «Дублировать» для повтора с корректировкой)</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Обложка</th><th>Событие</th><th>Раздел</th><th>Дата</th><th>Цена / Квота</th><th>Действие</th></tr></thead>
+              <tbody id="showsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: THEATER EXPORT (FIO — QTY) -->
+      <section class="tab-pane" id="pane-export">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Выгрузка списка «ФИО — количество билетов» для театра</h2>
+            <select id="exportShowSelect" style="width:auto;min-width:280px">
+              <option value="revizor">Ревизор · ТЮЗ им. Брянцева (12 дек 19:00)</option>
+              <option value="zhenitba">Женитьба · Театр на Литейном (13 дек 18:00)</option>
+              <option value="kelkh">Особняк Кельха · Экскурсия (15 дек 15:00)</option>
+            </select>
+          </div>
+          <div class="export-box" id="exportPreview"></div>
+          <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="copyExportBtn">Скопировать текст для Telegram / MAX</button>
+            <button type="button" class="btn btn-emerald" id="csvExportBtn">Скачать Excel (.csv)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: VIP LEADS (MAX + TG) -->
+      <section class="tab-pane" id="pane-vip">
+        <div class="panel">
+          <div class="panel-head"><h2 class="panel-title">Моментальные VIP-заявки (дублируются в MAX и Telegram)</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Время</th><th>Клиент</th><th>Телефон / Канал</th><th>Запрос</th><th>Статус</th></tr></thead>
+              <tbody id="vipTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: USERS (4 294 MIGRATED) -->
+      <section class="tab-pane" id="pane-users">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">База пользователей (4 294 из WordPress)</h2>
+            <input type="search" id="userSearch" placeholder="Поиск по ФИО или телефону..." style="width:280px" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ФИО</th><th>Телефон</th><th>Статус клуба</th><th>Льгота</th><th>Заказов</th></tr></thead>
+              <tbody id="usersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SHOWS = [
+      { id: 1, title: 'Ревизор', venue: 'ТЮЗ им. Брянцева', cat: 'club', catLabel: 'По спискам', date: '12 дек · 19:00', price: 350, seats: 7, img: '../assets/drama-stage.jpg' },
+      { id: 2, title: 'Женитьба', venue: 'Театр на Литейном', cat: 'club', catLabel: 'По спискам', date: '13 дек · 18:00', price: 300, seats: 11, img: '../assets/theater-comedy.jpg' },
+      { id: 3, title: 'Щелкунчик · Партер и ложи', venue: 'Мариинский театр', cat: 'vip', catLabel: 'VIP театр', date: '14 дек · 19:00', price: 54000, seats: 4, img: '../assets/ballet-vip.jpg' },
+      { id: 4, title: 'Особняк Кельха · Готический зал', venue: 'Особняк Кельха', cat: 'excursion', catLabel: 'Экскурсия', date: '15 дек · 15:00', price: 2800, seats: 4, img: '../assets/excursion-mansion.jpg' },
+      { id: 5, title: 'Выставка «Балет. Земные боги»', venue: 'Театральный музей', cat: 'excursion', catLabel: 'Экскурсия', date: '18 дек · 14:00', price: 2200, seats: 6, img: '../assets/excursion-museum.jpg' },
+      { id: 6, title: 'Лебединое озеро · Январь', venue: 'Мариинский театр', cat: 'vip', catLabel: 'VIP театр', date: '5 янв · 19:00', price: 48000, seats: 6, img: '../assets/ballet-rehearsal.jpg' }
+    ];
+
+    const EXPORTS = {
+      revizor: ['Иванова Елена — 2', 'Петров Алексей — 1', 'Смирнова Ольга — 3', 'Кузнецова Марина — 2', 'Соколов Дмитрий — 2', 'Морозова Татьяна — 1'],
+      zhenitba: ['Волкова Наталья — 2', 'Фёдоров Игорь — 2', 'Лебедева Ирина — 1', 'Новикова Светлана — 4'],
+      kelkh: ['Орлова Екатерина — 2', 'Павлов Сергей — 1', 'Зайцева Анна — 2', 'Козлова Вера — 1']
+    };
+
+    const VIPS = [
+      { time: '12:41', name: 'Екатерина М.', phone: '+7 921 445-18-90 (MAX)', req: 'Щелкунчик 14 дек · 2 места партер + пролог', status: 'Новая' },
+      { time: '11:15', name: 'Александр В.', phone: '+7 911 302-77-12 (TG)', req: 'Абонемент на 10 прологов (20 000 ₽)', status: 'В работе' },
+      { time: 'Вчера', name: 'Ольга С.', phone: '+7 905 210-44-01 (Сайт)', req: 'Императорская ложа на 4 гостей (январь)', status: 'Оплачена' }
+    ];
+
+    const USERS = [
+      { name: 'Иванова Елена Сергеевна', phone: '+7 911 555-12-34', club: true, cat: 'Пенсионер', orders: 14 },
+      { name: 'Смирнова Ольга Викторовна', phone: '+7 921 804-19-22', club: true, cat: 'Многодетная семья', orders: 27 },
+      { name: 'Петров Алексей Игоревич', phone: '+7 905 331-08-75', club: true, cat: 'Гражданин РФ', orders: 6 },
+      { name: 'Кузнецова Марина Павловна', phone: '+7 911 712-40-11', club: false, cat: 'Студент', orders: 0 },
+      { name: 'Соколов Дмитрий Андреевич', phone: '+7 921 619-33-04', club: true, cat: 'Семья военнослужащего', orders: 9 }
+    ];
+
+    const TITLES = { dash: 'Сводка и аналитика', shows: 'Афиша · Все 5 разделов', export: 'Списки для театров', vip: 'VIP-заявки MAX / Telegram', users: 'База пользователей (4 294)' };
+    function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('is-show'); setTimeout(() => t.classList.remove('is-show'), 2500); }
+
+    window.switchTab = function (id) {
+      document.querySelectorAll('.sb-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === id));
+      document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('is-active', p.id === 'pane-' + id));
+      document.getElementById('tabTitle').textContent = TITLES[id];
+    };
+    document.querySelectorAll('.sb-btn').forEach((b) => b.onclick = () => switchTab(b.dataset.tab));
+
+    // Auto-cover preview
+    document.getElementById('fVenue').onchange = (e) => {
+      const [name, img] = e.target.value.split('|');
+      document.getElementById('coverImg').src = img;
+      document.getElementById('coverCap').textContent = `Дефолтная обложка: ${name} (подставлена автоматически)`;
+    };
+
+    function renderShows() {
+      document.getElementById('showsCnt').textContent = SHOWS.length;
+      document.getElementById('showsTable').innerHTML = SHOWS.map((s) => `
+        <tr>
+          <td><img class="thumb" src="${s.img}" alt="" /></td>
+          <td><strong>${s.title}</strong><div style="font-size:13px;color:var(--muted)">${s.venue}</div></td>
+          <td><span class="tag ${s.cat === 'vip' ? 'tag-vip' : s.cat === 'excursion' ? 'tag-exc' : 'tag-club'}">${s.catLabel}</span></td>
+          <td class="tabular">${s.date}</td>
+          <td class="tabular"><strong>${s.price.toLocaleString('ru-RU')} ₽</strong> · ${s.seats} мест</td>
+          <td><button type="button" class="btn btn-outline btn-sm" onclick="dupShow(${s.id})">Дублировать с корректировкой</button></td>
+        </tr>
+      `).join('');
+    }
+    window.dupShow = function (id) {
+      const s = SHOWS.find((x) => x.id === id);
+      if (!s) return;
+      document.getElementById('fTitle').value = s.title;
+      document.getElementById('fDate').value = 'Новая дата · 19:00';
+      document.getElementById('fPrice').value = s.price;
+      document.getElementById('fSeats').value = s.seats;
+      document.getElementById('coverImg').src = s.img;
+      document.getElementById('coverCap').textContent = `Обложка скопирована из «${s.title}»`;
+      document.getElementById('editorHeading').textContent = `Дублирование: «${s.title}» — поправьте дату и нажмите «Опубликовать»`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast(`Форма заполнена копией «${s.title}» — измените дату и сохраните!`);
+    };
+
+    document.getElementById('showForm').onsubmit = (e) => {
+      e.preventDefault();
+      const [venue, img] = document.getElementById('fVenue').value.split('|');
+      const catSel = document.getElementById('fCat');
+      SHOWS.unshift({
+        id: Date.now(),
+        title: document.getElementById('fTitle').value,
+        venue, img,
+        cat: catSel.value,
+        catLabel: catSel.options[catSel.selectedIndex].text.split(' (')[0],
+        date: document.getElementById('fDate').value,
+        price: Number(document.getElementById('fPrice').value),
+        seats: Number(document.getElementById('fSeats').value)
+      });
+      renderShows();
+      toast('Событие опубликовано в афишу!');
+    };
+
+    // Export
+    function renderExport() {
+      const key = document.getElementById('exportShowSelect').value;
+      const sel = document.getElementById('exportShowSelect');
+      const title = sel.options[sel.selectedIndex].text;
+      const rows = EXPORTS[key];
+      const total = rows.reduce((s, r) => s + Number(r.split('— ')[1]), 0);
+      document.getElementById('exportPreview').textContent = `${title}\nИтого билетов: ${total}\n\n` + rows.join('\n');
+    }
+    document.getElementById('exportShowSelect').onchange = renderExport;
+    document.getElementById('copyExportBtn').onclick = () => {
+      navigator.clipboard?.writeText(document.getElementById('exportPreview').textContent).catch(() => {});
+      toast('Список «ФИО — кол-во» скопирован для Telegram/MAX!');
+    };
+    document.getElementById('csvExportBtn').onclick = () => {
+      const key = document.getElementById('exportShowSelect').value;
+      const csv = '\uFEFFФИО;Количество билетов\n' + EXPORTS[key].map((r) => r.replace(' — ', ';')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `spisok_${key}.csv`;
+      a.click();
+      toast('Файл Excel (.csv) скачан!');
+    };
+
+    // VIP
+    function renderVips() {
+      document.getElementById('vipTable').innerHTML = VIPS.map((v, idx) => `
+        <tr>
+          <td class="tabular">${v.time}</td>
+          <td><strong>${v.name}</strong></td>
+          <td class="tabular">${v.phone}</td>
+          <td>${v.req}</td>
+          <td><button type="button" class="tag ${v.status === 'Оплачена' ? 'tag-ok' : 'tag-new'}" style="border:none;cursor:pointer" onclick="cycleVip(${idx})">${v.status} ↻</button></td>
+        </tr>
+      `).join('');
+    }
+    window.cycleVip = function (i) {
+      const order = ['Новая', 'В работе', 'Оплачена'];
+      VIPS[i].status = order[(order.indexOf(VIPS[i].status) + 1) % order.length];
+      renderVips();
+      toast(`Статус заявки изменён на «${VIPS[i].status}»`);
+    };
+
+    // Users
+    function renderUsers(q = '') {
+      const s = q.trim().toLowerCase();
+      document.getElementById('usersTable').innerHTML = USERS.filter((u) => !s || (u.name + u.phone).toLowerCase().includes(s)).map((u) => `
+        <tr>
+          <td><strong>${u.name}</strong></td>
+          <td class="tabular">${u.phone}</td>
+          <td><span class="tag ${u.club ? 'tag-ok' : 'tag-new'}">${u.club ? 'Участник клуба ✓' : 'Без взноса'}</span></td>
+          <td>${u.cat}</td>
+          <td class="tabular"><strong>${u.orders}</strong></td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('userSearch').oninput = (e) => renderUsers(e.target.value);
+
+    renderShows(); renderExport(); renderVips(); renderUsers();
+  </script>
+</body>
+</html>
