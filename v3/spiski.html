@@ -27,6 +27,14 @@
       </div>
     </section>
 
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <h2 class="section-title" style="margin-bottom:10px">25 театров и площадок Санкт-Петербурга</h2>
+        <p class="section-sub" style="margin-bottom:22px">Все площадки программы «КультГуру» с адресами — как на текущем rsd-bonus.ru.</p>
+        <div id="theaters25Grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px"></div>
+      </div>
+    </section>
+
     <section class="section section--subtle">
       <div class="container studio-grid">
         <div>
@@ -68,7 +76,7 @@
   </main>
 
   <div id="shellFooter"></div>
-  <script src="shared.js?v=5"></script>
+  <script src="shared.js?v=6"></script>
   <script>
     (function () {
       KG3.mountShell('spiski');
@@ -79,6 +87,28 @@
       }
       render();
       window.addEventListener('kg3:state', render);
+
+      const THEATERS_25 = [
+        ['ТЮЗ им. Брянцева', 'Пионерская пл., 1'], ['Театр на Литейном', 'Литейный пр., 51'],
+        ['Балтийский дом', 'Александровский парк, 4'], ['ДК им. Горького', 'пл. Стачек, 4'],
+        ['ДК им. Ленсовета', 'Каменноостровский пр., 42'], ['Дом Офицеров', 'Литейный пр., 20'],
+        ['Театр Музыкальной комедии', 'Итальянская ул., 13'], ['Театр на Васильевском', 'Средний пр. В.О., 48'],
+        ['Театр «Суббота»', 'Звенигородская ул., 30'], ['ДК Выборгский', 'ул. Комиссара Смирнова, 15'],
+        ['Музей Римского-Корсакова', 'Загородный пр., 28'], ['Театр комедии им. Акимова', 'Невский пр., 56'],
+        ['Театр им. Андрея Миронова', 'Большой пр. П.С., 75'], ['Театр «Буфф»', 'Заневский пр., 26'],
+        ['Молодёжный театр на Фонтанке', 'наб. р. Фонтанки, 114'], ['Театр им. Ленсовета', 'Владимирский пр., 12'],
+        ['Филармония им. Шостаковича', 'Михайловская ул., 2'], ['Государственная Капелла', 'наб. р. Мойки, 20'],
+        ['Мальтийская капелла', 'Садовая ул., 26'], ['Эрмитажный театр', 'Дворцовая наб., 34'],
+        ['Киностудия «Лендок»', 'наб. Крюкова канала, 12'], ['Кинотеатр «Аврора»', 'Невский пр., 60'],
+        ['Санктъ-Петербургъ Опера', 'Галерная ул., 33'], ['Дом молодёжи СПб', 'Новоизмайловский пр., 48'],
+        ['Оркестр «Триумф»', 'Концертные залы СПб']
+      ];
+      document.getElementById('theaters25Grid').innerHTML = THEATERS_25.map(([t, a]) => `
+        <div style="padding:14px 16px;border-radius:14px;background:var(--bg-surface);border:1px solid var(--border-hairline)">
+          <strong style="display:block;font-size:15.5px">${t}</strong>
+          <span style="font-size:13.5px;color:var(--ink-secondary)">${a}</span>
+        </div>
+      `).join('');
 
       const card = document.getElementById('holoCard');
       card?.addEventListener('mousemove', (e) => {

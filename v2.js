@@ -87,7 +87,7 @@
       title: 'Щелкунчик · Царская ложа',
       desc: 'Театральный пролог с балетоведом перед спектаклем и лучшие места в партере и ложах бельэтажа.',
       price: '54 000 ₽',
-      priceSub: 'или через @culturgurubot',
+      priceSub: 'Пролог + лучшие места партера',
       img: 'assets/ballet-vip.jpg',
       eventId: 'ev-vip-1'
     },
@@ -763,8 +763,17 @@
             }).join('')}
           </div>
         </div>
+        <div>
+          <h4 style="margin:0 0 10px;font-size:15px">Безопасность, смена пароля и 152-ФЗ</h4>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-outline btn-sm" id="v2ChangePwdBtn">Сменить / сбросить пароль</button>
+            <button type="button" class="btn btn-outline btn-sm" style="color:var(--accent-crimson)" id="v2DelAccBtn">Удалить аккаунт (152-ФЗ)</button>
+          </div>
+        </div>
       </div>
     `;
+    $('#v2ChangePwdBtn')?.addEventListener('click', () => showToast('Ссылка для смены/сброса пароля отправлена на вашу почту!'));
+    $('#v2DelAccBtn')?.addEventListener('click', () => showToast('Запрос на удаление персональных данных принят (152-ФЗ)'));
     $$('[data-cab-play]', body).forEach((b) => {
       b.onclick = () => {
         const l = EVENTS.find((x) => x.id === b.dataset.cabPlay);
@@ -961,4 +970,12 @@
   renderEvents();
   renderRepertoire();
   syncCartBadge();
+
+  if (!localStorage.getItem('kg_cookie_ok')) {
+    const ck = document.createElement('div');
+    ck.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:92;max-width:440px;background:#141216;color:#F7F4EE;border:1px solid rgba(229,194,122,0.35);border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,0.38);font-size:13px;';
+    ck.innerHTML = `<span>Мы используем cookie. <a href="v3/help.html#legal" style="color:#E5C27A;text-decoration:underline">Политика ПДн</a></span><button type="button" id="v2CkOk" class="btn btn-gold btn-sm">Хорошо</button>`;
+    document.body.appendChild(ck);
+    document.getElementById('v2CkOk').onclick = () => { localStorage.setItem('kg_cookie_ok', '1'); ck.remove(); };
+  }
 })();

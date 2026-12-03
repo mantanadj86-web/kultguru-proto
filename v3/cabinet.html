@@ -78,7 +78,7 @@
 
           <!-- TAB 2: OWNED ONLINE LECTURES -->
           <div class="cab-pane" id="cpane-lectures">
-            <h2 style="font-family:var(--font-serif);font-size:34px;margin:0 0 18px">Мои онлайн-лекции (без GetCourse)</h2>
+            <h2 style="font-family:var(--font-serif);font-size:34px;margin:0 0 18px">Мои онлайн-лекции</h2>
             <div id="cabLecturesList"></div>
           </div>
 
@@ -118,6 +118,22 @@
               </div>
               <button type="submit" class="btn btn-primary btn-sm" style="justify-self:start">Сохранить изменения</button>
             </form>
+
+            <form class="ticket-card form-grid" id="pwdForm">
+              <h3 style="font-family:var(--font-serif);font-size:26px;margin:0">Смена пароля</h3>
+              <div class="form-row-2">
+                <div class="field"><label>Текущий пароль</label><input type="password" required placeholder="••••••••" /></div>
+                <div class="field"><label>Новый пароль</label><input type="password" required placeholder="Минимум 8 символов" /></div>
+              </div>
+              <button type="submit" class="btn btn-outline btn-sm" style="justify-self:start">Обновить пароль</button>
+            </form>
+
+            <div class="ticket-card" style="border-color:rgba(158,27,50,0.28)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+                <div><strong>Удаление учётной записи (152-ФЗ)</strong><div style="font-size:14px;color:var(--ink-secondary)">Вы можете запросить выгрузку или полное удаление ваших персональных данных.</div></div>
+                <button type="button" class="btn btn-outline btn-sm" style="color:var(--accent-crimson);border-color:rgba(158,27,50,0.4)" onclick="KG3.showToast('Запрос на удаление аккаунта отправлен (152-ФЗ)')">Удалить аккаунт</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -125,7 +141,7 @@
   </main>
 
   <div id="shellFooter"></div>
-  <script src="shared.js?v=5"></script>
+  <script src="shared.js?v=6"></script>
   <script>
     (function () {
       KG3.mountShell('cabinet');
@@ -190,6 +206,12 @@
         document.getElementById('cabSideName').textContent = s.user.name;
         document.getElementById('cabCardName').textContent = s.user.name;
         KG3.showToast('Профиль сохранён!');
+      };
+
+      document.getElementById('pwdForm').onsubmit = (e) => {
+        e.preventDefault();
+        e.target.reset();
+        KG3.showToast('Пароль успешно обновлён!');
       };
 
       document.getElementById('cabLogoutBtn').onclick = () => {

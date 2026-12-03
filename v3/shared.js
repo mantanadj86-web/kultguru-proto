@@ -253,6 +253,7 @@ window.KG3 = (function () {
               <button type="button" class="more-btn" id="moreMenuBtn" aria-label="Ещё разделы">•••</button>
               <div class="more-dropdown" id="moreDropdown">
                 <a href="certificates.html">Подарочные сертификаты</a>
+                <a href="help.html">Правила, видеоинструкции и оферта</a>
                 <a href="admin.html">Админ-панель (Анна · Полина · Яна)</a>
                 <button type="button" data-open-modal="clubModal">Вступить в клуб (300 ₽)</button>
               </div>
@@ -321,15 +322,20 @@ window.KG3 = (function () {
                 <a href="spiski.html">По спискам (клуб 300 ₽)</a>
                 <a href="vip.html">VIP театр и Прологи</a>
                 <a href="excursions.html">Авторские экскурсии</a>
-                <a href="lectures.html">Онлайн-лекторий (без GetCourse)</a>
+                <a href="lectures.html">Онлайн-лекторий</a>
                 <a href="certificates.html" style="color:var(--accent-gold-bright)">Подарочные сертификаты ✦</a>
+                <a href="help.html">Правила и видеоинструкции</a>
               </div>
             </div>
             <div>
               <div style="color:#fff;font-weight:700;margin-bottom:8px">Контакты и документы</div>
-              <div class="tabular">Горячая линия: <a href="tel:88005119727" style="color:var(--accent-gold-bright)">8 800 511-97-27</a></div>
+              <div class="tabular">Горячая линия: <a href="tel:88005119727" style="color:var(--accent-gold-bright)">8 800 511-97-27</a> · <a href="mailto:cultguru@mail.ru">cultguru@mail.ru</a></div>
               <div class="tabular">Админ: <a href="tel:+79117601891" style="color:#fff">+7 911 760-18-91</a> (<a href="https://t.me/cultguruadmin" target="_blank" rel="noopener">@cultguruadmin</a>)</div>
-              <div style="margin-top:6px"><a href="https://gosuslugi.ru/snet/67a01d6bcfd63644" target="_blank" rel="noopener" style="color:var(--accent-gold-bright)">Реестр РКН (Госуслуги) ↗</a></div>
+              <div style="margin-top:6px;display:flex;gap:12px;flex-wrap:wrap">
+                <a href="help.html#legal">Публичная оферта</a>
+                <a href="help.html#legal">Политика ПДн</a>
+                <a href="https://gosuslugi.ru/snet/67a01d6bcfd63644" target="_blank" rel="noopener" style="color:var(--accent-gold-bright)">Реестр РКН ↗</a>
+              </div>
             </div>
           </div>
           <div class="footer-legal">
@@ -378,9 +384,21 @@ window.KG3 = (function () {
             <div class="field"><label>Пароль</label><input type="password" value="••••••••" required /></div>
             <button type="submit" class="btn btn-primary">Войти как участник клуба (демо)</button>
           </form>
-          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border-hairline);text-align:center;font-size:14px">
-            Ещё не в клубе? <button type="button" style="background:none;border:none;color:var(--accent-crimson);font-weight:700;cursor:pointer;font-size:14px" id="switchToClubBtn">Зарегистрироваться (300 ₽)</button>
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px">
+            <button type="button" style="background:none;border:none;color:var(--ink-secondary);cursor:pointer;font-size:14px;text-decoration:underline" id="openResetPwdBtn">Забыли пароль?</button>
+            <button type="button" style="background:none;border:none;color:var(--accent-crimson);font-weight:700;cursor:pointer;font-size:14px" id="switchToClubBtn">Регистрация (300 ₽)</button>
           </div>
+        </div>
+      </div>
+      <div class="modal-backdrop" id="resetPwdModal">
+        <div class="modal-card" style="width:min(460px,100%)">
+          <button type="button" class="modal-close" data-close-modal>×</button>
+          <h3 style="font-family:var(--font-serif);font-size:30px;margin:0 0 8px">Восстановление пароля</h3>
+          <p style="font-size:14.5px;color:var(--ink-secondary);margin:0 0 16px">Укажите e-mail или телефон, на который зарегистрирован ваш аккаунт — мы отправим ссылку для сброса пароля.</p>
+          <form class="form-grid" id="resetPwdForm">
+            <div class="field"><label>E-mail или телефон *</label><input type="text" required placeholder="elena@example.ru" /></div>
+            <button type="submit" class="btn btn-primary">Отправить ссылку сброса</button>
+          </form>
         </div>
       </div>
       <div class="modal-backdrop" id="clubModal">
@@ -522,6 +540,25 @@ window.KG3 = (function () {
       closeAllModals();
       openModal('clubModal');
     });
+    document.getElementById('openResetPwdBtn')?.addEventListener('click', () => {
+      closeAllModals();
+      openModal('resetPwdModal');
+    });
+    document.getElementById('resetPwdForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      closeAllModals();
+      showToast('Ссылка для восстановления пароля отправлена на вашу почту!');
+    });
+
+    // Cookie Notice Banner (152-FZ)
+    if (!localStorage.getItem('kg_cookie_ok')) {
+      const ck = document.createElement('div');
+      ck.id = 'cookieBar';
+      ck.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:92;max-width:460px;background:#141216;color:#F7F4EE;border:1px solid rgba(229,194,122,0.35);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,0.38);font-size:13px;';
+      ck.innerHTML = `<span style="line-height:1.4">Мы используем cookie для работы сайта. <a href="help.html#legal" style="color:#E5C27A;text-decoration:underline">Политика ПДн</a></span><button type="button" id="cookieOkBtn" class="btn btn-gold btn-sm" style="padding:7px 14px;font-size:13px">Хорошо</button>`;
+      document.body.appendChild(ck);
+      document.getElementById('cookieOkBtn').onclick = () => { localStorage.setItem('kg_cookie_ok', '1'); ck.remove(); };
+    }
 
     const bubble = document.getElementById('assistantBubble');
     document.getElementById('assistantClose')?.addEventListener('click', () => bubble.classList.add('is-hidden'));

@@ -759,5 +759,29 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js?v=18"></script>
+  <script>
+    (function () {
+      // Non-destructive parity bar (v1 / v2 / v3 / Help / Admin) + 152-FZ Cookie banner
+      var bar = document.createElement('div');
+      bar.style.cssText = 'background:#141216;color:#F7F4EE;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,0.12);padding:7px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;';
+      bar.innerHTML = '<span><strong style="color:#E5C27A">Версия v1 (Первоисточник)</strong> · Полный паритет с rsd-bonus.ru</span>'
+        + '<span style="display:flex;gap:8px;flex-wrap:wrap">'
+        + '<a href="v2.html" style="color:#fff;padding:3px 10px;border:1px solid rgba(255,255,255,0.22);border-radius:99px">v2 Одностраничник</a>'
+        + '<a href="v3/" style="color:#E5C27A;padding:3px 10px;border:1px solid rgba(229,194,122,0.5);border-radius:99px;font-weight:600">v3 Многостраничный →</a>'
+        + '<a href="v3/help.html" style="color:#fff;padding:3px 10px;border:1px solid rgba(255,255,255,0.22);border-radius:99px">Правила и оферта</a>'
+        + '<a href="v3/admin.html" style="color:#fff;padding:3px 10px;background:rgba(158,27,50,0.55);border:1px solid rgba(229,194,122,0.45);border-radius:99px">Админка</a>'
+        + '</span>';
+      document.body.insertBefore(bar, document.body.firstChild);
+
+      if (!localStorage.getItem('kg_cookie_ok')) {
+        var ck = document.createElement('div');
+        ck.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:92;max-width:440px;background:#141216;color:#F7F4EE;border:1px solid rgba(229,194,122,0.35);border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,0.38);font-size:13px;';
+        ck.innerHTML = '<span>Мы используем cookie для работы сайта. <a href="v3/help.html#legal" style="color:#E5C27A;text-decoration:underline">Политика ПДн</a></span>'
+          + '<button type="button" id="v1CkOk" style="padding:7px 14px;border-radius:99px;border:none;background:#D8B165;color:#141216;font-weight:700;cursor:pointer">Хорошо</button>';
+        document.body.appendChild(ck);
+        document.getElementById('v1CkOk').onclick = function () { localStorage.setItem('kg_cookie_ok', '1'); ck.remove(); };
+      }
+    })();
+  </script>
 </body>
 </html>

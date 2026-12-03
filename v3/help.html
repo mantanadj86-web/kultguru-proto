@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Правила, инструкции и документы — КультГуру v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="v3.css?v=4" />
+  <style>
+    .doc-card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 20px; padding: 26px 28px; margin-bottom: 20px; box-shadow: var(--shadow-soft); }
+    .doc-card h2 { font-family: var(--font-serif); font-size: 32px; margin: 0 0 12px; }
+    .doc-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--ink-secondary); }
+    .video-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .guide-tile { padding: 16px; border-radius: 16px; background: var(--bg-subtle); border: 1px solid var(--border-hairline); display: flex; flex-direction: column; gap: 6px; }
+  </style>
+</head>
+<body>
+  <div id="shellHeader"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>Правила, инструкции и документы</span></div>
+        <h1 class="page-title">Правила программы и помощь</h1>
+        <p class="page-lead">Всё, что нужно участнику клуба «КультГуру»: видеоинструкции для телефона, правила посещения театров и экскурсий, возврат билетов, оферта и контакты.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="doc-card" id="guides">
+          <h2>Видеоинструкции для телефона</h2>
+          <p style="color:var(--ink-secondary);margin:0">Короткие пошаговые видео (переносим с rsd-bonus.ru/info/):</p>
+          <div class="video-guides">
+            <div class="guide-tile"><strong>1. Знакомство с сервисом</strong><span style="font-size:14px;color:var(--ink-secondary)">Как устроен клуб и 25 театров СПб</span></div>
+            <div class="guide-tile"><strong>2. Регистрация и взнос 300 ₽</strong><span style="font-size:14px;color:var(--ink-secondary)">Пошаговый вход в программу</span></div>
+            <div class="guide-tile"><strong>3. Как забронировать билет</strong><span style="font-size:14px;color:var(--ink-secondary)">Выбор спектакля и оплата</span></div>
+            <div class="guide-tile"><strong>4. Как отменить запись</strong><span style="font-size:14px;color:var(--ink-secondary)">Порядок запроса возврата в ЛК</span></div>
+            <div class="guide-tile"><strong>5. Получение билета в театре</strong><span style="font-size:14px;color:var(--ink-secondary)">Списки передаются за 2 часа до начала</span></div>
+          </div>
+        </div>
+
+        <div class="doc-card" id="rules">
+          <h2>Правила участников программы «КультГуру»</h2>
+          <ul class="doc-list">
+            <li><strong>Театры «По спискам»:</strong> после оплаты разового оргвзноса 300 ₽ открывается доступ к льготным квотам 25 театров Санкт-Петербурга.</li>
+            <li><strong>Передача списков:</strong> списки «ФИО — количество билетов» передаются администратору театра за 2 часа до начала спектакля. Приходите за 25–30 минут.</li>
+            <li><strong>Экскурсии:</strong> сбор группы за 10 минут до начала; максимальное ожидание опоздавших — 10 минут. Посещение с животными не допускается.</li>
+            <li><strong>Возврат и отмена:</strong> запрос возврата оформляется в Личном кабинете (срок рассмотрения по ЗоЗПП — до 10 рабочих дней). Однократный оргвзнос 300 ₽ за вступление в клуб не возвращается.</li>
+          </ul>
+        </div>
+
+        <div class="doc-card" id="legal">
+          <h2>Публичная оферта, Политика конфиденциальности и Контакты</h2>
+          <p style="color:var(--ink-secondary);margin:0 0 12px">Публичная оферта от 25.10.2024 и Политика обработки персональных данных (152-ФЗ РФ) действуют для всех услуг сервиса «КультГуру».</p>
+          <ul class="doc-list">
+            <li><strong>Исполнитель:</strong> ИП Шалякина Анна Евгеньевна · ИНН 782000473804 · ОГРНИП 323784700344140 · 190000, г. Санкт-Петербург</li>
+            <li><strong>При поддержке:</strong> Фонд «Сфера будущего»</li>
+            <li><strong>Горячая линия:</strong> <a href="tel:88005119727" style="color:var(--accent-crimson);font-weight:600">8 800 511-97-27</a> · E-mail: <a href="mailto:cultguru@mail.ru" style="color:var(--accent-crimson);font-weight:600">cultguru@mail.ru</a></li>
+            <li><strong>Администратор заказов (MAX / TG / VK):</strong> <a href="tel:+79117601891">+7 911 760-18-91</a> · <a href="https://t.me/cultguruadmin" target="_blank" rel="noopener">@cultguruadmin</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="shellFooter"></div>
+  <script src="shared.js?v=6"></script>
+  <script>KG3.mountShell('help');</script>
+</body>
+</html>
