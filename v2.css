@@ -160,9 +160,9 @@ button, input, select, textarea { font-family: inherit; }
   display: grid; place-items: center;
   font-family: var(--font-serif); font-weight: 700; font-size: 20px;
 }
-.brand-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
-.brand-name { font-family: var(--font-serif); font-size: 22px; font-weight: 700; }
-.brand-sub { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-text { display: flex; flex-direction: column; gap: 5px; line-height: 1; min-width: 0; }
+.brand-name { font-family: var(--font-serif); font-size: 22px; font-weight: 700; line-height: 0.95; }
+.brand-sub { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 
 .main-nav { display: flex; align-items: center; gap: 4px; }
 .nav-link {

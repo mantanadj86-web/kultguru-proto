@@ -101,9 +101,9 @@ button, input, select, textarea { font-family: inherit; }
   background: linear-gradient(135deg, var(--accent-crimson), #5E0C1B); color: var(--accent-gold-bright);
   display: grid; place-items: center; font-family: var(--font-serif); font-weight: 700; font-size: 20px;
 }
-.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-name { font-family: var(--font-serif); font-size: 26px; font-weight: 700; }
-.brand-sub { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-secondary); }
+.brand-text { display: flex; flex-direction: column; gap: 5px; line-height: 1; }
+.brand-name { font-family: var(--font-serif); font-size: 26px; font-weight: 700; line-height: 0.95; }
+.brand-sub { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-secondary); margin-top: 2px; }
 
 .main-nav { display: flex; align-items: center; gap: 4px; }
 .nav-link {
