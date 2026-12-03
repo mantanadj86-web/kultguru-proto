@@ -311,7 +311,7 @@ button, input, select, textarea { font-family: inherit; }
 .date-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
 .date-pill {
   flex: 0 0 auto; min-width: 72px; padding: 10px 14px; border-radius: 14px;
-  border: 1px solid var(--border-hairline); background: var(--bg-surface); text-align: center; cursor: pointer;
+  border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--ink-primary); text-align: center; cursor: pointer;
 }
 .date-pill.is-active { background: var(--accent-crimson); border-color: var(--accent-crimson); color: #fff; }
 .date-pill-day { font-size: 12px; text-transform: uppercase; opacity: 0.78; }
@@ -604,6 +604,16 @@ html[data-theme="hall"] .month-btn.is-active {
   background: var(--accent-gold);
   border-color: var(--accent-gold);
   color: #141118;
+}
+html[data-theme="hall"] .date-pill,
+html[data-theme="hall"] .cal-day,
+html[data-theme="hall"] .search-input,
+html[data-theme="hall"] .venue-dd-btn,
+html[data-theme="hall"] .venue-dd-opt {
+  color: #F7F4EE;
+}
+html[data-theme="hall"] .date-pill.is-weekend:not(.is-active) .date-pill-day {
+  color: var(--accent-gold-bright);
 }
 body { transition: background-color 0.45s ease, color 0.45s ease; }
 

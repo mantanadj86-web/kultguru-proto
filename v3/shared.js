@@ -485,16 +485,16 @@ window.KG3 = (function () {
         </div>
       </div>
       <div class="modal-backdrop" id="bisModal">
-        <div class="modal-card modal-card--dark" style="width:min(480px,100%);text-align:center">
+        <div class="modal-card modal-card--dark" style="width:min(490px,100%);text-align:center">
           <button type="button" class="modal-close" data-close-modal>×</button>
-          <div style="font-size:34px;margin-bottom:6px">✦</div>
+          <div style="font-size:32px;margin-bottom:6px;color:var(--accent-gold-bright)">✦</div>
           <h3 style="font-family:var(--font-serif);font-size:34px;margin:0 0 8px;color:var(--accent-gold-bright)">Браво! Вы вызвали на бис</h3>
-          <p style="font-size:15px;color:var(--ink-on-dark-muted);margin:0 0 18px">Вы нашли скрытую театральную пасхалку КультГуру! Заберите секретный промокод на скидку:</p>
-          <div style="display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,0.07);border:1px solid rgba(229,194,122,0.45);margin-bottom:16px">
-            <strong style="font-family:monospace;font-size:22px;letter-spacing:0.14em;color:#E5C27A">BIS10</strong>
-            <button type="button" class="btn btn-gold btn-sm" onclick="navigator.clipboard?.writeText('BIS10');KG3.showToast('Секретный промокод BIS10 скопирован!')">Скопировать</button>
+          <p style="font-size:15px;color:var(--ink-on-dark-muted);margin:0 0 18px">Вы нашли скрытую театральную пасхалку КультГуру! Подпишитесь на наш Telegram-бот или канал MAX — и бот сразу пришлёт ваш секретный подарок.</p>
+          <div style="display:grid;gap:10px;margin-bottom:14px">
+            <a href="https://t.me/culturgurubot?start=easter_bis" target="_blank" rel="noopener" class="btn btn-tg">Забрать подарок в @culturgurubot</a>
+            <a href="https://max.ru/channel_cultguru" target="_blank" rel="noopener" class="btn btn-max">Подписаться на канал в MAX</a>
           </div>
-          <p style="font-size:12.5px;color:var(--ink-on-dark-muted);margin:0">Подсказка: 5 кликов по логотипу «К» — такую же пасхалку можно подарить зрителям на запуске!</p>
+          <p style="font-size:12.5px;color:var(--ink-on-dark-muted);margin:0">Промокод выдаётся внутри бота после проверки подписки на канал.</p>
         </div>
       </div>
       <div class="toast" id="toast"></div>

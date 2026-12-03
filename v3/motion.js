@@ -221,7 +221,6 @@
     setTimeout(() => {
       initNightHall();
       initTicketFlip();
-      initGlassLens();
       initOdometersAndMagnetics();
       initEasterEgg();
     }, 60);
