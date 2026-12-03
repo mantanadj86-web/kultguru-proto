@@ -197,7 +197,7 @@ button, input, select, textarea { font-family: inherit; }
   filter: brightness(1.08);
 }
 .hero-spotlight { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(560px circle at var(--mx, 65%) var(--my, 40%), rgba(229, 194, 122, 0.16), transparent 62%); }
-.hero-stack { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px; width: 100%; }
+.hero-stack { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, 460px); gap: 34px; align-items: center; }
 
 /* 4 Curated Collection Tiles inside Hero bottom (Gorbilet style, fits cleanly on 1366/1440/1920!) */
