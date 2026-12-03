@@ -381,6 +381,22 @@ button, input, select, textarea { font-family: inherit; }
 .promo-blur-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 14px; letter-spacing: 0.1em; color: var(--accent-crimson); filter: blur(4px); user-select: none; }
 .promo-blur-code.is-unlocked { filter: none; user-select: all; }
 
+.vip-features-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 24px;
+}
+.vip-feat-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 15px 17px;
+}
+.vip-feat-card strong { display: block; font-size: 15.5px; color: #fff; margin-bottom: 4px; }
+.vip-feat-card span { font-size: 13.5px; color: var(--ink-on-dark-muted); line-height: 1.45; }
+@media (max-width: 640px) { .vip-features-2x2 { grid-template-columns: 1fr; } }
+
 /* ---------- VIP Ballerina Showcase, Repertoire, Hall Binoculars, 3D Card ---------- */
 .vip-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; }
 .vip-video-frame { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(229, 194, 122, 0.35); box-shadow: 0 32px 70px rgba(0,0,0,0.55); aspect-ratio: 16 / 9; background: #0D0B0F; }
