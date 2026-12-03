@@ -261,11 +261,10 @@ window.KG3 = (function () {
 
           <div class="header-actions">
             <a href="tel:88005119727" class="header-phone tabular">8 800 511-97-27</a>
-            <button type="button" class="role-toggle ${state.isMember ? 'is-member' : ''}" id="roleToggleBtn">
+            <button type="button" class="role-toggle ${state.isMember ? 'is-member' : ''}" id="authHeaderBtn">
               <span class="role-dot"></span>
-              <span id="roleToggleLabel">${state.isMember ? 'Участник клуба ✓' : 'Гость'}</span>
+              <span id="authHeaderLabel">${state.isMember ? state.user.name.split(' ')[0] + ' · Клуб ✓' : 'Войти'}</span>
             </button>
-            <button type="button" class="icon-btn" data-open-modal="cabinetModal">ЛК</button>
             <button type="button" class="icon-btn" data-open-modal="cartModal">
               Корзина <span class="cart-badge tabular" id="cartBadge">0</span>
             </button>
@@ -369,6 +368,21 @@ window.KG3 = (function () {
       <!-- Shared Modals -->
       <div class="modal-backdrop" id="cartModal"><div class="modal-card"><button type="button" class="modal-close" data-close-modal>×</button><h3 style="font-family:var(--font-serif);font-size:30px;margin:0 0 12px">Ваша корзина</h3><div id="cartModalBody"></div></div></div>
       <div class="modal-backdrop" id="cabinetModal"><div class="modal-card modal-card--wide"><button type="button" class="modal-close" data-close-modal>×</button><h3 style="font-family:var(--font-serif);font-size:30px;margin:0 0 14px" id="cabUserName">Личный кабинет</h3><div id="cabinetModalBody"></div></div></div>
+      <div class="modal-backdrop" id="authModal">
+        <div class="modal-card" style="width:min(480px,100%)">
+          <button type="button" class="modal-close" data-close-modal>×</button>
+          <h3 style="font-family:var(--font-serif);font-size:32px;margin:0 0 8px">Вход в Личный кабинет</h3>
+          <p style="font-size:14.5px;color:var(--ink-secondary);margin:0 0 18px">Для всех 4 294 действующих пользователей сохранится прежний логин и пароль с rsd-bonus.ru.</p>
+          <form class="form-grid" id="loginForm">
+            <div class="field"><label>Телефон или E-mail</label><input type="text" id="loginInput" value="elena@example.ru" required /></div>
+            <div class="field"><label>Пароль</label><input type="password" value="••••••••" required /></div>
+            <button type="submit" class="btn btn-primary">Войти как участник клуба (демо)</button>
+          </form>
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border-hairline);text-align:center;font-size:14px">
+            Ещё не в клубе? <button type="button" style="background:none;border:none;color:var(--accent-crimson);font-weight:700;cursor:pointer;font-size:14px" id="switchToClubBtn">Зарегистрироваться (300 ₽)</button>
+          </div>
+        </div>
+      </div>
       <div class="modal-backdrop" id="clubModal">
         <div class="modal-card">
           <button type="button" class="modal-close" data-close-modal>×</button>
@@ -482,15 +496,32 @@ window.KG3 = (function () {
     });
     document.addEventListener('click', () => document.getElementById('moreDropdown')?.classList.remove('is-open'));
 
-    document.getElementById('roleToggleBtn')?.addEventListener('click', () => {
-      state.isMember = !state.isMember;
-      saveState();
-      const btn = document.getElementById('roleToggleBtn');
-      const lbl = document.getElementById('roleToggleLabel');
+    function syncAuthBtn() {
+      const btn = document.getElementById('authHeaderBtn');
+      const lbl = document.getElementById('authHeaderLabel');
+      if (!btn || !lbl) return;
       btn.classList.toggle('is-member', state.isMember);
-      lbl.textContent = state.isMember ? 'Участник клуба ✓' : 'Гость';
-      showToast(state.isMember ? 'Режим «Участник клуба»: открыты клубные цены и промокоды!' : 'Режим «Гость»');
+      lbl.textContent = state.isMember ? `${state.user.name.split(' ')[0]} · Клуб ✓` : 'Войти';
+    }
+
+    document.getElementById('authHeaderBtn')?.addEventListener('click', () => {
+      if (state.isMember) openModal('cabinetModal');
+      else openModal('authModal');
+    });
+
+    document.getElementById('loginForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.isMember = true;
+      saveState();
+      syncAuthBtn();
+      closeAllModals();
+      showToast('Вы вошли в Личный кабинет! Клубные цены и промокоды открыты ✓');
       window.dispatchEvent(new CustomEvent('kg3:state'));
+    });
+
+    document.getElementById('switchToClubBtn')?.addEventListener('click', () => {
+      closeAllModals();
+      openModal('clubModal');
     });
 
     const bubble = document.getElementById('assistantBubble');
@@ -504,9 +535,8 @@ window.KG3 = (function () {
       state.user.name = document.getElementById('clubName').value.trim() || state.user.name;
       saveState();
       closeAllModals();
-      document.getElementById('roleToggleBtn')?.classList.add('is-member');
-      const lbl = document.getElementById('roleToggleLabel'); if (lbl) lbl.textContent = 'Участник клуба ✓';
-      showToast('Добро пожаловать в клуб КультГуру!');
+      syncAuthBtn();
+      showToast('Добро пожаловать в клуб КультГуру! Открыт ваш Личный кабинет.');
       window.dispatchEvent(new CustomEvent('kg3:state'));
     });
 
@@ -659,8 +689,22 @@ window.KG3 = (function () {
             }).join('')}
           </div>
         </div>
+        <div style="display:flex;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--border-hairline)">
+          <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Выйти из аккаунта</button>
+        </div>
       </div>
     `;
+    document.getElementById('logoutBtn')?.addEventListener('click', () => {
+      state.isMember = false;
+      saveState();
+      const btn = document.getElementById('authHeaderBtn');
+      const lbl = document.getElementById('authHeaderLabel');
+      btn?.classList.remove('is-member');
+      if (lbl) lbl.textContent = 'Войти';
+      closeAllModals();
+      showToast('Вы вышли из аккаунта');
+      window.dispatchEvent(new CustomEvent('kg3:state'));
+    });
     body.querySelectorAll('[data-cab-play]').forEach((b) => {
       b.onclick = () => {
         const l = EVENTS.find((x) => x.id === b.dataset.cabPlay);

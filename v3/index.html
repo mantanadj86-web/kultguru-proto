@@ -189,7 +189,7 @@
 
   <div id="shellFooter"></div>
 
-  <script src="shared.js?v=3"></script>
+  <script src="shared.js?v=4"></script>
   <script>
     (function () {
       KG3.mountShell('home');
@@ -209,6 +209,7 @@
         { id: 'ev-club-1', badge: 'По спискам · Клуб 300 ₽', meta: '12 декабря · 19:00 · 7 мест', title: 'Ревизор · ТЮЗ им. Брянцева', desc: 'Классика на большой сцене по клубным спискам без печати PDF.', price: '350 ₽', sub: 'вместо 2 400 ₽ в клубе', img: '../assets/drama-stage.jpg' }
       ];
       let pIdx = 0;
+      let premTimer = null;
       function renderPrem() {
         const p = PREMS[pIdx];
         document.getElementById('premImg').src = p.img;
@@ -219,8 +220,16 @@
         document.getElementById('premPrice').innerHTML = `${p.price} <small>${p.sub}</small>`;
         document.getElementById('premLink').href = `event.html?id=${p.id}`;
       }
-      document.getElementById('premPrev')?.addEventListener('click', () => { pIdx = (pIdx - 1 + PREMS.length) % PREMS.length; renderPrem(); });
-      document.getElementById('premNext')?.addEventListener('click', () => { pIdx = (pIdx + 1) % PREMS.length; renderPrem(); });
+      function startPremAuto() {
+        clearInterval(premTimer);
+        premTimer = setInterval(() => { pIdx = (pIdx + 1) % PREMS.length; renderPrem(); }, 5000);
+      }
+      const premCard = document.querySelector('.premiere-card');
+      premCard?.addEventListener('mouseenter', () => clearInterval(premTimer));
+      premCard?.addEventListener('mouseleave', startPremAuto);
+      document.getElementById('premPrev')?.addEventListener('click', () => { pIdx = (pIdx - 1 + PREMS.length) % PREMS.length; renderPrem(); startPremAuto(); });
+      document.getElementById('premNext')?.addEventListener('click', () => { pIdx = (pIdx + 1) % PREMS.length; renderPrem(); startPremAuto(); });
+      startPremAuto();
 
       // Afisha state
       let activeMonth = 'dec', activeDate = 'all', activeCat = 'all', search = '';
