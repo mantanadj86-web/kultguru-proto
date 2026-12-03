@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="v3.css?v=3" />
+  <link rel="stylesheet" href="v3.css?v=4" />
 </head>
 <body>
 
@@ -62,7 +62,9 @@
 
         <aside class="premiere-card" aria-label="Премьера недели">
           <div class="premiere-media">
-            <img id="premImg" src="../assets/ballet-vip.jpg" alt="Премьера недели" />
+            <img class="prem-slide is-active" src="../assets/ballet-vip.jpg" alt="Щелкунчик" />
+            <img class="prem-slide" src="../assets/excursion-mansion.jpg" alt="Особняк Кельха" />
+            <img class="prem-slide" src="../assets/drama-stage.jpg" alt="Ревизор" />
             <span class="premiere-badge" id="premBadge">VIP · Мариинский театр</span>
             <div class="premiere-nav">
               <button type="button" class="premiere-arrow" id="premPrev" aria-label="Предыдущая">←</button>
@@ -212,13 +214,18 @@
       let premTimer = null;
       function renderPrem() {
         const p = PREMS[pIdx];
-        document.getElementById('premImg').src = p.img;
-        document.getElementById('premBadge').textContent = p.badge;
-        document.getElementById('premMeta').textContent = p.meta;
-        document.getElementById('premTitle').textContent = p.title;
-        document.getElementById('premDesc').textContent = p.desc;
-        document.getElementById('premPrice').innerHTML = `${p.price} <small>${p.sub}</small>`;
-        document.getElementById('premLink').href = `event.html?id=${p.id}`;
+        document.querySelectorAll('.prem-slide').forEach((im, i) => im.classList.toggle('is-active', i === pIdx));
+        const body = document.querySelector('.premiere-body');
+        body.classList.add('is-fading');
+        setTimeout(() => {
+          document.getElementById('premBadge').textContent = p.badge;
+          document.getElementById('premMeta').textContent = p.meta;
+          document.getElementById('premTitle').textContent = p.title;
+          document.getElementById('premDesc').textContent = p.desc;
+          document.getElementById('premPrice').innerHTML = `${p.price} <small>${p.sub}</small>`;
+          document.getElementById('premLink').href = `event.html?id=${p.id}`;
+          body.classList.remove('is-fading');
+        }, 160);
       }
       function startPremAuto() {
         clearInterval(premTimer);
