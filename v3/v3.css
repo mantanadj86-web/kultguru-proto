@@ -207,6 +207,8 @@ button, input, select, textarea { font-family: inherit; }
   gap: 14px;
 }
 .hc-tile {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -221,6 +223,7 @@ button, input, select, textarea { font-family: inherit; }
   text-align: left;
   transition: transform 0.22s var(--ease-out), border-color 0.2s, background 0.2s;
 }
+.hc-tile:active { transform: scale(0.98); }
 .hc-tile:hover {
   transform: translateY(-3px);
   border-color: var(--accent-gold-bright);
@@ -487,6 +490,20 @@ button, input, select, textarea { font-family: inherit; }
 .mobile-dock { display: none; }
 
 /* ---------- Responsive (375px Bulletproof) ---------- */
+/* Responsive header tuning for 1081px–1420px laptops so Cart NEVER clips at 100% zoom */
+@media (max-width: 1420px) {
+  .brand-sub { display: none; }
+  .brand-name { font-size: 22px; }
+  .nav-link { padding: 7px 10px; font-size: 14px; }
+  .header-phone { font-size: 13.5px; padding: 6px 10px; }
+  .role-toggle { padding: 6px 11px; font-size: 13px; }
+  .icon-btn { height: 36px; padding: 0 11px; font-size: 13.5px; }
+  .header-inner { gap: 8px; }
+  .header-actions { gap: 6px; }
+}
+@media (max-width: 1220px) {
+  .header-phone { display: none; }
+}
 @media (max-width: 1080px) {
   .main-nav, .header-phone { display: none; }
   .events-grid, .cert-grid, .sub-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }

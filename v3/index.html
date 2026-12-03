@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="v3.css?v=7" />
+  <link rel="stylesheet" href="v3.css?v=8" />
 </head>
 <body>
 
@@ -340,8 +340,11 @@
       };
       document.getElementById('hcWeekend')?.addEventListener('click', () => {
         activeMonth = 'dec'; activeDate = 'dec-12'; activeCat = 'all';
+        document.querySelectorAll('#monthSwitch .month-btn').forEach((mb) => mb.classList.toggle('is-active', mb.dataset.month === 'dec'));
+        document.querySelectorAll('.cat-tab').forEach((x) => x.classList.toggle('is-active', x.dataset.cat === 'all'));
         renderDates(); renderGrid();
         document.getElementById('afisha').scrollIntoView({ behavior: 'smooth' });
+        KG3.showToast('Показаны события на субботу 12 декабря');
       });
       window.addEventListener('kg3:state', renderGrid);
       renderDates(); renderGrid();
