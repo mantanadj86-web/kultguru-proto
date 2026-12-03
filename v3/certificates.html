@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подарочные сертификаты — КультГуру v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="v3.css?v=1" />
+</head>
+<body>
+  <div id="shellHeader"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>Подарочные сертификаты</span></div>
+        <h1 class="page-title">Подарочные сертификаты КультГуру</h1>
+        <p class="page-lead">Идеальный подарок ценителям Петербурга: действует на VIP-балет, театральные прологи, экскурсии, онлайн-лекторий и билеты «По спискам». Частичное списание с сохранением остатка.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" style="font-size:30px;margin-bottom:16px">1. Выберите дизайн открытки</h2>
+        <div class="cert-grid" id="certDesigns">
+          <div class="cert-design is-active" data-design="Балет Мариинского">
+            <img src="../assets/ballet-vip.jpg" alt="Балет" />
+            <div style="padding:14px"><strong>Балет Мариинского</strong><div style="font-size:12.5px;color:var(--ink-secondary)">Золотая коллекция</div></div>
+          </div>
+          <div class="cert-design" data-design="Императорский зал">
+            <img src="../assets/hero-theater.jpg" alt="Зал" />
+            <div style="padding:14px"><strong>Императорский зал</strong><div style="font-size:12.5px;color:var(--ink-secondary)">Классика Петербурга</div></div>
+          </div>
+          <div class="cert-design" data-design="Особняки и экскурсии">
+            <img src="../assets/excursion-mansion.jpg" alt="Особняк" />
+            <div style="padding:14px"><strong>Особняки Петербурга</strong><div style="font-size:12.5px;color:var(--ink-secondary)">Закрытые маршруты</div></div>
+          </div>
+        </div>
+
+        <div class="calc-box" style="margin-top:28px;max-width:680px">
+          <h3 style="font-family:var(--font-serif);font-size:28px;margin:0 0 6px">2. Выберите номинал</h3>
+          <div class="nom-pills tabular" id="nomPills">
+            <button type="button" class="nom-pill" data-sum="3000">3 000 ₽</button>
+            <button type="button" class="nom-pill is-active" data-sum="5000">5 000 ₽</button>
+            <button type="button" class="nom-pill" data-sum="10000">10 000 ₽</button>
+            <button type="button" class="nom-pill" data-sum="20000">20 000 ₽</button>
+            <button type="button" class="nom-pill" data-sum="50000">50 000 ₽</button>
+          </div>
+          <div class="field" style="margin-bottom:16px">
+            <label for="certRecipient">Имя получателя на открытке (необязательно)</label>
+            <input type="text" id="certRecipient" placeholder="Например: Любимой маме · Елене" />
+          </div>
+          <button type="button" class="btn btn-primary" id="addCertBtn">Добавить сертификат на 5 000 ₽ в корзину</button>
+          <div style="font-size:12.5px;color:var(--ink-secondary);margin-top:12px">✦ Мгновенная доставка на e-mail · Срок действия 12 месяцев · Частичное списание с сохранением остатка</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="shellFooter"></div>
+  <script src="shared.js?v=1"></script>
+  <script>
+    KG3.mountShell('certificates');
+    let selectedDesign = 'Балет Мариинского', selectedSum = 5000;
+    document.querySelectorAll('.cert-design').forEach((c) => c.onclick = () => {
+      document.querySelectorAll('.cert-design').forEach((x) => x.classList.remove('is-active'));
+      c.classList.add('is-active'); selectedDesign = c.dataset.design;
+    });
+    document.querySelectorAll('.nom-pill').forEach((p) => p.onclick = () => {
+      document.querySelectorAll('.nom-pill').forEach((x) => x.classList.remove('is-active'));
+      p.classList.add('is-active'); selectedSum = Number(p.dataset.sum);
+      document.getElementById('addCertBtn').textContent = `Добавить сертификат на ${KG3.fmt(selectedSum)} в корзину`;
+    });
+    document.getElementById('addCertBtn').onclick = () => {
+      const rec = document.getElementById('certRecipient').value.trim();
+      KG3.addToCart({
+        id: 'cert-' + selectedSum,
+        title: `Сертификат «${selectedDesign}»${rec ? ' (' + rec + ')' : ''}`,
+        price: selectedSum, qty: 1, type: 'certificate',
+        venue: 'КультГуру', address: 'Отправка на e-mail', date: 'Действует 12 мес.'
+      });
+    };
+  </script>
+</body>
+</html>

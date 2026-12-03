@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КультГуру v3 — Театр, VIP-балет, Экскурсии, Лекторий (СПб)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="v3.css?v=1" />
+</head>
+<body>
+
+  <div class="curtain-overlay" id="curtainOverlay" aria-hidden="true">
+    <div class="curtain-panel curtain-panel--left"></div>
+    <div class="curtain-panel curtain-panel--right"></div>
+    <div class="curtain-crest">
+      <div class="curtain-crest-inner">
+        <div class="curtain-crest-title">КультГуру</div>
+        <div class="curtain-crest-sub">Санкт-Петербург · Версия v3</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="shellHeader"></div>
+
+  <main>
+    <!-- Мобильный Stories Hero с кружащейся балериной -->
+    <section class="mobile-stories">
+      <div class="story-bg">
+        <video src="../assets/ballet-vip.mp4" autoplay muted loop playsinline poster="../assets/ballet-vip.jpg"></video>
+      </div>
+      <div class="story-scrim"></div>
+      <div class="story-content">
+        <h1 class="story-title">Петербургский театр — от списков до царских лож</h1>
+        <p class="story-desc">25 театров СПб по взносу 300 ₽, VIP-балет, экскурсии, онлайн-лекторий и сертификаты.</p>
+        <div class="story-actions">
+          <a href="#afisha" class="btn btn-primary btn-sm">Смотреть афишу</a>
+          <a href="vip.html" class="btn btn-gold btn-sm">VIP-балет</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Наша первая страница (утверждённый Hero #1) -->
+    <section class="hero" id="heroSection">
+      <div class="hero-bg"></div>
+      <div class="hero-spotlight"></div>
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Петербургский театр — <em>от клубных списков до царских лож</em></h1>
+          <p class="hero-lead">Льготные билеты в 25 театров СПб по разовому взносу 300 ₽, VIP-партер Мариинского, закрытые экскурсии, онлайн-лекторий в записи и подарочные сертификаты.</p>
+          <div class="hero-cta-row">
+            <a href="#afisha" class="btn btn-primary">Выбрать билеты</a>
+            <button type="button" class="btn btn-gold" data-open-modal="clubModal">Вступить в клуб · 300 ₽</button>
+          </div>
+          <div class="hero-trust tabular">
+            <div><div class="hero-trust-val">25</div><div class="hero-trust-lbl">театров СПб в клубе</div></div>
+            <div><div class="hero-trust-val">2 313</div><div class="hero-trust-lbl">участников клуба</div></div>
+            <div><div class="hero-trust-val">0 ₽</div><div class="hero-trust-lbl">скрытых комиссий</div></div>
+          </div>
+        </div>
+
+        <aside class="premiere-card" aria-label="Премьера недели">
+          <div class="premiere-media">
+            <img id="premImg" src="../assets/ballet-vip.jpg" alt="Премьера недели" />
+            <span class="premiere-badge" id="premBadge">VIP · Мариинский театр</span>
+            <div class="premiere-nav">
+              <button type="button" class="premiere-arrow" id="premPrev" aria-label="Предыдущая">←</button>
+              <button type="button" class="premiere-arrow" id="premNext" aria-label="Следующая">→</button>
+            </div>
+          </div>
+          <div class="premiere-body">
+            <div class="premiere-meta" id="premMeta">14 декабря · 19:00 · Пролог + балет</div>
+            <h2 class="premiere-title" id="premTitle">Щелкунчик · Царская ложа</h2>
+            <p class="premiere-desc" id="premDesc">Театральный пролог с балетоведом перед спектаклем и лучшие места в партере и ложах бельэтажа.</p>
+            <div class="premiere-footer">
+              <div class="premiere-price tabular" id="premPrice">54 000 ₽ <small>или через @culturgurubot</small></div>
+              <a href="event.html?id=ev-vip-1" class="btn btn-gold btn-sm" id="premLink">Подробнее</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item">Мариинский театр <span class="sep">✦</span> Михайловский театр <span class="sep">✦</span> Александринский <span class="sep">✦</span> Театральные прологи <span class="sep">✦</span> Авторские экскурсии <span class="sep">✦</span> Онлайн-лекторий <span class="sep">✦</span> Подарочные сертификаты <span class="sep">✦</span></div>
+        <div class="marquee-item">Мариинский театр <span class="sep">✦</span> Михайловский театр <span class="sep">✦</span> Александринский <span class="sep">✦</span> Театральные прологи <span class="sep">✦</span> Авторские экскурсии <span class="sep">✦</span> Онлайн-лекторий <span class="sep">✦</span> Подарочные сертификаты <span class="sep">✦</span></div>
+      </div>
+    </div>
+
+    <!-- Главная Афиша с календарём на Декабрь / Январь / Февраль -->
+    <section class="section" id="afisha">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Ближайшая афиша</h2>
+            <p class="section-sub">Выбирайте дату наперёд (декабрь, январь, февраль) или переходите в нужный раздел в верхнем меню — у каждого направления и события своя страница.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn">Сбросить</button>
+        </div>
+
+        <div class="afisha-date-bar">
+          <div class="month-switch" id="monthSwitch">
+            <button type="button" class="month-btn is-active" data-month="dec">Декабрь</button>
+            <button type="button" class="month-btn" data-month="jan">Январь</button>
+            <button type="button" class="month-btn" data-month="feb">Февраль</button>
+          </div>
+          <button type="button" class="cal-trigger-btn" id="openCalBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span id="calBtnLabel">Календарь</span>
+          </button>
+        </div>
+
+        <div class="date-strip tabular" id="dateStrip"></div>
+
+        <div class="filter-bar">
+          <div class="cat-tabs">
+            <button type="button" class="cat-tab is-active" data-cat="all">Все</button>
+            <button type="button" class="cat-tab" data-cat="club">По спискам</button>
+            <button type="button" class="cat-tab" data-cat="vip">VIP театр</button>
+            <button type="button" class="cat-tab" data-cat="excursion">Экскурсии</button>
+            <button type="button" class="cat-tab" data-cat="lecture">Лекторий</button>
+            <button type="button" class="cat-tab" data-cat="promo">Промокоды</button>
+          </div>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M11 14h2M5 10l2-4h3M19 10l-2-4h-3"/></svg>
+            <input type="search" class="search-input" id="searchInput" placeholder="Поиск по афише..." />
+          </div>
+        </div>
+
+        <div class="events-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Кружащаяся балерина — компактный эмоциональный якорь с переходом на отдельную страницу VIP -->
+    <section class="section section--dark">
+      <div class="container vip-grid">
+        <div class="vip-video-frame">
+          <video src="../assets/ballet-vip.mp4" autoplay muted loop playsinline poster="../assets/ballet-vip.jpg"></video>
+          <canvas class="vip-dust-canvas" id="homeDustCanvas"></canvas>
+        </div>
+        <div>
+          <h2 class="section-title">VIP-балет, Прологи и Сертификаты</h2>
+          <p class="section-sub">Императорские ложи Мариинского и Михайловского театров, закрытые беседы перед спектаклем, абонемент на 10 прологов и подарочные сертификаты с частичным списанием.</p>
+          <div class="hero-cta-row" style="margin:24px 0 0">
+            <a href="vip.html" class="btn btn-gold">Перейти в раздел VIP →</a>
+            <a href="certificates.html" class="btn btn-outline-light">Подарочные сертификаты</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модалка календаря -->
+  <div class="modal-backdrop" id="calendarModal">
+    <div class="modal-card" style="width:min(460px,100%)">
+      <button type="button" class="modal-close" data-close-modal>×</button>
+      <h3 style="font-family:var(--font-serif);font-size:28px;margin:0 0 6px">Календарь афиши</h3>
+      <p style="font-size:13px;color:var(--ink-secondary);margin:0 0 14px">Точкой отмечены дни, на которые уже открыта продажа билетов.</p>
+      <div class="month-switch" id="modalMonthSwitch" style="margin-bottom:10px">
+        <button type="button" class="month-btn is-active" data-cal-month="dec">Декабрь</button>
+        <button type="button" class="month-btn" data-cal-month="jan">Январь</button>
+        <button type="button" class="month-btn" data-cal-month="feb">Февраль</button>
+      </div>
+      <div class="cal-grid tabular" id="calendarGrid"></div>
+    </div>
+  </div>
+
+  <div id="shellFooter"></div>
+
+  <script src="shared.js?v=1"></script>
+  <script>
+    (function () {
+      KG3.mountShell('home');
+      KG3.initDustCanvas('homeDustCanvas');
+      setTimeout(() => document.getElementById('curtainOverlay')?.classList.add('is-open'), 240);
+
+      // Hero spotlight & premiere slider
+      const hero = document.getElementById('heroSection');
+      hero?.addEventListener('mousemove', (e) => {
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+        hero.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+      });
+      const PREMS = [
+        { id: 'ev-vip-1', badge: 'VIP · Мариинский театр', meta: '14 декабря · 19:00 · Пролог + балет', title: 'Щелкунчик · Царская ложа', desc: 'Театральный пролог с балетоведом перед спектаклем и лучшие места в партере.', price: '54 000 ₽', sub: 'или через @culturgurubot', img: '../assets/ballet-vip.jpg' },
+        { id: 'ev-exc-1', badge: 'Экскурсия · Редкий доступ', meta: '15 декабря · 15:00 · 4 места', title: 'Особняк Кельха · Готический зал', desc: 'Закрытый маршрут по неоготическому особняку Петербурга.', price: '2 800 ₽', sub: 'бронь в @culturgurubot', img: '../assets/excursion-mansion.jpg' },
+        { id: 'ev-club-1', badge: 'По спискам · Клуб 300 ₽', meta: '12 декабря · 19:00 · 7 мест', title: 'Ревизор · ТЮЗ им. Брянцева', desc: 'Классика на большой сцене по клубным спискам без печати PDF.', price: '350 ₽', sub: 'вместо 2 400 ₽ в клубе', img: '../assets/drama-stage.jpg' }
+      ];
+      let pIdx = 0;
+      function renderPrem() {
+        const p = PREMS[pIdx];
+        document.getElementById('premImg').src = p.img;
+        document.getElementById('premBadge').textContent = p.badge;
+        document.getElementById('premMeta').textContent = p.meta;
+        document.getElementById('premTitle').textContent = p.title;
+        document.getElementById('premDesc').textContent = p.desc;
+        document.getElementById('premPrice').innerHTML = `${p.price} <small>${p.sub}</small>`;
+        document.getElementById('premLink').href = `event.html?id=${p.id}`;
+      }
+      document.getElementById('premPrev')?.addEventListener('click', () => { pIdx = (pIdx - 1 + PREMS.length) % PREMS.length; renderPrem(); });
+      document.getElementById('premNext')?.addEventListener('click', () => { pIdx = (pIdx + 1) % PREMS.length; renderPrem(); });
+
+      // Afisha state
+      let activeMonth = 'dec', activeDate = 'all', activeCat = 'all', search = '';
+      function renderDates() {
+        const qd = KG3.MONTHS[activeMonth].quickDates;
+        const wrap = document.getElementById('dateStrip');
+        wrap.innerHTML = qd.map((d) => `<button type="button" class="date-pill ${d.weekend ? 'is-weekend' : ''} ${activeDate === d.id ? 'is-active' : ''}" data-date="${d.id}"><div class="date-pill-day">${d.day}</div><div class="date-pill-num">${d.num}</div></button>`).join('');
+        wrap.querySelectorAll('.date-pill').forEach((b) => b.onclick = () => { activeDate = b.dataset.date; renderDates(); renderGrid(); });
+      }
+      function renderGrid() {
+        const grid = document.getElementById('eventsGrid');
+        const q = search.trim().toLowerCase();
+        let list = KG3.EVENTS.filter((ev) => {
+          if (activeCat !== 'all' && ev.cat !== activeCat) return false;
+          if (activeDate !== 'all') { if (ev.dateId !== activeDate) return false; }
+          else if (ev.month !== 'all' && ev.month !== activeMonth) return false;
+          if (q && !(ev.title + ' ' + ev.venue + ' ' + ev.desc).toLowerCase().includes(q)) return false;
+          return true;
+        });
+        if (activeMonth === 'dec' && activeCat === 'all' && activeDate === 'all' && !q) {
+          list = [KG3.EVENTS[0], KG3.EVENTS[1], KG3.EVENTS[2], KG3.EVENTS[3], KG3.EVENTS[5], KG3.EVENTS[7]];
+        }
+        grid.innerHTML = list.length ? list.map(KG3.renderEventCardHTML).join('') : `<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--ink-secondary)">На выбранную дату событий нет. Попробуйте другой месяц.</div>`;
+        KG3.wireCards(grid);
+      }
+      function renderCalendar(m) {
+        document.querySelectorAll('#modalMonthSwitch .month-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.calMonth === m));
+        const info = KG3.MONTHS[m];
+        const days = new Set(KG3.EVENTS.filter((e) => e.month === m && e.dayNum).map((e) => e.dayNum));
+        let html = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((d) => `<div class="cal-dow">${d}</div>`).join('');
+        for (let i = 0; i < info.startOffset; i++) html += `<button type="button" class="cal-day" disabled></button>`;
+        for (let day = 1; day <= info.daysInMonth; day++) {
+          const did = `${m}-${String(day).padStart(2,'0')}`;
+          html += `<button type="button" class="cal-day ${days.has(day) ? 'has-event' : ''} ${activeDate === did ? 'is-active' : ''}" data-pick="${did}" ${days.has(day) ? '' : 'disabled'}>${day}</button>`;
+        }
+        const g = document.getElementById('calendarGrid');
+        g.innerHTML = html;
+        g.querySelectorAll('[data-pick]:not(:disabled)').forEach((b) => b.onclick = () => {
+          activeMonth = m; activeDate = b.dataset.pick;
+          document.querySelectorAll('#monthSwitch .month-btn').forEach((mb) => mb.classList.toggle('is-active', mb.dataset.month === m));
+          document.getElementById('calBtnLabel').textContent = `${b.textContent} ${info.short}`;
+          renderDates(); renderGrid(); KG3.closeAllModals();
+        });
+      }
+      document.querySelectorAll('#monthSwitch .month-btn').forEach((b) => b.onclick = () => {
+        activeMonth = b.dataset.month; activeDate = 'all';
+        document.querySelectorAll('#monthSwitch .month-btn').forEach((mb) => mb.classList.toggle('is-active', mb.dataset.month === activeMonth));
+        document.getElementById('calBtnLabel').textContent = `Календарь: ${KG3.MONTHS[activeMonth].label}`;
+        renderDates(); renderGrid();
+      });
+      document.getElementById('openCalBtn').onclick = () => { renderCalendar(activeMonth); KG3.openModal('calendarModal'); };
+      document.querySelectorAll('#modalMonthSwitch .month-btn').forEach((b) => b.onclick = () => renderCalendar(b.dataset.calMonth));
+      document.querySelectorAll('.cat-tab').forEach((t) => t.onclick = () => {
+        document.querySelectorAll('.cat-tab').forEach((x) => x.classList.remove('is-active'));
+        t.classList.add('is-active'); activeCat = t.dataset.cat; renderGrid();
+      });
+      document.getElementById('searchInput').oninput = (e) => { search = e.target.value; renderGrid(); };
+      document.getElementById('resetFiltersBtn').onclick = () => {
+        activeMonth = 'dec'; activeDate = 'all'; activeCat = 'all'; search = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('calBtnLabel').textContent = 'Календарь';
+        document.querySelectorAll('#monthSwitch .month-btn').forEach((mb) => mb.classList.toggle('is-active', mb.dataset.month === 'dec'));
+        document.querySelectorAll('.cat-tab').forEach((x) => x.classList.toggle('is-active', x.dataset.cat === 'all'));
+        renderDates(); renderGrid();
+      };
+      window.addEventListener('kg3:state', renderGrid);
+      renderDates(); renderGrid();
+    })();
+  </script>
+</body>
+</html>

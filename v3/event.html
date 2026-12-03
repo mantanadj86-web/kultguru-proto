@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Событие — КультГуру v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="v3.css?v=1" />
+</head>
+<body>
+  <div id="shellHeader"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Главная</a> / <a href="index.html#afisha">Афиша</a> / <span id="evCrumb">Событие</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+          <div>
+            <h1 class="page-title" id="evTitle">Загрузка события...</h1>
+            <p class="page-lead tabular" id="evMeta"></p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="shareBtn">Скопировать ссылку для TG/MAX</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container event-detail-grid">
+        <div>
+          <div style="border-radius:22px;overflow:hidden;margin-bottom:24px;border:1px solid var(--border-hairline)">
+            <img id="evImg" src="../assets/hero-theater.jpg" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover" />
+          </div>
+          <h2 style="font-family:var(--font-serif);font-size:30px;margin:0 0 10px">О событии</h2>
+          <p id="evDesc" style="font-size:15.5px;color:var(--ink-secondary);margin:0 0 22px"></p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:18px;border-radius:16px;background:var(--bg-subtle)">
+            <div><div style="font-size:11.5px;color:var(--ink-muted);text-transform:uppercase">Площадка</div><strong id="evVenue"></strong></div>
+            <div><div style="font-size:11.5px;color:var(--ink-muted);text-transform:uppercase">Адрес</div><strong id="evAddr"></strong></div>
+            <div><div style="font-size:11.5px;color:var(--ink-muted);text-transform:uppercase">Длительность</div><strong id="evDur"></strong></div>
+            <div><div style="font-size:11.5px;color:var(--ink-muted);text-transform:uppercase">Возраст</div><strong id="evAge"></strong></div>
+          </div>
+        </div>
+
+        <aside class="sidebar-card" id="evSidebar"></aside>
+      </div>
+    </section>
+  </main>
+  <div id="shellFooter"></div>
+  <script src="shared.js?v=1"></script>
+  <script>
+    (function () {
+      KG3.mountShell('event');
+      const params = new URLSearchParams(location.search);
+      const ev = KG3.EVENTS.find((x) => x.id === params.get('id')) || KG3.EVENTS[0];
+      document.title = `${ev.title} — КультГуру v3`;
+      document.getElementById('evCrumb').textContent = ev.title;
+      document.getElementById('evTitle').textContent = ev.title;
+      document.getElementById('evMeta').textContent = `${ev.dateLabel} · ${ev.venue} · ${ev.address}`;
+      document.getElementById('evImg').src = ev.img;
+      document.getElementById('evDesc').textContent = ev.desc;
+      document.getElementById('evVenue').textContent = ev.venue;
+      document.getElementById('evAddr').textContent = ev.address;
+      document.getElementById('evDur').textContent = ev.duration || '2 часа';
+      document.getElementById('evAge').textContent = ev.age || '12+';
+      document.getElementById('shareBtn').onclick = () => {
+        navigator.clipboard?.writeText(location.href).catch(() => {});
+        KG3.showToast('Прямая ссылка на страницу события скопирована!');
+      };
+
+      const sb = document.getElementById('evSidebar');
+      if (ev.flow === 'bot_or_vip') {
+        sb.innerHTML = `
+          <h3 style="font-family:var(--font-serif);font-size:26px;margin:0 0 14px">Варианты участия</h3>
+          <div class="sidebar-option">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+              <strong>Основной билет / Места</strong>
+              <strong class="tabular" style="font-size:20px">${KG3.fmt(ev.retailPrice)}</strong>
+            </div>
+            <p style="font-size:13px;color:var(--ink-secondary);margin:0 0 12px">Выбор ряда/места и учёт депозита в боте Яны без риска двойной брони.</p>
+            <a href="https://t.me/culturgurubot" target="_blank" rel="noopener" class="btn btn-tg btn-sm" style="width:100%">Забронировать в @culturgurubot</a>
+          </div>
+          ${ev.prologOnlyPrice ? `
+          <div class="sidebar-option">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+              <strong>Только Театральный пролог</strong>
+              <strong class="tabular" style="font-size:18px">${KG3.fmt(ev.prologOnlyPrice)}</strong>
+            </div>
+            <p style="font-size:13px;color:var(--ink-secondary);margin:0 0 12px">Если билет в театр у вас уже есть — приходите на закрытую беседу перед началом.</p>
+            <button type="button" class="btn btn-outline btn-sm" style="width:100%" data-open-modal="vipModal">Оставить заявку в MAX</button>
+          </div>` : `<button type="button" class="btn btn-max btn-sm" style="width:100%" data-open-modal="vipModal">Оставить заявку админу в MAX</button>`}
+          <a href="certificates.html" class="btn btn-outline btn-sm" style="width:100%;margin-top:10px">Оформить в подарок (сертификат)</a>
+        `;
+      } else if (ev.flow === 'site') {
+        sb.innerHTML = `
+          <h3 style="font-family:var(--font-serif);font-size:26px;margin:0 0 14px">Билеты «По спискам»</h3>
+          <div class="sidebar-option">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+              <strong>Клубная цена</strong>
+              <strong class="tabular" style="font-size:22px;color:var(--accent-crimson)">${KG3.fmt(ev.clubPrice)} <span class="price-old">${KG3.fmt(ev.retailPrice)}</span></strong>
+            </div>
+            <p style="font-size:13px;color:var(--ink-secondary);margin:0 0 12px">В квоте осталось ${ev.seats} мест. После оплаты — адрес и инструкция в ЛК без PDF.</p>
+            <button type="button" class="btn btn-primary" style="width:100%" id="evBuyBtn">В корзину (2 билета · ${KG3.fmt(ev.clubPrice * 2)})</button>
+          </div>
+          <a href="certificates.html" class="btn btn-outline btn-sm" style="width:100%">Подарить сертификат на театр</a>
+        `;
+        document.getElementById('evBuyBtn').onclick = () => {
+          KG3.addToCart({ id: ev.id, title: ev.title, price: ev.clubPrice, qty: 2, type: 'club', venue: ev.venue, address: ev.address, date: ev.dateLabel });
+        };
+      } else if (ev.flow === 'lecture') {
+        sb.innerHTML = `
+          <h3 style="font-family:var(--font-serif);font-size:26px;margin:0 0 14px">Доступ к записи</h3>
+          <div class="sidebar-option">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+              <strong>Покупка навсегда</strong><strong class="tabular" style="font-size:20px">${KG3.fmt(ev.retailPrice)}</strong>
+            </div>
+            <p style="font-size:13px;color:var(--ink-secondary);margin:0 0 12px">Просмотр прямо в вашем Личном кабинете КультГуру без GetCourse.</p>
+            <button type="button" class="btn btn-primary" style="width:100%" id="lecBuyBtn">Купить запись</button>
+          </div>
+          <a href="lectures.html" class="btn btn-outline btn-sm" style="width:100%">Или оформить подписку на весь архив →</a>
+        `;
+        document.getElementById('lecBuyBtn').onclick = () => {
+          KG3.addToCart({ id: ev.id, title: 'Онлайн-лекция: ' + ev.title, price: ev.retailPrice, qty: 1, type: 'lecture', venue: ev.venue, address: 'Личный кабинет', date: ev.dateLabel });
+        };
+      } else {
+        sb.innerHTML = `
+          <h3 style="font-family:var(--font-serif);font-size:26px;margin:0 0 12px">Закрытый промокод</h3>
+          <p style="font-size:13.5px;color:var(--ink-secondary);margin:0 0 14px">Промокод открывается в обмен на контакт, подписку в боте или участникам клуба 300 ₽.</p>
+          <a href="promo.html" class="btn btn-primary" style="width:100%">Перейти к получению промокода</a>
+        `;
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>По промокоду — КультГуру v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="v3.css?v=1" />
+</head>
+<body>
+  <div id="shellHeader"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>По промокоду</span></div>
+        <h1 class="page-title">Закрытые промокоды партнёров</h1>
+        <p class="page-lead">Скидки до 40% напрямую на официальных сайтах театров и филармонии. Участникам клуба коды открыты сразу, а гостям — в обмен на контакт или через Telegram-бот.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="events-grid" id="promoGrid"></div>
+      </div>
+    </section>
+  </main>
+  <div id="shellFooter"></div>
+  <script src="shared.js?v=1"></script>
+  <script>
+    KG3.mountShell('promo');
+    function render() {
+      const g = document.getElementById('promoGrid');
+      g.innerHTML = KG3.EVENTS.filter((e) => e.cat === 'promo').map(KG3.renderEventCardHTML).join('');
+      KG3.wireCards(g);
+    }
+    render();
+    window.addEventListener('kg3:state', render);
+  </script>
+</body>
+</html>

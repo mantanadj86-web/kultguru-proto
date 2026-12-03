@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP театр и Прологи — КультГуру v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="v3.css?v=1" />
+</head>
+<body>
+  <div id="shellHeader"></div>
+
+  <main>
+    <section class="page-hero page-hero--dark">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>VIP театр и Театральные прологи</span></div>
+        <div class="vip-grid" style="margin-top:16px">
+          <div class="vip-video-frame">
+            <video src="../assets/ballet-vip.mp4" autoplay muted loop playsinline poster="../assets/ballet-vip.jpg"></video>
+            <canvas class="vip-dust-canvas" id="vipPageDust"></canvas>
+          </div>
+          <div>
+            <h1 class="page-title">VIP-балет и Театральные прологи</h1>
+            <p class="page-lead">Мариинский и Михайловский театры, царские ложи, партер 1–5 ряд и авторские беседы перед спектаклем. Актуальные ряды и абонементы на 10 прологов (20 000 ₽) — в @culturgurubot.</p>
+            <div class="hero-cta-row" style="margin:24px 0 0">
+              <a href="https://t.me/culturgurubot" target="_blank" rel="noopener" class="btn btn-gold">Выбрать места в @culturgurubot</a>
+              <button type="button" class="btn btn-outline-light" data-open-modal="vipModal">Оставить заявку в MAX</button>
+            </div>
+          </div>
+        </div>
+        <div class="rep-list" id="repertoireList"></div>
+      </div>
+      <div class="floating-poster" id="floatingPoster" aria-hidden="true">
+        <img id="floatingPosterImg" src="../assets/ballet-vip.jpg" alt="" />
+        <div class="floating-poster-cap" id="floatingPosterCap"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Ближайшие VIP-вечера</h2>
+            <p class="section-sub">Откройте любую постановку — на странице события сразу доступен выбор «Только пролог» или «Пролог + VIP-билет».</p>
+          </div>
+        </div>
+        <div class="events-grid" id="vipGrid"></div>
+      </div>
+    </section>
+
+    <!-- Интерактивный зал с двойным биноклем и прожекторами -->
+    <section class="section section--subtle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Взгляд на сцену через театральный бинокль</h2>
+            <p class="section-sub">Сравните обзор и прожекторы для каждого яруса зала.</p>
+          </div>
+        </div>
+        <div class="hall-box">
+          <div class="binocular-view" id="binoView">
+            <img id="binoImg" src="../assets/ballet-vip.jpg" alt="Вид на сцену" style="transform: scale(1.32) translateY(-2%);" />
+            <svg class="hall-spotlights-svg" viewBox="0 0 640 400" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="spotL" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E5C27A" stop-opacity="0.32"/><stop offset="100%" stop-color="#E5C27A" stop-opacity="0"/></linearGradient>
+                <linearGradient id="spotR" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E5C27A" stop-opacity="0.28"/><stop offset="100%" stop-color="#E5C27A" stop-opacity="0"/></linearGradient>
+              </defs>
+              <polygon id="beamLeft" points="60,0 130,0 380,400 220,400" fill="url(#spotL)" />
+              <polygon id="beamRight" points="510,0 580,0 420,400 260,400" fill="url(#spotR)" />
+            </svg>
+            <div class="binocular-optics" aria-hidden="true">
+              <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+                <defs><mask id="binoMask"><rect width="640" height="400" fill="white"/><circle cx="222" cy="186" r="134" fill="black"/><circle cx="418" cy="186" r="134" fill="black"/></mask></defs>
+                <rect width="640" height="400" fill="#09070B" fill-opacity="0.86" mask="url(#binoMask)"/>
+                <circle cx="222" cy="186" r="134" fill="none" stroke="#C59B4E" stroke-opacity="0.65" stroke-width="2.5"/>
+                <circle cx="418" cy="186" r="134" fill="none" stroke="#C59B4E" stroke-opacity="0.65" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="binocular-hud tabular">
+              <strong id="binoTierName">Партер VIP · Ряды 1–5</strong>
+              <span id="binoZoom">Оптика 3.5× · Крупный план</span>
+              <div class="binocular-hud-desc" id="binoDesc">Видна мимика солистов, работа пуантов и дирижёрская палочка.</div>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="hall-tier-btn is-active" data-tier="parter"><div><strong>Партер VIP</strong><div style="font-size:12px;opacity:.72">Ряды 1–5 · Пролог + билет</div></div><span class="tabular" style="color:var(--accent-gold-bright);font-weight:700">от 15 000 ₽</span></button>
+            <button type="button" class="hall-tier-btn" data-tier="box"><div><strong>Императорские ложи</strong><div style="font-size:12px;opacity:.72">Приватная ложа на 2–6 гостей</div></div><span class="tabular" style="color:var(--accent-gold-bright);font-weight:700">от 50 000 ₽</span></button>
+            <button type="button" class="hall-tier-btn" data-tier="beletazh"><div><strong>Бельэтаж (Клуб)</strong><div style="font-size:12px;opacity:.72">Центр зала · идеальная акустика</div></div><span class="tabular" style="color:#7DE2B6;font-weight:700">400 – 900 ₽</span></button>
+            <button type="button" class="hall-tier-btn" data-tier="balcony"><div><strong>Балкон / Панорама</strong><div style="font-size:12px;opacity:.72">Весь зал и хрустальная люстра</div></div><span class="tabular" style="color:#7DE2B6;font-weight:700">0 – 300 ₽</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="shellFooter"></div>
+  <script src="shared.js?v=1"></script>
+  <script>
+    (function () {
+      KG3.mountShell('vip');
+      KG3.initDustCanvas('vipPageDust');
+
+      const g = document.getElementById('vipGrid');
+      g.innerHTML = KG3.EVENTS.filter((e) => e.cat === 'vip').map(KG3.renderEventCardHTML).join('');
+      KG3.wireCards(g);
+
+      const REP = [
+        { date: '14 ДЕК', title: 'Бахчисарайский фонтан · Театральный пролог', venue: 'Мариинский театр', price: '2 500 ₽', img: '../assets/ballet-vip.jpg' },
+        { date: '16 ДЕК', title: 'Анюта · Пролог + партер', venue: 'Михайловский театр', price: '18 000 ₽', img: '../assets/ballet-rehearsal.jpg' },
+        { date: '5 ЯНВ', title: 'Лебединое озеро · Новогодний гала', venue: 'Мариинский театр', price: '48 000 ₽', img: '../assets/opera-gala.jpg' },
+        { date: '23 ЯНВ', title: 'Евгений Онегин · Бельэтаж VIP', venue: 'Михайловский театр', price: '22 000 ₽', img: '../assets/hero-theater.jpg' }
+      ];
+      const list = document.getElementById('repertoireList');
+      const poster = document.getElementById('floatingPoster');
+      list.innerHTML = REP.map((r, i) => `<div class="rep-row" data-i="${i}"><div class="rep-date tabular">${r.date}</div><div class="rep-title">${r.title}</div><div class="rep-venue">${r.venue}</div><div class="rep-price tabular">${r.price}</div><div class="rep-action"><span class="btn btn-outline-light btn-sm">Забронировать</span></div></div>`).join('');
+      list.querySelectorAll('.rep-row').forEach((row) => {
+        const it = REP[Number(row.dataset.i)];
+        row.onmouseenter = () => { if (window.innerWidth <= 720) return; document.getElementById('floatingPosterImg').src = it.img; document.getElementById('floatingPosterCap').textContent = `${it.date} · ${it.venue}`; poster.classList.add('is-visible'); };
+        row.onmousemove = (e) => { if (window.innerWidth <= 720) return; poster.style.left = (e.clientX + 140) + 'px'; poster.style.top = (e.clientY - 10) + 'px'; };
+        row.onmouseleave = () => poster.classList.remove('is-visible');
+        row.onclick = () => KG3.openModal('vipModal');
+      });
+
+      const TIERS = {
+        parter: { name: 'Партер VIP · Ряды 1–5', zoom: 'Оптика 3.5× · Крупный план', desc: 'Видна мимика солистов, работа пуантов и дирижёрская палочка.', img: '../assets/ballet-vip.jpg', tr: 'scale(1.32) translateY(-2%)' },
+        box: { name: 'Императорские ложи', zoom: 'Оптика 2.4× · Царский ракурс', desc: 'Отдельный вход, бархатный салон и панорама сцены на 2–6 гостей.', img: '../assets/opera-gala.jpg', tr: 'scale(1.18) translateX(3%)' },
+        beletazh: { name: 'Бельэтаж (Клуб)', zoom: 'Оптика 1.7× · Идеальный баланс', desc: 'Идеальная акустика и виден рисунок кордебалета целиком.', img: '../assets/drama-stage.jpg', tr: 'scale(1.12) translateY(2%)' },
+        balcony: { name: 'Балкон / Панорама', zoom: 'Оптика 1.0× · Широкая панорама', desc: 'Весь исторический зал, золотая лепнина и люстра как на ладони.', img: '../assets/hero-theater.jpg', tr: 'scale(1.0)' }
+      };
+      document.querySelectorAll('.hall-tier-btn').forEach((b) => b.onclick = () => {
+        document.querySelectorAll('.hall-tier-btn').forEach((x) => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        const t = TIERS[b.dataset.tier];
+        const img = document.getElementById('binoImg');
+        img.src = t.img; img.style.transform = t.tr;
+        document.getElementById('binoTierName').textContent = t.name;
+        document.getElementById('binoZoom').textContent = t.zoom;
+        document.getElementById('binoDesc').textContent = t.desc;
+      });
+      const bv = document.getElementById('binoView');
+      bv?.addEventListener('mousemove', (e) => {
+        const r = bv.getBoundingClientRect();
+        const x = Math.round(((e.clientX - r.left) / r.width) * 640);
+        document.getElementById('beamLeft')?.setAttribute('points', `60,0 140,0 ${x + 80},400 ${x - 80},400`);
+        document.getElementById('beamRight')?.setAttribute('points', `500,0 580,0 ${x + 90},400 ${x - 70},400`);
+      });
+    })();
+  </script>
+</body>
+</html>

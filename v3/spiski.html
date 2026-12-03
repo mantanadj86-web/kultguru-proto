@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>По спискам (Клуб 300 ₽) — КультГуру v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="v3.css?v=1" />
+</head>
+<body>
+  <div id="shellHeader"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>По спискам (Клуб 300 ₽)</span></div>
+        <h1 class="page-title">Спектакли «По спискам»</h1>
+        <p class="page-lead">Социальная программа в 25 театров Петербурга: пригласительные и скидки до 90% по разовому оргвзносу 300 ₽. Никаких PDF-купонов — просто адрес и инструкция в Личном кабинете.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="events-grid" id="spiskiGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--subtle">
+      <div class="container studio-grid">
+        <div>
+          <h2 class="section-title" style="margin-bottom:12px">Ваша клубная карта (300 ₽ навсегда)</h2>
+          <p class="section-sub" style="margin-bottom:20px">Оплачивается один раз — доступ к закрытой квоте 25 театров СПб и промокодам остаётся бессрочно.</p>
+          <div class="holo-stage">
+            <div class="holo-card" id="holoCard">
+              <div class="holo-sheen"></div>
+              <div class="holo-top"><div class="holo-brand">КультГуру</div><div class="holo-tier">КЛУБНЫЙ ПРОПУСК · СПБ</div></div>
+              <div class="holo-mid"><div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.12em">Владелец карты</div><div class="holo-holder" id="holoHolder">Анна Сергеева</div></div>
+              <div class="holo-bottom tabular"><span>KG · 2026 · 04294</span><span>25 театров · 300 ₽</span></div>
+            </div>
+          </div>
+          <div class="field" style="margin-top:14px;max-width:440px">
+            <label for="holderInput">Примерьте своё имя на карте:</label>
+            <input type="text" id="holderInput" value="Анна Сергеева" maxlength="32" />
+          </div>
+        </div>
+
+        <div class="calc-box">
+          <h3 style="font-family:var(--font-serif);font-size:30px;margin:0 0 8px">Экономия за сезон и 3 шага</h3>
+          <label style="font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;margin-top:12px">
+            <span>Походов в театр в год:</span><strong class="tabular" id="visitsVal">6 спектаклей</strong>
+          </label>
+          <input type="range" class="calc-range" id="visitsRange" min="1" max="24" value="6" />
+          <div class="calc-result tabular">
+            <div><div style="font-size:12px;color:var(--ink-secondary)">Обычная касса</div><div style="font-size:21px;font-weight:700;text-decoration:line-through;color:var(--ink-muted)" id="calcRetail">18 000 ₽</div></div>
+            <div><div style="font-size:12px;color:var(--ink-secondary)">Ваша экономия</div><div class="calc-num" id="calcSave">14 100 ₽</div></div>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%" data-open-modal="clubModal">Оформить клубный пропуск · 300 ₽</button>
+          <div class="mini-steps">
+            <div class="mini-step"><span class="mini-step-num">1</span><div>Выбираете спектакль и оплачиваете картой или по СБП.</div></div>
+            <div class="mini-step"><span class="mini-step-num">2</span><div>В ЛК и на почте появляется карточка: дата, адрес и инструкция.</div></div>
+            <div class="mini-step"><span class="mini-step-num">3</span><div>Называете фамилию у администратора театра (список «ФИО — кол-во»).</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="shellFooter"></div>
+  <script src="shared.js?v=1"></script>
+  <script>
+    (function () {
+      KG3.mountShell('spiski');
+      function render() {
+        const g = document.getElementById('spiskiGrid');
+        g.innerHTML = KG3.EVENTS.filter((e) => e.cat === 'club').map(KG3.renderEventCardHTML).join('');
+        KG3.wireCards(g);
+      }
+      render();
+      window.addEventListener('kg3:state', render);
+
+      const card = document.getElementById('holoCard');
+      card?.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.style.transform = `rotateX(${((0.5 - py) * 14).toFixed(1)}deg) rotateY(${((px - 0.5) * 16).toFixed(1)}deg)`;
+        card.style.setProperty('--hx', (px * 100).toFixed(0) + '%');
+        card.style.setProperty('--hy', (py * 100).toFixed(0) + '%');
+      });
+      card?.addEventListener('mouseleave', () => { card.style.transform = 'none'; });
+      document.getElementById('holderInput').oninput = (e) => { document.getElementById('holoHolder').textContent = e.target.value.trim() || 'Анна Сергеева'; };
+      document.getElementById('visitsRange').oninput = (e) => {
+        const v = Number(e.target.value);
+        document.getElementById('visitsVal').textContent = `${v} спектакл${v === 1 ? 'ь' : v < 5 ? 'я' : 'ей'}`;
+        document.getElementById('calcRetail').textContent = KG3.fmt(v * 3000);
+        document.getElementById('calcSave').textContent = KG3.fmt(Math.max(0, v * 3000 - (v * 600 + 300)));
+      };
+    })();
+  </script>
+</body>
+</html>

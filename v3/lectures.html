@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Онлайн-лекторий (без GetCourse) — КультГуру v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="v3.css?v=1" />
+</head>
+<body>
+  <div id="shellHeader"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>Онлайн-лекторий</span></div>
+        <h1 class="page-title">Онлайн-лекторий в записи</h1>
+        <p class="page-lead">Собственная платформа без лишних расходов на GetCourse: покупайте отдельные лекции навсегда или оформляйте подписку на весь видеоархив (как на pryamaya.ru).</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="events-grid" id="lecGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--subtle">
+      <div class="container">
+        <h2 class="section-title">Подписка на весь видеоархив</h2>
+        <p class="section-sub">Доступ ко всем лекциям о балете, опере и архитектуре Петербурга в вашем Личном кабинете.</p>
+        <div class="sub-plans tabular">
+          <div class="sub-plan">
+            <div style="font-size:12px;font-weight:700;color:var(--ink-muted);text-transform:uppercase">1 месяц</div>
+            <div style="font-family:var(--font-serif);font-size:38px;font-weight:700;line-height:1">1 490 ₽</div>
+            <div style="font-size:13.5px;color:var(--ink-secondary);flex:1">Безлимитный просмотр всех записей в течение 30 дней.</div>
+            <button type="button" class="btn btn-outline btn-sm" data-sub="1490" data-sub-name="Подписка на лекторий · 1 месяц">Оформить</button>
+          </div>
+          <div class="sub-plan sub-plan--featured">
+            <div style="font-size:12px;font-weight:700;color:var(--accent-gold-bright);text-transform:uppercase">3 месяца · Хит</div>
+            <div style="font-family:var(--font-serif);font-size:38px;font-weight:700;line-height:1;color:var(--accent-gold-bright)">3 600 ₽</div>
+            <div style="font-size:13.5px;color:var(--ink-on-dark-muted);flex:1">1 200 ₽/мес · Экономия 20% + ранний доступ к новым записям.</div>
+            <button type="button" class="btn btn-gold btn-sm" data-sub="3600" data-sub-name="Подписка на лекторий · 3 месяца">Выбрать 3 месяца</button>
+          </div>
+          <div class="sub-plan">
+            <div style="font-size:12px;font-weight:700;color:var(--ink-muted);text-transform:uppercase">6 месяцев</div>
+            <div style="font-family:var(--font-serif);font-size:38px;font-weight:700;line-height:1">5 900 ₽</div>
+            <div style="font-size:13.5px;color:var(--ink-secondary);flex:1">983 ₽/мес · Максимальная выгода на весь театральный сезон.</div>
+            <button type="button" class="btn btn-outline btn-sm" data-sub="5900" data-sub-name="Подписка на лекторий · 6 месяцев">Оформить</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="shellFooter"></div>
+  <script src="shared.js?v=1"></script>
+  <script>
+    KG3.mountShell('lectures');
+    function render() {
+      const g = document.getElementById('lecGrid');
+      g.innerHTML = KG3.EVENTS.filter((e) => e.cat === 'lecture').map(KG3.renderEventCardHTML).join('');
+      KG3.wireCards(g);
+    }
+    render();
+    window.addEventListener('kg3:state', render);
+    document.querySelectorAll('[data-sub]').forEach((b) => b.onclick = () => {
+      KG3.addToCart({ id: 'sub-' + b.dataset.sub, title: b.dataset.subName, price: Number(b.dataset.sub), qty: 1, type: 'lecture', venue: 'Онлайн-лекторий', address: 'Личный кабинет', date: 'Полный доступ' });
+    });
+  </script>
+</body>
+</html>
