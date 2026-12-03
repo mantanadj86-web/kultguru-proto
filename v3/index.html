@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="v3.css?v=9" />
+  <link rel="stylesheet" href="v3.css?v=10" />
 </head>
 <body>
 
@@ -161,9 +161,19 @@
             <button type="button" class="cat-tab" data-cat="vip">VIP театр</button>
             <button type="button" class="cat-tab" data-cat="excursion">Экскурсии</button>
           </div>
-          <div class="search-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M11 14h2M5 10l2-4h3M19 10l-2-4h-3"/></svg>
-            <input type="search" class="search-input" id="searchInput" placeholder="Поиск по датам и театрам..." />
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <!-- Красивый кастомный выпадающий список площадок (не системный select!) -->
+            <div class="venue-dd" id="venueDd">
+              <button type="button" class="venue-dd-btn" id="venueDdBtn">
+                <span id="venueDdLabel">Все площадки СПб</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="venue-dd-panel" id="venueDdPanel"></div>
+            </div>
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M11 14h2M5 10l2-4h3M19 10l-2-4h-3"/></svg>
+              <input type="search" class="search-input" id="searchInput" placeholder="Поиск по спектаклям..." />
+            </div>
           </div>
         </div>
 
@@ -211,15 +221,119 @@
       </div>
     </section>
 
-    <!-- БЛОК 4: Как устроен клуб КультГуру и для кого льготы (Горбилет + sp-zp.ru доверие 45+) -->
+    <!-- БЛОК 4: Фирменная интерактивная схема зала + двойной бинокль (из v1!) -->
+    <section class="section" id="hall">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Выберите ярус — от клубных мест до Царской ложи</h2>
+            <p class="section-sub">Кликайте прямо по схеме зала: увидите ракурс в театральный бинокль и разницу между клубной квотой (от 300 ₽) и VIP-ложами (от 50 000 ₽).</p>
+          </div>
+        </div>
+
+        <div class="hall-scheme-box">
+          <div class="hall-svg-wrap">
+            <svg viewBox="0 0 520 380" role="img" aria-label="Интерактивная схема театрального зала">
+              <!-- Сцена и оркестровая яма -->
+              <polygon points="105,22 415,22 395,72 125,72" fill="#2A1F1B" stroke="#C59B4E" stroke-opacity="0.5" stroke-width="1.5"/>
+              <text x="260" y="53" text-anchor="middle" fill="#E5C27A" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700" letter-spacing="4">СЦЕНА</text>
+              <path d="M140,84 Q260,104 380,84 L368,108 Q260,126 152,108 Z" fill="#252028" stroke="rgba(255,255,255,0.18)"/>
+              <text x="260" y="102" text-anchor="middle" fill="rgba(247,244,238,0.65)" font-size="11" letter-spacing="2">ОРКЕСТРОВАЯ ЯМА</text>
+
+              <!-- Ложи VIP слева и справа -->
+              <g class="hall-zone" data-zone="box">
+                <polygon points="50,122 122,122 108,242 36,232" fill="#4B1420" stroke="#C59B4E" stroke-opacity="0.6" stroke-width="1.5"/>
+                <text x="80" y="178" text-anchor="middle" fill="#F7F4EE" font-size="12" font-weight="700">ЛОЖИ</text>
+                <text x="80" y="195" text-anchor="middle" fill="#E5C27A" font-size="11" font-weight="700">VIP</text>
+                <polygon points="398,122 470,122 484,232 412,242" fill="#4B1420" stroke="#C59B4E" stroke-opacity="0.6" stroke-width="1.5"/>
+                <text x="440" y="178" text-anchor="middle" fill="#F7F4EE" font-size="12" font-weight="700">ЛОЖИ</text>
+                <text x="440" y="195" text-anchor="middle" fill="#E5C27A" font-size="11" font-weight="700">VIP</text>
+              </g>
+
+              <!-- Партер 1-4 ряд VIP -->
+              <g class="hall-zone is-active" data-zone="parter">
+                <path d="M145,126 Q260,142 375,126 L388,204 Q260,224 132,204 Z" fill="#6F5328" stroke="#E5C27A" stroke-width="2"/>
+                <text x="260" y="166" text-anchor="middle" fill="#FFF" font-size="13.5" font-weight="700">ПАРТЕР · 1–4 РЯД (VIP)</text>
+                <text x="260" y="186" text-anchor="middle" fill="#E5C27A" font-size="12" font-weight="600">от 15 000 – 54 000 ₽</text>
+              </g>
+
+              <!-- Бельэтаж и Амфитеатр Клуб -->
+              <g class="hall-zone" data-zone="beletazh">
+                <path d="M118,220 Q260,242 402,220 L418,292 Q260,318 102,292 Z" fill="#184C3B" stroke="#53C69D" stroke-width="1.5"/>
+                <text x="260" y="258" text-anchor="middle" fill="#FFF" font-size="13.5" font-weight="700">БЕЛЬЭТАЖ И АМФИТЕАТР · КЛУБ</text>
+                <text x="260" y="278" text-anchor="middle" fill="#8AE8C5" font-size="12" font-weight="600">от 350 ₽ по спискам</text>
+              </g>
+
+              <!-- Балкон Клуб -->
+              <g class="hall-zone" data-zone="balcony">
+                <path d="M98,308 Q260,334 422,308 L434,358 Q260,382 86,358 Z" fill="#2A2431" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                <text x="260" y="344" text-anchor="middle" fill="#F7F4EE" font-size="13" font-weight="700">БАЛКОН · ПРИГЛАСИТЕЛЬНЫЕ ОТ 0 – 300 ₽</text>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <div class="hall-pills">
+              <button type="button" class="hall-pill is-active" data-zone="parter">Партер VIP</button>
+              <button type="button" class="hall-pill" data-zone="box">Ложи VIP</button>
+              <button type="button" class="hall-pill" data-zone="beletazh">Бельэтаж · Клуб</button>
+              <button type="button" class="hall-pill" data-zone="balcony">Балкон · Клуб</button>
+            </div>
+            <h3 id="hzTitle" style="font-family:var(--font-serif);font-size:32px;margin:0 0 8px;color:#fff">Партер, 1–4 ряд (VIP)</h3>
+            <p id="hzDesc" style="font-size:15px;color:var(--ink-on-dark-muted);margin:0">Максимальное погружение в хореографию и живой звук оркестра. Видно каждое движение, мимику и детали исторических костюмов.</p>
+            <div class="bino-round-pair">
+              <div class="bino-lens"><img id="hzImgL" src="../assets/ballet-vip.jpg" alt="Левый окуляр" style="transform:scale(1.22)" /></div>
+              <div class="bino-lens"><img id="hzImgR" src="../assets/ballet-vip.jpg" alt="Правый окуляр" style="transform:scale(1.22)" /></div>
+            </div>
+            <div id="hzCap" style="text-align:center;font-size:13px;color:var(--accent-gold-bright)">Вид в бинокль · Крупный план 3.5× (1–4 ряд)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 5: Как работает клуб + Живой билет и калькулятор выгоды (из v1!) -->
     <section class="section section--subtle">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Как работает клуб «КультГуру»</h2>
-            <p class="section-sub">При поддержке Фонда «Сфера будущего» — прозрачно, без скрытых комиссий и без лишних бумажек.</p>
+            <h2 class="section-title">Ваш живой билет и расчёт выгоды клуба</h2>
+            <p class="section-sub">При поддержке Фонда «Сфера будущего» — потяните ползунок и посмотрите, как разовый взнос 300 ₽ окупается с первого же спектакля.</p>
           </div>
-          <button type="button" class="btn btn-primary" data-open-modal="clubModal">Вступить в клуб · 300 ₽</button>
+        </div>
+
+        <div class="studio-grid" style="margin-bottom:32px">
+          <div>
+            <div class="holo-stage">
+              <div class="holo-card" id="homeHoloCard">
+                <div class="holo-sheen"></div>
+                <div class="holo-top"><div class="holo-brand">КультГуру</div><div class="holo-tier">КЛУБНЫЙ БИЛЕТ · СПБ</div></div>
+                <div class="holo-mid">
+                  <div style="font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.12em">Владелец пропуска</div>
+                  <div class="holo-holder" id="homeHoloName">Анна Евгеньевна</div>
+                </div>
+                <div class="holo-bottom tabular"><span>KG · 2026 · 04294</span><span>25 театров · Взнос 300 ₽</span></div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:14px;max-width:440px">
+              <label for="homeHolderInput">Впишите своё имя — билет обновится мгновенно:</label>
+              <input type="text" id="homeHolderInput" value="Анна Евгеньевна" maxlength="32" />
+            </div>
+          </div>
+
+          <div class="calc-box">
+            <h3 style="font-family:var(--font-serif);font-size:30px;margin:0 0 6px">Сколько экономит участник за год?</h3>
+            <p style="font-size:14.5px;color:var(--ink-secondary);margin:0 0 14px">Средний билет в театр Петербурга стоит ~2 200 ₽, а по клубной квоте КультГуру — около 350 ₽.</p>
+            <label style="font-size:14.5px;font-weight:600;display:flex;justify-content:space-between">
+              <span>Походов в театр в год (на двоих):</span>
+              <strong class="tabular" id="homeVisitsVal" style="color:var(--accent-crimson)">8 раз</strong>
+            </label>
+            <input type="range" class="calc-range" id="homeVisitsRange" min="2" max="24" value="8" />
+            <div class="calc-result tabular">
+              <div><div style="font-size:13px;color:var(--ink-secondary)">Обычные кассы</div><div style="font-size:22px;font-weight:700;text-decoration:line-through;color:var(--ink-muted)" id="homeCalcRetail">35 200 ₽</div></div>
+              <div><div style="font-size:13px;color:var(--ink-secondary)">Ваша экономия в клубе</div><div class="calc-num" id="homeCalcSave">29 300 ₽</div></div>
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%" data-open-modal="clubModal">Вступить в клуб · 300 ₽ единоразово</button>
+          </div>
         </div>
 
         <div class="how-grid">
@@ -374,7 +488,62 @@
       startPremAuto();
 
       // Afisha state
-      let activeMonth = 'dec', activeDate = 'all', activeCat = 'all', search = '';
+      let activeMonth = 'dec', activeDate = 'all', activeCat = 'all', activeVenue = 'all', search = '';
+      const venueList = ['all', ...Array.from(new Set(KG3.EVENTS.filter((e) => e.cat !== 'lecture' && e.cat !== 'promo').map((e) => e.venue)))];
+      const vDd = document.getElementById('venueDd');
+      const vPanel = document.getElementById('venueDdPanel');
+      function renderVenueDd() {
+        vPanel.innerHTML = venueList.map((v) => {
+          const cnt = v === 'all' ? KG3.EVENTS.filter((e) => e.cat !== 'lecture' && e.cat !== 'promo').length : KG3.EVENTS.filter((e) => e.venue === v).length;
+          return `<button type="button" class="venue-dd-opt ${activeVenue === v ? 'is-selected' : ''}" data-v="${v}"><span>${v === 'all' ? 'Все площадки СПб' : v}</span><small>${cnt}</small></button>`;
+        }).join('');
+        vPanel.querySelectorAll('.venue-dd-opt').forEach((b) => b.onclick = () => {
+          activeVenue = b.dataset.v;
+          document.getElementById('venueDdLabel').textContent = activeVenue === 'all' ? 'Все площадки СПб' : activeVenue;
+          vDd.classList.remove('is-open');
+          renderVenueDd(); renderGrid();
+        });
+      }
+      document.getElementById('venueDdBtn').onclick = (e) => { e.stopPropagation(); vDd.classList.toggle('is-open'); };
+      document.addEventListener('click', () => vDd.classList.remove('is-open'));
+      renderVenueDd();
+
+      // Interactive SVG Hall Scheme
+      const ZONES = {
+        parter: { title: 'Партер, 1–4 ряд (VIP)', desc: 'Максимальное погружение в хореографию и живой звук оркестра. Видно каждое движение, мимику и детали исторических костюмов.', img: '../assets/ballet-vip.jpg', scale: 'scale(1.24)', cap: 'Вид в бинокль · Крупный план 3.5× (1–4 ряд)' },
+        box: { title: 'Императорские ложи VIP', desc: 'Приватная ложа на 2–6 гостей с панорамным ракурсом на сцену и оркестровую яму. Отдельный вход и VIP-консьерж.', img: '../assets/opera-gala.jpg', scale: 'scale(1.14)', cap: 'Вид в бинокль · Царский ракурс 2.4×' },
+        beletazh: { title: 'Бельэтаж и Амфитеатр (Клуб)', desc: 'Идеальный баланс акустики и обзора рисунка кордебалета. Доступно участникам клуба по спискам от 350 ₽.', img: '../assets/drama-stage.jpg', scale: 'scale(1.08)', cap: 'Вид в бинокль · Центр зала 1.7×' },
+        balcony: { title: 'Балкон · Пригласительные', desc: 'Весь исторический зал, позолоченная лепнина и хрустальная люстра как на ладони. Квота клуба от 0 до 300 ₽.', img: '../assets/hero-theater.jpg', scale: 'scale(1.0)', cap: 'Вид в бинокль · Панорама всего зала 1.0×' }
+      };
+      function selectZone(z) {
+        document.querySelectorAll('.hall-zone, .hall-pill').forEach((el) => el.classList.toggle('is-active', el.dataset.zone === z));
+        const d = ZONES[z];
+        document.getElementById('hzTitle').textContent = d.title;
+        document.getElementById('hzDesc').textContent = d.desc;
+        document.getElementById('hzCap').textContent = d.cap;
+        ['hzImgL', 'hzImgR'].forEach((id) => { const im = document.getElementById(id); im.src = d.img; im.style.transform = d.scale; });
+      }
+      document.querySelectorAll('.hall-zone, .hall-pill').forEach((el) => el.addEventListener('click', () => selectZone(el.dataset.zone)));
+
+      // Live 3D Ticket + Club Calculator on Homepage
+      const hCard = document.getElementById('homeHoloCard');
+      hCard?.addEventListener('mousemove', (e) => {
+        const r = hCard.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        hCard.style.transform = `rotateX(${((0.5 - py) * 14).toFixed(1)}deg) rotateY(${((px - 0.5) * 16).toFixed(1)}deg)`;
+        hCard.style.setProperty('--hx', (px * 100).toFixed(0) + '%');
+        hCard.style.setProperty('--hy', (py * 100).toFixed(0) + '%');
+      });
+      hCard?.addEventListener('mouseleave', () => { hCard.style.transform = 'none'; });
+      document.getElementById('homeHolderInput')?.addEventListener('input', (e) => { document.getElementById('homeHoloName').textContent = e.target.value.trim() || 'Анна Евгеньевна'; });
+      document.getElementById('homeVisitsRange')?.addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        const retail = v * 2 * 2200;
+        const club = v * 2 * 350 + 300;
+        document.getElementById('homeVisitsVal').textContent = `${v} раз${v >= 2 && v <= 4 ? 'а' : ''}`;
+        document.getElementById('homeCalcRetail').textContent = KG3.fmt(retail);
+        document.getElementById('homeCalcSave').textContent = KG3.fmt(Math.max(0, retail - club));
+      });
       function renderDates() {
         const qd = KG3.MONTHS[activeMonth].quickDates;
         const wrap = document.getElementById('dateStrip');
@@ -387,8 +556,9 @@
         let list = KG3.EVENTS.filter((ev) => {
           if (ev.cat === 'lecture' || ev.cat === 'promo') return false; // only live dated events on homepage!
           if (activeCat !== 'all' && ev.cat !== activeCat) return false;
+          if (activeVenue !== 'all' && ev.venue !== activeVenue) return false;
           if (activeDate !== 'all') { if (ev.dateId !== activeDate) return false; }
-          else if (ev.month !== 'all' && ev.month !== activeMonth) return false;
+          else if (activeVenue === 'all' && ev.month !== 'all' && ev.month !== activeMonth) return false;
           if (q && !(ev.title + ' ' + ev.venue + ' ' + ev.desc).toLowerCase().includes(q)) return false;
           return true;
         });
@@ -428,12 +598,13 @@
       });
       document.getElementById('searchInput').oninput = (e) => { search = e.target.value; renderGrid(); };
       document.getElementById('resetFiltersBtn').onclick = () => {
-        activeMonth = 'dec'; activeDate = 'all'; activeCat = 'all'; search = '';
+        activeMonth = 'dec'; activeDate = 'all'; activeCat = 'all'; activeVenue = 'all'; search = '';
         document.getElementById('searchInput').value = '';
         document.getElementById('calBtnLabel').textContent = 'Календарь';
+        document.getElementById('venueDdLabel').textContent = 'Все площадки СПб';
         document.querySelectorAll('#monthSwitch .month-btn').forEach((mb) => mb.classList.toggle('is-active', mb.dataset.month === 'dec'));
         document.querySelectorAll('.cat-tab').forEach((x) => x.classList.toggle('is-active', x.dataset.cat === 'all'));
-        renderDates(); renderGrid();
+        renderVenueDd(); renderDates(); renderGrid();
       };
       document.getElementById('hcWeekend')?.addEventListener('click', () => {
         activeMonth = 'dec'; activeDate = 'dec-12'; activeCat = 'all';
