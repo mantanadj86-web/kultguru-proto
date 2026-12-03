@@ -505,7 +505,7 @@ window.KG3 = (function () {
     }
 
     document.getElementById('authHeaderBtn')?.addEventListener('click', () => {
-      if (state.isMember) openModal('cabinetModal');
+      if (state.isMember) location.href = 'cabinet.html';
       else openModal('authModal');
     });
 
@@ -515,8 +515,7 @@ window.KG3 = (function () {
       saveState();
       syncAuthBtn();
       closeAllModals();
-      showToast('Вы вошли в Личный кабинет! Клубные цены и промокоды открыты ✓');
-      window.dispatchEvent(new CustomEvent('kg3:state'));
+      location.href = 'cabinet.html';
     });
 
     document.getElementById('switchToClubBtn')?.addEventListener('click', () => {
@@ -655,7 +654,7 @@ window.KG3 = (function () {
         </div>
         <button type="button" class="btn btn-primary" style="width:100%" id="goCabAfterPay">Открыть Личный кабинет</button>
       `;
-      document.getElementById('goCabAfterPay').onclick = () => { closeAllModals(); openModal('cabinetModal'); };
+      document.getElementById('goCabAfterPay').onclick = () => { location.href = 'cabinet.html'; };
     };
   }
 

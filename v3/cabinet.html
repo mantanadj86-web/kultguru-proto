@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Личный кабинет — КультГуру v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="v3.css?v=4" />
+  <style>
+    .cab-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; align-items: start; }
+    .cab-nav { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 22px; padding: 18px; display: grid; gap: 6px; position: sticky; top: 92px; }
+    .cab-user-head { padding: 6px 10px 16px; border-bottom: 1px solid var(--border-hairline); margin-bottom: 8px; }
+    .cab-tab-btn {
+      display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 14px;
+      border-radius: 14px; border: none; background: transparent; color: var(--ink-secondary);
+      font-size: 15px; font-weight: 600; cursor: pointer; text-align: left; transition: all 0.18s;
+    }
+    .cab-tab-btn:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+    .cab-tab-btn.is-active { background: var(--ink-primary); color: #fff; }
+    .cab-pane { display: none; }
+    .cab-pane.is-active { display: block; }
+    .ticket-card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 20px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-soft); }
+    .ticket-instr { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--bg-subtle); font-size: 15px; }
+    .status-pill { display: inline-flex; padding: 4px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 700; }
+    .status-paid { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+    .status-past { background: var(--bg-subtle); color: var(--ink-secondary); }
+    @media (max-width: 900px) { .cab-layout { grid-template-columns: 1fr; } .cab-nav { position: static; } }
+  </style>
+</head>
+<body>
+  <div id="shellHeader"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>Личный кабинет</span></div>
+        <h1 class="page-title" id="cabPageTitle">Личный кабинет участника</h1>
+        <p class="page-lead">Все ваши предстоящие билеты с адресом и инструкцией выкупа (без печати PDF), история походов в театр, купленные онлайн-лекции и клубная карта.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cab-layout">
+        <aside class="cab-nav">
+          <div class="cab-user-head">
+            <div style="font-weight:700;font-size:17px" id="cabSideName">Елена Иванова</div>
+            <div style="font-size:13.5px;color:var(--accent-emerald);font-weight:600;margin-top:2px" id="cabSideStatus">Участник клуба (300 ₽) ✓</div>
+          </div>
+          <button type="button" class="cab-tab-btn is-active" data-ctab="tickets"><span>Мои билеты и история</span><span class="tabular" id="cabTicketCnt">3</span></button>
+          <button type="button" class="cab-tab-btn" data-ctab="lectures"><span>Онлайн-лекции</span><span class="tabular" id="cabLecCnt">1</span></button>
+          <button type="button" class="cab-tab-btn" data-ctab="promos"><span>Промокоды и сертификаты</span></button>
+          <button type="button" class="cab-tab-btn" data-ctab="profile"><span>Профиль и карта клуба</span></button>
+          <button type="button" class="cab-tab-btn" id="cabLogoutBtn" style="color:var(--accent-crimson);margin-top:8px;border-top:1px solid var(--border-hairline);border-radius:0;padding-top:16px">Выйти из аккаунта</button>
+        </aside>
+
+        <div>
+          <!-- TAB 1: TICKETS & HISTORY -->
+          <div class="cab-pane is-active" id="cpane-tickets">
+            <h2 style="font-family:var(--font-serif);font-size:34px;margin:0 0 18px">Предстоящие билеты</h2>
+            <div id="cabUpcomingList"></div>
+
+            <h2 style="font-family:var(--font-serif);font-size:32px;margin:32px 0 16px">История прошлых заказов</h2>
+            <div class="ticket-card" style="opacity:.88">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                <div><strong style="font-size:19px">Мастер и Маргарита · Балтийский дом</strong><div style="font-size:14px;color:var(--ink-secondary)">18 ноября 2026 · 2 билета · 900 ₽</div></div>
+                <span class="status-pill status-past">Посещено</span>
+              </div>
+            </div>
+            <div class="ticket-card" style="opacity:.88">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                <div><strong style="font-size:19px">Вступление в клуб КультГуру (оргвзнос 300 ₽)</strong><div style="font-size:14px;color:var(--ink-secondary)">12 октября 2026 · 300 ₽ · Бессрочный доступ открыт</div></div>
+                <span class="status-pill status-paid">Оплачено</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: OWNED ONLINE LECTURES -->
+          <div class="cab-pane" id="cpane-lectures">
+            <h2 style="font-family:var(--font-serif);font-size:34px;margin:0 0 18px">Мои онлайн-лекции (без GetCourse)</h2>
+            <div id="cabLecturesList"></div>
+          </div>
+
+          <!-- TAB 3: PROMOS & CERTS -->
+          <div class="cab-pane" id="cpane-promos">
+            <h2 style="font-family:var(--font-serif);font-size:34px;margin:0 0 18px">Открытые промокоды участника клуба</h2>
+            <div class="ticket-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                <div><strong style="font-size:19px">Театр комедии им. Акимова (−35%)</strong><div style="font-size:14px;color:var(--ink-secondary)">Промокод: <strong style="color:var(--accent-crimson);font-family:monospace">KULTGURU35</strong></div></div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="navigator.clipboard?.writeText('KULTGURU35');KG3.showToast('Промокод KULTGURU35 скопирован!')">Скопировать</button>
+              </div>
+            </div>
+            <div class="ticket-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                <div><strong style="font-size:19px">Филармония им. Шостаковича (−25%)</strong><div style="font-size:14px;color:var(--ink-secondary)">Промокод: <strong style="color:var(--accent-crimson);font-family:monospace">PHILGURU25</strong></div></div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="navigator.clipboard?.writeText('PHILGURU25');KG3.showToast('Промокод PHILGURU25 скопирован!')">Скопировать</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: PROFILE & CLUB CARD -->
+          <div class="cab-pane" id="cpane-profile">
+            <h2 style="font-family:var(--font-serif);font-size:34px;margin:0 0 18px">Мой профиль и клубный пропуск</h2>
+            <div class="holo-card" style="margin-bottom:24px">
+              <div class="holo-top"><div class="holo-brand">КультГуру</div><div class="holo-tier">КЛУБНЫЙ ПРОПУСК · АКТИВЕН</div></div>
+              <div class="holo-mid"><div style="font-size:11px;opacity:.7;text-transform:uppercase">Владелец</div><div class="holo-holder" id="cabCardName">Елена Иванова</div></div>
+              <div class="holo-bottom tabular"><span>KG · 2026 · 04294</span><span>25 театров СПб</span></div>
+            </div>
+            <form class="ticket-card form-grid" id="profileForm">
+              <div class="form-row-2">
+                <div class="field"><label>ФИО</label><input type="text" id="profName" /></div>
+                <div class="field"><label>Телефон</label><input type="tel" id="profPhone" /></div>
+              </div>
+              <div class="form-row-2">
+                <div class="field"><label>E-mail</label><input type="email" id="profEmail" /></div>
+                <div class="field"><label>Категория льготы</label><input type="text" id="profCat" /></div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" style="justify-self:start">Сохранить изменения</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="shellFooter"></div>
+  <script src="shared.js?v=5"></script>
+  <script>
+    (function () {
+      KG3.mountShell('cabinet');
+      const s = KG3.state;
+      document.getElementById('cabSideName').textContent = s.user.name;
+      document.getElementById('cabCardName').textContent = s.user.name;
+      document.getElementById('profName').value = s.user.name;
+      document.getElementById('profPhone').value = s.user.phone;
+      document.getElementById('profEmail').value = s.user.email;
+      document.getElementById('profCat').value = s.user.category;
+      document.getElementById('cabTicketCnt').textContent = s.orders.length + 2;
+      document.getElementById('cabLecCnt').textContent = s.ownedLectures.length;
+
+      document.getElementById('cabUpcomingList').innerHTML = s.orders.map((o) => `
+        <div class="ticket-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+            <div>
+              <strong style="font-size:21px">${o.title}</strong>
+              <div style="font-size:14.5px;color:var(--ink-secondary);margin-top:4px" class="tabular">${o.date} · ${o.qty} шт. · ${KG3.fmt(o.total)} · Заказ №${o.id}</div>
+              <div style="font-size:14.5px;margin-top:4px">Адрес: <strong>${o.address}</strong></div>
+            </div>
+            <span class="status-pill status-paid">Оплачено</span>
+          </div>
+          <div class="ticket-instr"><strong>Инструкция выкупа (без PDF):</strong> ${o.instruction}</div>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-outline btn-sm" onclick="KG3.showToast('Запрос на возврат отправлен на fondsfera@mail.ru (демо)')">Запросить возврат</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('cabLecturesList').innerHTML = s.ownedLectures.map((lid) => {
+        const l = KG3.EVENTS.find((x) => x.id === lid);
+        if (!l) return '';
+        return `
+          <div class="ticket-card" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+            <div><strong style="font-size:20px">${l.title}</strong><div style="font-size:14px;color:var(--ink-secondary)">${l.venue} · ${l.dateLabel} · Доступ бессрочный</div></div>
+            <button type="button" class="btn btn-primary btn-sm" data-play="${l.id}">Смотреть запись ▶</button>
+          </div>
+        `;
+      }).join('');
+      document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => {
+        const l = KG3.EVENTS.find((x) => x.id === b.dataset.play);
+        document.getElementById('playerTitle').textContent = l.title;
+        document.getElementById('playerMeta').textContent = `${l.venue} · ${l.dateLabel}`;
+        KG3.openModal('playerModal');
+      });
+
+      document.querySelectorAll('.cab-tab-btn[data-ctab]').forEach((b) => b.onclick = () => {
+        document.querySelectorAll('.cab-tab-btn[data-ctab]').forEach((x) => x.classList.remove('is-active'));
+        document.querySelectorAll('.cab-pane').forEach((p) => p.classList.remove('is-active'));
+        b.classList.add('is-active');
+        document.getElementById('cpane-' + b.dataset.ctab).classList.add('is-active');
+      });
+
+      document.getElementById('profileForm').onsubmit = (e) => {
+        e.preventDefault();
+        s.user.name = document.getElementById('profName').value.trim() || s.user.name;
+        s.user.phone = document.getElementById('profPhone').value;
+        s.user.email = document.getElementById('profEmail').value;
+        s.user.category = document.getElementById('profCat').value;
+        localStorage.setItem('kultguru_v3_state', JSON.stringify(s));
+        document.getElementById('cabSideName').textContent = s.user.name;
+        document.getElementById('cabCardName').textContent = s.user.name;
+        KG3.showToast('Профиль сохранён!');
+      };
+
+      document.getElementById('cabLogoutBtn').onclick = () => {
+        s.isMember = false;
+        localStorage.setItem('kultguru_v3_state', JSON.stringify(s));
+        location.href = 'index.html';
+      };
+    })();
+  </script>
+</body>
+</html>
