@@ -1,6 +1,6 @@
 /* ==========================================================================
-   КУЛЬТГУРУ v2 (DISTILLED) — 9 УНИКАЛЬНЫХ ФОТО, 5 ВКЛАДОК В ЕДИНОЙ АФИШЕ,
-   МОБИЛЬНЫЙ DOCK-ПОМОЩНИК И ДЕМО-АДМИНКА ПОЛИНЫ
+   КУЛЬТГУРУ v2 (v3) — КАЛЕНДАРЬ НА ДЕК/ЯНВ/ФЕВ, ПРОМОКОД-ЛИДМАГНИТ,
+   РЕАЛЬНЫЙ БИНОКЛЬ С ПРОЖЕКТОРАМИ И 5 ОТДЕЛЬНЫХ КАНАЛОВ
    ========================================================================== */
 
 (function () {
@@ -14,10 +14,13 @@
       phone: '+7 (911) 555-12-34',
       category: 'Гражданин РФ'
     },
+    activeMonth: 'dec',
     activeDate: 'all',
     activeCat: 'all',
     search: '',
     cart: [],
+    unlockedPromos: new Set(),
+    pendingPromoId: null,
     orders: [
       {
         id: 'KG-20418',
@@ -34,7 +37,49 @@
     premiereIdx: 0
   };
 
-  // ---------- DATA (EVERY SINGLE CARD HAS ITS OWN UNIQUE PHOTO!) ----------
+  // ---------- MONTHS & CALENDAR DATA ----------
+  const MONTHS = {
+    dec: {
+      label: 'Декабрь',
+      short: 'Дек',
+      daysInMonth: 31,
+      startOffset: 1, // Tue
+      quickDates: [
+        { id: 'all', day: 'Все', num: 'Дек', weekend: false },
+        { id: 'dec-12', day: 'Сб', num: '12', weekend: true },
+        { id: 'dec-13', day: 'Вс', num: '13', weekend: true },
+        { id: 'dec-14', day: 'Пн', num: '14', weekend: false },
+        { id: 'dec-15', day: 'Вт', num: '15', weekend: false },
+        { id: 'dec-18', day: 'Пт', num: '18', weekend: false },
+        { id: 'dec-19', day: 'Сб', num: '19', weekend: true }
+      ]
+    },
+    jan: {
+      label: 'Январь',
+      short: 'Янв',
+      daysInMonth: 31,
+      startOffset: 4, // Fri
+      quickDates: [
+        { id: 'all', day: 'Все', num: 'Янв', weekend: false },
+        { id: 'jan-05', day: 'Вт', num: '5', weekend: true },
+        { id: 'jan-08', day: 'Пт', num: '8', weekend: true },
+        { id: 'jan-16', day: 'Сб', num: '16', weekend: true },
+        { id: 'jan-23', day: 'Сб', num: '23', weekend: true }
+      ]
+    },
+    feb: {
+      label: 'Февраль',
+      short: 'Фев',
+      daysInMonth: 28,
+      startOffset: 0, // Mon
+      quickDates: [
+        { id: 'all', day: 'Все', num: 'Фев', weekend: false },
+        { id: 'feb-06', day: 'Сб', num: '6', weekend: true },
+        { id: 'feb-14', day: 'Вс', num: '14', weekend: true }
+      ]
+    }
+  };
+
   const PREMIERES = [
     {
       badge: 'VIP · Мариинский театр',
@@ -68,168 +113,131 @@
     }
   ];
 
-  const DATES = [
-    { id: 'all', day: 'Все', num: 'Дек', weekend: false },
-    { id: '12', day: 'Сб', num: '12', weekend: true },
-    { id: '13', day: 'Вс', num: '13', weekend: true },
-    { id: '14', day: 'Пн', num: '14', weekend: false },
-    { id: '15', day: 'Вт', num: '15', weekend: false },
-    { id: '18', day: 'Пт', num: '18', weekend: false },
-    { id: '19', day: 'Сб', num: '19', weekend: true }
-  ];
-
-  // Unified 5-direction catalog — ZERO repeated photos!
+  // Unified 5-direction catalog across Dec / Jan / Feb — ZERO repeated photos!
   const EVENTS = [
     {
-      id: 'ev-club-1',
-      cat: 'club',
-      badge: 'По спискам',
-      badgeClass: 'badge-club',
-      dateId: '12',
-      dateLabel: '12 дек · 19:00',
-      venue: 'ТЮЗ им. Брянцева',
-      address: 'Пионерская пл., д. 1',
+      id: 'ev-club-1', cat: 'club', month: 'dec', dateId: 'dec-12', dayNum: 12,
+      badge: 'По спискам', badgeClass: 'badge-club',
+      dateLabel: '12 дек · 19:00', venue: 'ТЮЗ им. Брянцева', address: 'Пионерская пл., д. 1',
       title: 'Ревизор',
       desc: 'Гоголевская классика на большой сцене. Билеты выдаются по фамильному списку у администратора.',
-      retailPrice: 2400,
-      clubPrice: 350,
-      seats: 7,
-      img: 'assets/drama-stage.jpg',
-      flow: 'site'
+      retailPrice: 2400, clubPrice: 350, seats: 7, img: 'assets/drama-stage.jpg', flow: 'site'
     },
     {
-      id: 'ev-club-2',
-      cat: 'club',
-      badge: 'По спискам',
-      badgeClass: 'badge-club',
-      dateId: '13',
-      dateLabel: '13 дек · 18:00',
-      venue: 'Театр на Литейном',
-      address: 'Литейный пр., д. 51',
+      id: 'ev-club-2', cat: 'club', month: 'dec', dateId: 'dec-13', dayNum: 13,
+      badge: 'По спискам', badgeClass: 'badge-club',
+      dateLabel: '13 дек · 18:00', venue: 'Театр на Литейном', address: 'Литейный пр., д. 51',
       title: 'Женитьба',
       desc: 'Ироничная постановка. Никаких PDF — после оплаты в ЛК появляется карточка с адресом и инструкцией.',
-      retailPrice: 2100,
-      clubPrice: 300,
-      seats: 11,
-      img: 'assets/theater-comedy.jpg',
-      flow: 'site'
+      retailPrice: 2100, clubPrice: 300, seats: 11, img: 'assets/theater-comedy.jpg', flow: 'site'
     },
     {
-      id: 'ev-vip-1',
-      cat: 'vip',
-      badge: 'VIP · Пролог + Балет',
-      badgeClass: 'badge-vip',
-      dateId: '14',
-      dateLabel: '14 дек · 19:00',
-      venue: 'Мариинский театр',
-      address: 'Театральная пл., д. 1',
+      id: 'ev-vip-1', cat: 'vip', month: 'dec', dateId: 'dec-14', dayNum: 14,
+      badge: 'VIP · Пролог + Балет', badgeClass: 'badge-vip',
+      dateLabel: '14 дек · 19:00', venue: 'Мариинский театр', address: 'Театральная пл., д. 1',
       title: 'Щелкунчик · Партер и ложи',
       desc: 'Авторский театральный пролог перед спектаклем и лучшие места. Актуальные ряды — в @culturgurubot.',
-      retailPrice: 54000,
-      clubPrice: 54000,
-      seats: 4,
-      img: 'assets/ballet-vip.jpg',
-      flow: 'bot_or_vip'
+      retailPrice: 54000, clubPrice: 54000, seats: 4, img: 'assets/ballet-vip.jpg', flow: 'bot_or_vip'
     },
     {
-      id: 'ev-exc-1',
-      cat: 'excursion',
-      badge: 'Экскурсия',
-      badgeClass: 'badge-excursion',
-      dateId: '15',
-      dateLabel: '15 дек · 15:00',
-      venue: 'Особняк Кельха',
-      address: 'ул. Чайковского, д. 28',
+      id: 'ev-exc-1', cat: 'excursion', month: 'dec', dateId: 'dec-15', dayNum: 15,
+      badge: 'Экскурсия', badgeClass: 'badge-excursion',
+      dateLabel: '15 дек · 15:00', venue: 'Особняк Кельха', address: 'ул. Чайковского, д. 28',
       title: 'Особняк Кельха · Готический зал',
       desc: 'Редкий закрытый маршрут: парадная дубовая лестница, неоготическая столовая и тайны владельцев.',
-      retailPrice: 2800,
-      clubPrice: 2800,
-      seats: 4,
-      img: 'assets/excursion-mansion.jpg',
-      flow: 'bot_or_vip'
+      retailPrice: 2800, clubPrice: 2800, seats: 4, img: 'assets/excursion-mansion.jpg', flow: 'bot_or_vip'
     },
     {
-      id: 'ev-exc-2',
-      cat: 'excursion',
-      badge: 'Экскурсия',
-      badgeClass: 'badge-excursion',
-      dateId: '18',
-      dateLabel: '18 дек · 14:00',
-      venue: 'Театральный музей',
-      address: 'пл. Островского, д. 6',
+      id: 'ev-exc-2', cat: 'excursion', month: 'dec', dateId: 'dec-18', dayNum: 18,
+      badge: 'Экскурсия', badgeClass: 'badge-excursion',
+      dateLabel: '18 дек · 14:00', venue: 'Театральный музей', address: 'пл. Островского, д. 6',
       title: 'Выставка «Балет. Земные боги»',
       desc: 'Камерная прогулка с искусствоведом по легендарным костюмам и афишам Русских сезонов.',
-      retailPrice: 2200,
-      clubPrice: 2200,
-      seats: 6,
-      img: 'assets/excursion-museum.jpg',
-      flow: 'bot_or_vip'
+      retailPrice: 2200, clubPrice: 2200, seats: 6, img: 'assets/excursion-museum.jpg', flow: 'bot_or_vip'
     },
     {
-      id: 'ev-lec-1',
-      cat: 'lecture',
-      badge: 'Онлайн лекторий',
-      badgeClass: 'badge-lecture',
-      dateId: 'all',
-      dateLabel: 'Запись · 1 ч 24 мин',
-      venue: 'Александр Сергеев',
-      address: 'Личный кабинет КультГуру',
+      id: 'ev-lec-1', cat: 'lecture', month: 'all', dateId: 'all', dayNum: null,
+      badge: 'Онлайн лекторий', badgeClass: 'badge-lecture',
+      dateLabel: 'Запись · 1 ч 24 мин', venue: 'Александр Сергеев', address: 'Личный кабинет КультГуру',
       title: 'Как смотреть балет и видеть скрытые смыслы',
       desc: 'Запись лекции прямо на нашей платформе без GetCourse — бессрочный доступ в Личном кабинете.',
-      retailPrice: 1200,
-      clubPrice: 1200,
-      seats: 99,
-      img: 'assets/lecture-salon.jpg',
-      flow: 'lecture'
+      retailPrice: 1200, clubPrice: 1200, seats: 99, img: 'assets/lecture-salon.jpg', flow: 'lecture'
     },
     {
-      id: 'ev-lec-2',
-      cat: 'lecture',
-      badge: 'Онлайн лекторий',
-      badgeClass: 'badge-lecture',
-      dateId: 'all',
-      dateLabel: 'Запись · 58 мин',
-      venue: 'КультГуру Лекторий',
-      address: 'Личный кабинет КультГуру',
+      id: 'ev-lec-2', cat: 'lecture', month: 'all', dateId: 'all', dayNum: null,
+      badge: 'Онлайн лекторий', badgeClass: 'badge-lecture',
+      dateLabel: 'Запись · 58 мин', venue: 'КультГуру Лекторий', address: 'Личный кабинет КультГуру',
       title: 'Симфония и опера: гид перед походом в Мариинский',
       desc: 'Разбираем главные партитуры и этикет императорских лож перед вечерним выходом в театр.',
-      retailPrice: 950,
-      clubPrice: 950,
-      seats: 99,
-      img: 'assets/opera-gala.jpg',
-      flow: 'lecture'
+      retailPrice: 950, clubPrice: 950, seats: 99, img: 'assets/opera-gala.jpg', flow: 'lecture'
     },
     {
-      id: 'ev-promo-1',
-      cat: 'promo',
-      badge: 'По промокоду · −35%',
-      badgeClass: 'badge-promo',
-      dateId: '19',
-      dateLabel: 'Весь декабрь',
-      venue: 'Театр комедии им. Акимова',
-      address: 'Невский пр., д. 56',
-      title: 'Закрытая скидка на вечерние спектакли',
-      desc: 'Партнёрская акция: скопируйте промокод и примените его при покупке прямо на сайте театра.',
-      promoCode: 'KULTGURU35',
-      promoUrl: 'https://akimovkomedia.ru/',
-      img: 'assets/hero-theater.jpg',
-      flow: 'promo'
+      id: 'ev-promo-1', cat: 'promo', month: 'all', dateId: 'dec-19', dayNum: 19,
+      badge: 'По промокоду · −35%', badgeClass: 'badge-promo',
+      dateLabel: 'Декабрь – Январь', venue: 'Театр комедии им. Акимова', address: 'Невский пр., д. 56',
+      title: 'Закрытая скидка −35% на вечерние спектакли',
+      desc: 'Партнёрский промокод открывается участникам клуба сразу, а гостям — в обмен на контакт или подписку в бот.',
+      promoCode: 'KULTGURU35', promoUrl: 'https://akimovkomedia.ru/',
+      img: 'assets/hero-theater.jpg', flow: 'promo'
     },
     {
-      id: 'ev-promo-2',
-      cat: 'promo',
-      badge: 'По промокоду · −25%',
-      badgeClass: 'badge-promo',
-      dateId: '19',
-      dateLabel: 'Весь декабрь',
-      venue: 'Филармония им. Шостаковича',
-      address: 'Михайловская ул., д. 2',
-      title: 'Симфонические вечера в Большом зале',
-      desc: 'Спецпредложение для подписчиков КультГуру на декабрьские концерты.',
-      promoCode: 'PHILGURU25',
-      promoUrl: 'https://www.philharmonia.spb.ru/',
-      img: 'assets/ballet-rehearsal.jpg',
-      flow: 'promo'
+      id: 'ev-promo-2', cat: 'promo', month: 'all', dateId: 'dec-19', dayNum: 19,
+      badge: 'По промокоду · −25%', badgeClass: 'badge-promo',
+      dateLabel: 'Декабрь – Январь', venue: 'Филармония им. Шостаковича', address: 'Михайловская ул., д. 2',
+      title: 'Симфонические вечера в Большом зале (−25%)',
+      desc: 'Закрытое спецпредложение для подписчиков КультГуру на концерты симфонического оркестра.',
+      promoCode: 'PHILGURU25', promoUrl: 'https://www.philharmonia.spb.ru/',
+      img: 'assets/ballet-rehearsal.jpg', flow: 'promo'
+    },
+    // --- JANUARY 2027 (Предпродажа заранее!) ---
+    {
+      id: 'ev-jan-1', cat: 'vip', month: 'jan', dateId: 'jan-05', dayNum: 5,
+      badge: 'VIP · Рождественский балет', badgeClass: 'badge-vip',
+      dateLabel: '5 янв · 19:00', venue: 'Мариинский театр', address: 'Театральная пл., д. 1',
+      title: 'Лебединое озеро · Новогодний гала',
+      desc: 'Предпродажа на январские праздники: театральный пролог + лучшие места в партере и ложах.',
+      retailPrice: 48000, clubPrice: 48000, seats: 6, img: 'assets/ballet-rehearsal.jpg', flow: 'bot_or_vip'
+    },
+    {
+      id: 'ev-jan-2', cat: 'excursion', month: 'jan', dateId: 'jan-08', dayNum: 8,
+      badge: 'Экскурсия · Январь', badgeClass: 'badge-excursion',
+      dateLabel: '8 янв · 14:30', venue: 'Кунсткамера (с Глобусом)', address: 'Университетская наб., д. 3',
+      title: 'Кунсткамера + Большой Готторпский глобус',
+      desc: 'Закрытый январский проход в башню с легендарным глобусом-планетарием.',
+      retailPrice: 2900, clubPrice: 2900, seats: 8, img: 'assets/excursion-museum.jpg', flow: 'bot_or_vip'
+    },
+    {
+      id: 'ev-jan-3', cat: 'club', month: 'jan', dateId: 'jan-16', dayNum: 16,
+      badge: 'По спискам · Январь', badgeClass: 'badge-club',
+      dateLabel: '16 янв · 19:00', venue: 'Балтийский дом', address: 'Александровский парк, д. 4',
+      title: 'Горе от ума',
+      desc: 'Январская клубная квота по минимальной цене. Бронь заранее без риска отмены.',
+      retailPrice: 2500, clubPrice: 400, seats: 14, img: 'assets/drama-stage.jpg', flow: 'site'
+    },
+    {
+      id: 'ev-jan-4', cat: 'vip', month: 'jan', dateId: 'jan-23', dayNum: 23,
+      badge: 'VIP · Опера + Пролог', badgeClass: 'badge-vip',
+      dateLabel: '23 янв · 19:00', venue: 'Михайловский театр', address: 'пл. Искусств, д. 1',
+      title: 'Евгений Онегин · Бельэтаж VIP',
+      desc: 'Авторская лекция-пролог о пушкинской эпохе и вечерняя опера в Михайловском.',
+      retailPrice: 22000, clubPrice: 22000, seats: 5, img: 'assets/opera-gala.jpg', flow: 'bot_or_vip'
+    },
+    // --- FEBRUARY 2027 ---
+    {
+      id: 'ev-feb-1', cat: 'vip', month: 'feb', dateId: 'feb-06', dayNum: 6,
+      badge: 'VIP · Февраль', badgeClass: 'badge-vip',
+      dateLabel: '6 фев · 19:00', venue: 'Мариинский-2', address: 'ул. Декабристов, д. 34',
+      title: 'Баядерка · Партер VIP',
+      desc: 'Открыта ранняя бронь на февраль в @culturgurubot или через консьержа в MAX.',
+      retailPrice: 36000, clubPrice: 36000, seats: 6, img: 'assets/ballet-vip.jpg', flow: 'bot_or_vip'
+    },
+    {
+      id: 'ev-feb-2', cat: 'club', month: 'feb', dateId: 'feb-14', dayNum: 14,
+      badge: 'По спискам · 14 февраля', badgeClass: 'badge-club',
+      dateLabel: '14 фев · 19:00', venue: 'Театр на Литейном', address: 'Литейный пр., д. 51',
+      title: 'Романтический вечер · Спектакль для двоих',
+      desc: 'Праздничная квота для участников клуба КультГуру по спискам.',
+      retailPrice: 2600, clubPrice: 450, seats: 10, img: 'assets/theater-comedy.jpg', flow: 'site'
     }
   ];
 
@@ -237,13 +245,13 @@
     { date: '14 ДЕК', title: 'Бахчисарайский фонтан · Театральный пролог', venue: 'Мариинский театр', price: '2 500 ₽', img: 'assets/ballet-vip.jpg' },
     { date: '16 ДЕК', title: 'Анюта · Пролог + партер', venue: 'Михайловский театр', price: '18 000 ₽', img: 'assets/ballet-rehearsal.jpg' },
     { date: '18 ДЕК', title: 'Синагога с генизой · Закрытая экскурсия', venue: 'Лермонтовский пр., 2', price: '2 400 ₽', img: 'assets/excursion-mansion.jpg' },
-    { date: '20 ДЕК', title: 'Конёк-горбунок · Семейный VIP-вечер', venue: 'Мариинский-2', price: '24 000 ₽', img: 'assets/opera-gala.jpg' }
+    { date: '5 ЯНВ', title: 'Лебединое озеро · Новогодний VIP-вечер', venue: 'Мариинский театр', price: '48 000 ₽', img: 'assets/opera-gala.jpg' }
   ];
 
   const ADMIN_SHOWS = [
     { id: 1, theater: 'По спискам · ТЮЗ им. Брянцева', title: 'Ревизор', date: '12 дек · 19:00', quota: '18 мест · 350 ₽', sold: 11 },
     { id: 2, theater: 'Экскурсия · Особняк Кельха', title: 'Готический зал', date: '15 дек · 15:00', quota: '14 мест · 2 800 ₽', sold: 10 },
-    { id: 3, theater: 'VIP · Мариинский театр', title: 'Щелкунчик · Пролог', date: '14 дек · 19:00', quota: '8 мест · 54 000 ₽', sold: 4 }
+    { id: 3, theater: 'VIP · Мариинский театр', title: 'Лебединое озеро', date: '5 янв · 19:00', quota: '8 мест · 48 000 ₽', sold: 2 }
   ];
 
   // ---------- HELPERS ----------
@@ -267,6 +275,7 @@
     if (id === 'cartModal') renderCart();
     if (id === 'cabinetModal') renderCabinet();
     if (id === 'adminModal') renderAdminList();
+    if (id === 'calendarModal') renderCalendarModal(state.activeMonth);
     el.classList.add('is-open');
     document.body.style.overflow = 'hidden';
   }
@@ -318,13 +327,27 @@
   $('#roleToggleBtn')?.addEventListener('click', () => {
     state.isMember = !state.isMember;
     syncRoleUI();
-    showToast(state.isMember ? 'Режим «Участник клуба»: открыты клубные цены!' : 'Режим «Гость»');
+    showToast(state.isMember ? 'Режим «Участник клуба»: открыты клубные цены и промокоды!' : 'Режим «Гость»');
   });
 
-  // ---------- UNIFIED 5-TAB AFISHA ----------
+  // ---------- MONTH SWITCHER + DATE STRIP + CALENDAR MODAL ----------
+  function setMonth(m) {
+    state.activeMonth = m;
+    state.activeDate = 'all';
+    $$('#monthSwitch .month-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.month === m));
+    $('#calBtnLabel').textContent = `Календарь: ${MONTHS[m].label}`;
+    renderDates();
+    renderEvents();
+  }
+
+  $$('#monthSwitch .month-btn').forEach((btn) => {
+    btn.addEventListener('click', () => setMonth(btn.dataset.month));
+  });
+
   function renderDates() {
     const wrap = $('#dateStrip');
-    wrap.innerHTML = DATES.map((d) => `
+    const qd = MONTHS[state.activeMonth].quickDates;
+    wrap.innerHTML = qd.map((d) => `
       <button type="button" class="date-pill ${d.weekend ? 'is-weekend' : ''} ${state.activeDate === d.id ? 'is-active' : ''}" data-date="${d.id}">
         <div class="date-pill-day">${d.day}</div>
         <div class="date-pill-num">${d.num}</div>
@@ -339,28 +362,67 @@
     });
   }
 
+  function renderCalendarModal(m) {
+    $$('#modalMonthSwitch .month-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.calMonth === m));
+    const info = MONTHS[m];
+    const eventDays = new Set(EVENTS.filter((e) => e.month === m && e.dayNum).map((e) => e.dayNum));
+    const dows = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+    let html = dows.map((d) => `<div class="cal-dow">${d}</div>`).join('');
+    for (let i = 0; i < info.startOffset; i++) html += `<button type="button" class="cal-day" disabled></button>`;
+    for (let day = 1; day <= info.daysInMonth; day++) {
+      const dd = String(day).padStart(2, '0');
+      const dateId = `${m}-${dd}`;
+      const hasEv = eventDays.has(day);
+      const isAct = state.activeDate === dateId;
+      html += `<button type="button" class="cal-day ${hasEv ? 'has-event' : ''} ${isAct ? 'is-active' : ''}" data-pick-day="${dateId}" ${hasEv ? '' : 'disabled'}>${day}</button>`;
+    }
+    const grid = $('#calendarGrid');
+    grid.innerHTML = html;
+    $$('[data-pick-day]:not(:disabled)', grid).forEach((b) => {
+      b.onclick = () => {
+        state.activeMonth = m;
+        state.activeDate = b.dataset.pickDay;
+        $$('#monthSwitch .month-btn').forEach((mb) => mb.classList.toggle('is-active', mb.dataset.month === m));
+        $('#calBtnLabel').textContent = `Выбрано: ${b.textContent} ${info.short}`;
+        renderDates();
+        renderEvents();
+        closeAllModals();
+        showToast(`Показаны события на ${b.textContent} ${info.label.toLowerCase()}`);
+      };
+    });
+  }
+  $$('#modalMonthSwitch .month-btn').forEach((btn) => {
+    btn.addEventListener('click', () => renderCalendarModal(btn.dataset.calMonth));
+  });
+
+  // ---------- UNIFIED 5-TAB AFISHA (with Promo Lead-Capture Gate!) ----------
   function renderEvents() {
     const grid = $('#eventsGrid');
     const q = state.search.trim().toLowerCase();
     let list = EVENTS.filter((ev) => {
-      if (state.activeDate !== 'all' && ev.dateId !== 'all' && ev.dateId !== state.activeDate) return false;
       if (state.activeCat !== 'all' && ev.cat !== state.activeCat) return false;
+      if (state.activeDate !== 'all') {
+        if (ev.dateId !== state.activeDate) return false;
+      } else if (ev.month !== 'all' && ev.month !== state.activeMonth) {
+        return false;
+      }
       if (q && !(ev.title + ' ' + ev.venue + ' ' + ev.desc).toLowerCase().includes(q)) return false;
       return true;
     });
 
-    // When "Все события" is selected with no search/date filter, show 6 distinct representative cards (1–2 from each direction) so page stays crisp and never bloated!
-    if (state.activeCat === 'all' && state.activeDate === 'all' && !q) {
+    // Crisp 6-card view for default December "Все события"
+    if (state.activeMonth === 'dec' && state.activeCat === 'all' && state.activeDate === 'all' && !q) {
       list = [EVENTS[0], EVENTS[1], EVENTS[2], EVENTS[3], EVENTS[5], EVENTS[7]];
     }
 
     if (!list.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--ink-secondary)">По выбранным фильтрам событий нет. Нажмите «Сбросить фильтры».</div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--ink-secondary)">На выбранную дату в этом разделе событий нет. Выберите другой месяц или нажмите «Сбросить фильтры».</div>`;
       return;
     }
 
     grid.innerHTML = list.map((ev) => {
       if (ev.flow === 'promo') {
+        const unlocked = state.isMember || state.unlockedPromos.has(ev.id);
         return `
           <article class="event-card event-card--promo">
             <div class="event-media">
@@ -372,8 +434,11 @@
               <h3 class="event-title">${ev.title}</h3>
               <p class="event-desc">${ev.desc}</p>
               <div class="promo-code-box">
-                <span class="promo-code-str">${ev.promoCode}</span>
-                <button type="button" class="btn btn-primary btn-sm" data-copy-code="${ev.promoCode}">Скопировать</button>
+                <span class="promo-blur-code ${unlocked ? 'is-unlocked' : ''}">${unlocked ? ev.promoCode : 'KULT••••••'}</span>
+                ${unlocked
+                  ? `<button type="button" class="btn btn-primary btn-sm" data-copy-code="${ev.promoCode}">Скопировать</button>`
+                  : `<button type="button" class="btn btn-primary btn-sm" data-unlock-promo="${ev.id}">Открыть код</button>`
+                }
               </div>
               <a href="${ev.promoUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Перейти на сайт театра ↗</a>
             </div>
@@ -445,6 +510,16 @@
         setTimeout(() => { b.textContent = 'Скопировать'; }, 2000);
       });
     });
+    $$('[data-unlock-promo]', grid).forEach((b) => {
+      b.addEventListener('click', () => {
+        const ev = EVENTS.find((x) => x.id === b.dataset.unlockPromo);
+        if (!ev) return;
+        state.pendingPromoId = ev.id;
+        $('#promoModalTitle').textContent = `Промокод: ${ev.venue}`;
+        $('#promoModalSub').textContent = `${ev.title}. Оставьте телефон/e-mail для мгновенного открытия кода на сайте — или заберите его в боте / MAX.`;
+        openModal('promoModal');
+      });
+    });
     $$('[data-lec-action]', grid).forEach((b) => {
       b.addEventListener('click', () => {
         const id = b.dataset.lecAction;
@@ -463,6 +538,27 @@
       });
     });
   }
+
+  // Promo Lead-Capture Form submission
+  $('#promoLeadForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (state.pendingPromoId) {
+      state.unlockedPromos.add(state.pendingPromoId);
+      const ev = EVENTS.find((x) => x.id === state.pendingPromoId);
+      if (ev) navigator.clipboard?.writeText(ev.promoCode).catch(() => {});
+      closeAllModals();
+      renderEvents();
+      showToast(`Промокод ${ev ? ev.promoCode : ''} открыт и скопирован! Контакт сохранён в базу.`);
+    }
+  });
+  $('#promoBotBtn')?.addEventListener('click', () => {
+    if (state.pendingPromoId) { state.unlockedPromos.add(state.pendingPromoId); renderEvents(); }
+    closeAllModals();
+  });
+  $('#promoMaxBtn')?.addEventListener('click', () => {
+    if (state.pendingPromoId) { state.unlockedPromos.add(state.pendingPromoId); renderEvents(); }
+    closeAllModals();
+  });
 
   function jumpToCategory(cat) {
     state.activeCat = cat;
@@ -484,13 +580,15 @@
   $$('[data-jump-cat]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); jumpToCategory(el.dataset.jumpCat); }));
   $('#searchInput')?.addEventListener('input', (e) => { state.search = e.target.value; renderEvents(); });
   $('#resetFiltersBtn')?.addEventListener('click', () => {
-    state.activeDate = 'all'; state.activeCat = 'all'; state.search = '';
+    state.activeMonth = 'dec'; state.activeDate = 'all'; state.activeCat = 'all'; state.search = '';
     $('#searchInput').value = '';
+    $('#calBtnLabel').textContent = 'Выбрать дату в календаре';
+    $$('#monthSwitch .month-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.month === 'dec'));
     $$('.cat-tab').forEach((t) => t.classList.toggle('is-active', t.dataset.cat === 'all'));
     renderDates(); renderEvents();
   });
 
-  // ---------- EDITORIAL HOVER-FOLLOW REPERTOIRE (Desktop hover / Mobile stacked card) ----------
+  // ---------- EDITORIAL HOVER-FOLLOW REPERTOIRE ----------
   function renderRepertoire() {
     const list = $('#repertoireList');
     const poster = $('#floatingPoster');
@@ -676,23 +774,77 @@
     });
   }
 
-  // ---------- HALL BINOCULARS ----------
+  // ---------- REAL DUAL BINOCULARS + MOVABLE STAGE SPOTLIGHTS ----------
   const TIERS = {
-    parter: { name: 'Партер VIP · Ряды 1–5', zoom: 'Оптика 3.2×', scale: 'scale(1.16) translateY(-2%)' },
-    box: { name: 'Императорские ложи', zoom: 'Оптика 2.6×', scale: 'scale(1.08) translateX(3%)' },
-    beletazh: { name: 'Бельэтаж (По спискам)', zoom: 'Оптика 2.0×', scale: 'scale(1.03)' },
-    balcony: { name: 'Балкон · Соц. квота', zoom: 'Оптика 1.4×', scale: 'scale(1)' }
+    parter: {
+      name: 'Партер VIP · Ряды 1–5',
+      zoom: 'Оптика 3.5× · Крупный план',
+      desc: 'Видна мимика солистов, работа пуантов и дирижёрская палочка. Доступно через @culturgurubot или VIP-заявку.',
+      img: 'assets/ballet-vip.jpg',
+      transform: 'scale(1.32) translateY(-2%)',
+      filter: 'brightness(1.06) contrast(1.05)',
+      beamL: '60,0 130,0 380,400 220,400',
+      beamR: '510,0 580,0 420,400 260,400'
+    },
+    box: {
+      name: 'Императорские ложи · Приватный обзор',
+      zoom: 'Оптика 2.4× · Царский ракурс',
+      desc: 'Отдельный вход, бархатный салон и панорама сцены и оркестровой ямы на 2–6 гостей.',
+      img: 'assets/opera-gala.jpg',
+      transform: 'scale(1.18) translateX(3%)',
+      filter: 'brightness(1.02) saturate(1.1)',
+      beamL: '100,0 190,0 460,400 300,400',
+      beamR: '450,0 540,0 320,400 180,400'
+    },
+    beletazh: {
+      name: 'Бельэтаж (По спискам)',
+      zoom: 'Оптика 1.7× · Идеальный баланс',
+      desc: 'Слышна идеальная акустика и виден рисунок кордебалета целиком. Клубная цена 400–900 ₽.',
+      img: 'assets/drama-stage.jpg',
+      transform: 'scale(1.12) translateY(2%)',
+      filter: 'brightness(1.0)',
+      beamL: '40,0 120,0 340,400 160,400',
+      beamR: '520,0 600,0 480,400 300,400'
+    },
+    balcony: {
+      name: 'Балкон / Пригласительные · Весь зал',
+      zoom: 'Оптика 1.0× · Широкая панорама',
+      desc: 'Весь исторический зал, золотая лепнина и хрустальная люстра как на ладони. Билеты от 0 до 300 ₽.',
+      img: 'assets/hero-theater.jpg',
+      transform: 'scale(1.0)',
+      filter: 'brightness(0.98)',
+      beamL: '20,0 90,0 280,400 100,400',
+      beamR: '550,0 620,0 540,400 360,400'
+    }
   };
+
   $$('.hall-tier-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       $$('.hall-tier-btn').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
       const t = TIERS[btn.dataset.tier];
+      const img = $('#binoImg');
+      img.src = t.img;
+      img.style.transform = t.transform;
+      img.style.filter = t.filter;
       $('#binoTierName').textContent = t.name;
       $('#binoZoom').textContent = t.zoom;
-      $('#binoImg').style.transform = t.scale;
+      $('#binoDesc').textContent = t.desc;
+      $('#beamLeft')?.setAttribute('points', t.beamL);
+      $('#beamRight')?.setAttribute('points', t.beamR);
     });
   });
+
+  // Steerable spotlights following mouse inside binocular frame
+  const binoView = $('#binoView');
+  if (binoView) {
+    binoView.addEventListener('mousemove', (e) => {
+      const r = binoView.getBoundingClientRect();
+      const x = Math.round(((e.clientX - r.left) / r.width) * 640);
+      $('#beamLeft')?.setAttribute('points', `60,0 140,0 ${x + 80},400 ${x - 80},400`);
+      $('#beamRight')?.setAttribute('points', `500,0 580,0 ${x + 90},400 ${x - 70},400`);
+    });
+  }
 
   // ---------- 3D HOLO CARD & CALC ----------
   const holoCard = $('#holoCard');
@@ -743,7 +895,7 @@
     })();
   }
 
-  // ---------- ASSISTANT WIDGET (Desktop FAB + Mobile Dock button) ----------
+  // ---------- ASSISTANT WIDGET ----------
   const bubble = $('#assistantBubble');
   $('#assistantClose')?.addEventListener('click', () => bubble.classList.add('is-hidden'));
   $('#assistantFab')?.addEventListener('click', () => bubble.classList.toggle('is-hidden'));
@@ -789,7 +941,7 @@
     state.isMember = true;
     state.user.name = $('#clubName').value.trim() || state.user.name;
     syncRoleUI(); closeAllModals();
-    showToast('Добро пожаловать в клуб КультГуру!');
+    showToast('Добро пожаловать в клуб КультГуру! Промокоды и клубные цены открыты.');
   });
   $('#vipForm')?.addEventListener('submit', (e) => {
     e.preventDefault(); closeAllModals();

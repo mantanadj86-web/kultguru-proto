@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="v2.css?v=2" />
+  <link rel="stylesheet" href="v2.css?v=3" />
 </head>
 <body>
 
@@ -100,7 +100,6 @@
           <div class="hero-cta-row">
             <a href="#afisha" class="btn btn-primary">Выбрать билеты</a>
             <button type="button" class="btn btn-gold" data-open-modal="clubModal">Вступить в клуб · 300 ₽</button>
-            <a href="https://t.me/culturgurubot" target="_blank" rel="noopener" class="btn btn-outline-light">Бот @culturgurubot</a>
           </div>
 
           <div class="hero-trust tabular">
@@ -149,6 +148,18 @@
             <p class="section-sub">Выбирайте вкладку: клубные билеты «По спискам», VIP-театр, экскурсии, онлайн-лекции в записи (без GetCourse) или партнёрские промокоды.</p>
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn">Сбросить фильтры</button>
+        </div>
+
+        <div class="afisha-date-bar">
+          <div class="month-switch" id="monthSwitch" role="tablist" aria-label="Выбор месяца">
+            <button type="button" class="month-btn is-active" data-month="dec">Декабрь</button>
+            <button type="button" class="month-btn" data-month="jan">Январь</button>
+            <button type="button" class="month-btn" data-month="feb">Февраль</button>
+          </div>
+          <button type="button" class="cal-trigger-btn" data-open-modal="calendarModal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span id="calBtnLabel">Выбрать дату в календаре</span>
+          </button>
         </div>
 
         <div class="date-strip tabular" id="dateStrip"></div>
@@ -270,22 +281,52 @@
       </div>
     </section>
 
-    <!-- БЛОК 5: Театральный бинокль -->
+    <!-- БЛОК 5: Интерактивный зал с двойным биноклем и прожекторами -->
     <section class="section" id="hall">
       <div class="container">
         <div class="section-head">
           <div>
             <h2 class="section-title">Взгляд на сцену через бинокль</h2>
-            <p class="section-sub">Сравните обзор и формат участия — от клубных билетов «По спискам» до императорской ложи.</p>
+            <p class="section-sub">Переключайте ярусы — оптика приближает сцену, меняет ракурс и прожекторы, чтобы вы сразу видели разницу между форматами.</p>
           </div>
         </div>
-        <div class="hall-box">
-          <div class="binocular-view">
-            <img id="binoImg" src="assets/hero-theater.jpg" alt="Вид на сцену" style="transform: scale(1.08);" />
-            <div class="binocular-mask"></div>
+        <div class="hall-box" id="hallBox">
+          <div class="binocular-view" id="binoView">
+            <img id="binoImg" src="assets/ballet-vip.jpg" alt="Вид на сцену" style="transform: scale(1.32) translateY(-2%);" />
+            <!-- Живые скрещённые прожекторы -->
+            <svg class="hall-spotlights-svg" viewBox="0 0 640 400" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="spotL" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E5C27A" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#E5C27A" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="spotR" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E5C27A" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#E5C27A" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <polygon id="beamLeft" points="60,0 130,0 380,400 220,400" fill="url(#spotL)" />
+              <polygon id="beamRight" points="510,0 580,0 420,400 260,400" fill="url(#spotR)" />
+            </svg>
+            <!-- Реальная маска двойного театрального бинокля с золотой оправой -->
+            <div class="binocular-optics" aria-hidden="true">
+              <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <mask id="binoMask">
+                    <rect width="640" height="400" fill="white" />
+                    <circle cx="222" cy="186" r="134" fill="black" />
+                    <circle cx="418" cy="186" r="134" fill="black" />
+                  </mask>
+                </defs>
+                <rect width="640" height="400" fill="#09070B" fill-opacity="0.86" mask="url(#binoMask)" />
+                <circle cx="222" cy="186" r="134" fill="none" stroke="#C59B4E" stroke-opacity="0.65" stroke-width="2.5" />
+                <circle cx="418" cy="186" r="134" fill="none" stroke="#C59B4E" stroke-opacity="0.65" stroke-width="2.5" />
+              </svg>
+            </div>
             <div class="binocular-hud tabular">
-              <span id="binoTierName">Партер VIP · Ряды 1–5</span>
-              <span id="binoZoom">Оптика 3.2×</span>
+              <strong id="binoTierName">Партер VIP · Ряды 1–5</strong>
+              <span id="binoZoom">Оптика 3.5× · Крупный план</span>
+              <div class="binocular-hud-desc" id="binoDesc">Видна мимика солистов, работа пуантов и дирижёрская палочка. Доступно через @culturgurubot или VIP-заявку.</div>
             </div>
           </div>
           <div>
@@ -310,25 +351,25 @@
       </div>
     </section>
 
-    <!-- БЛОК 6: Официальные каналы MAX, Telegram, VK -->
+    <!-- БЛОК 6: Официальные каналы (5 отдельных карточек — 1 карточка = 1 площадка!) -->
     <section class="section section--dark" id="channels">
       <div class="container">
         <div class="section-head">
           <div>
             <h2 class="section-title">Наши официальные каналы</h2>
-            <p class="section-sub">Два канала в MAX (на случай перебоев Telegram), бот заказов и горячая линия <strong class="tabular">8 800 511-97-27</strong>.</p>
+            <p class="section-sub">Подписывайтесь там, где вам удобнее — два канала в MAX, бот заказов, Telegram и ВКонтакте. Горячая линия: <strong class="tabular">8 800 511-97-27</strong>.</p>
           </div>
         </div>
         <div class="channels-grid">
           <a href="https://max.ru/channel_cultguru" target="_blank" rel="noopener" class="channel-card">
             <span class="channel-tag">MAX · Канал 1</span>
-            <span class="channel-name">Скидки. Проходки. Льготы</span>
+            <span class="channel-name">Скидки и проходки</span>
             <span class="channel-sub">max.ru/channel_cultguru · Бесплатные пригласительные и скидки до 90%</span>
           </a>
           <a href="https://max.ru/immersivewalks" target="_blank" rel="noopener" class="channel-card">
             <span class="channel-tag">MAX · Канал 2</span>
-            <span class="channel-name">КультГуру · Балет и Экскурсии</span>
-            <span class="channel-sub">max.ru/immersivewalks · Прологи, лекции, оперы, балеты и редкие маршруты</span>
+            <span class="channel-name">Балет и экскурсии</span>
+            <span class="channel-sub">max.ru/immersivewalks · Прологи, лекции, балеты и редкие маршруты</span>
           </a>
           <a href="https://t.me/culturgurubot" target="_blank" rel="noopener" class="channel-card">
             <span class="channel-tag">Telegram-бот</span>
@@ -336,9 +377,14 @@
             <span class="channel-sub">Бронь экскурсий, театральных прологов, мест в партере и абонементов</span>
           </a>
           <a href="https://t.me/rsdbonus" target="_blank" rel="noopener" class="channel-card">
-            <span class="channel-tag">Telegram &amp; VK</span>
-            <span class="channel-name">@rsdbonus · vk.ru/cultureguru</span>
-            <span class="channel-sub">СПб (@rsdbonus), Москва (@rsdbns), Чат (@cultureguru) и ВКонтакте</span>
+            <span class="channel-tag">Telegram-канал</span>
+            <span class="channel-name">@rsdbonus</span>
+            <span class="channel-sub">Горячие билеты и театральные акции Петербурга каждый день</span>
+          </a>
+          <a href="https://vk.ru/cultureguru" target="_blank" rel="noopener" class="channel-card">
+            <span class="channel-tag">ВКонтакте</span>
+            <span class="channel-name">vk.ru/cultureguru</span>
+            <span class="channel-sub">Официальное сообщество КультГуру: анонсы, отзывы и фотоотчёты</span>
           </a>
         </div>
       </div>
@@ -514,8 +560,44 @@
     </div>
   </div>
 
+  <!-- Модалка: Календарь на Декабрь / Январь / Февраль -->
+  <div class="modal-backdrop" id="calendarModal">
+    <div class="modal-card" style="width:min(460px,100%)">
+      <button type="button" class="modal-close" data-close-modal>×</button>
+      <h3 style="font-family:var(--font-serif);font-size:28px;margin:0 0 6px">Календарь афиши</h3>
+      <p style="font-size:13px;color:var(--ink-secondary);margin:0 0 14px">Точкой отмечены дни, на которые уже открыта продажа билетов.</p>
+      <div class="month-switch" id="modalMonthSwitch" style="margin-bottom:10px">
+        <button type="button" class="month-btn is-active" data-cal-month="dec">Декабрь 2026</button>
+        <button type="button" class="month-btn" data-cal-month="jan">Январь 2027</button>
+        <button type="button" class="month-btn" data-cal-month="feb">Февраль 2027</button>
+      </div>
+      <div class="cal-grid tabular" id="calendarGrid"></div>
+    </div>
+  </div>
+
+  <!-- Модалка: Получение промокода в обмен на контакт или подписку -->
+  <div class="modal-backdrop" id="promoModal">
+    <div class="modal-card" style="width:min(520px,100%)">
+      <button type="button" class="modal-close" data-close-modal>×</button>
+      <h3 style="font-family:var(--font-serif);font-size:30px;margin:0 0 6px" id="promoModalTitle">Получить закрытый промокод</h3>
+      <p style="font-size:13.5px;color:var(--ink-secondary);margin:0 0 16px" id="promoModalSub">Оставьте e-mail/телефон для мгновенного открытия кода на сайте — или заберите его в нашем боте.</p>
+      <form class="form-grid" id="promoLeadForm">
+        <div class="field">
+          <label for="promoContactInput">Ваш телефон или e-mail *</label>
+          <input type="text" id="promoContactInput" required placeholder="+7 (911) 000-00-00 или mail@example.ru" />
+        </div>
+        <button type="submit" class="btn btn-primary">Открыть промокод сейчас</button>
+      </form>
+      <div style="text-align:center;font-size:12px;color:var(--ink-muted);margin:14px 0">или заберите промокод в мессенджере</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <a href="https://t.me/culturgurubot" target="_blank" rel="noopener" class="btn btn-tg btn-sm" id="promoBotBtn">Забрать в @culturgurubot</a>
+        <a href="https://max.ru/channel_cultguru" target="_blank" rel="noopener" class="btn btn-max btn-sm" id="promoMaxBtn">Открыть в MAX</a>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
-  <script src="v2.js?v=2"></script>
+  <script src="v2.js?v=3"></script>
 </body>
 </html>
