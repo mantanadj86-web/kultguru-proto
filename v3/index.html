@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="v3.css?v=8" />
+  <link rel="stylesheet" href="v3.css?v=9" />
 </head>
 <body>
 
@@ -193,7 +193,7 @@
       </div>
     </section>
 
-    <!-- Кружащаяся балерина — компактный эмоциональный якорь с переходом на отдельную страницу VIP -->
+    <!-- Кружащаяся балерина — VIP-коллекция, Прологи и Сертификаты -->
     <section class="section section--dark">
       <div class="container vip-grid">
         <div class="vip-video-frame">
@@ -207,6 +207,103 @@
             <a href="vip.html" class="btn btn-gold">Перейти в раздел VIP →</a>
             <a href="certificates.html" class="btn btn-outline-light">Подарочные сертификаты</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 4: Как устроен клуб КультГуру и для кого льготы (Горбилет + sp-zp.ru доверие 45+) -->
+    <section class="section section--subtle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Как работает клуб «КультГуру»</h2>
+            <p class="section-sub">При поддержке Фонда «Сфера будущего» — прозрачно, без скрытых комиссий и без лишних бумажек.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-modal="clubModal">Вступить в клуб · 300 ₽</button>
+        </div>
+
+        <div class="how-grid">
+          <div class="how-card">
+            <div class="how-num tabular">01</div>
+            <h3 class="how-title">Регистрация за 1 минуту</h3>
+            <p class="how-text">Указываете ФИО, телефон и статус льготы. Для 4 294 действующих участников сохраняются прежние логин и пароль.</p>
+          </div>
+          <div class="how-card">
+            <div class="how-num tabular">02</div>
+            <h3 class="how-title">Разовый оргвзнос 300 ₽</h3>
+            <p class="how-text">Платится один раз и навсегда открывает закрытые квоты со скидками до 90% в 25 театров СПб и партнёрские промокоды.</p>
+          </div>
+          <div class="how-card">
+            <div class="how-num tabular">03</div>
+            <h3 class="how-title">Называете фамилию на входе</h3>
+            <p class="how-text">Печатать PDF не нужно — в Личном кабинете сразу виден адрес и инструкция, а список «ФИО — кол-во» мы передаём в театр за 2 часа.</p>
+          </div>
+        </div>
+
+        <div class="benefit-chips">
+          <span style="font-size:14.5px;font-weight:700;color:var(--ink-secondary);margin-right:4px">Кому доступна программа:</span>
+          <span class="benefit-chip">Граждане РФ</span>
+          <span class="benefit-chip">Пенсионеры</span>
+          <span class="benefit-chip">Многодетные семьи</span>
+          <span class="benefit-chip">Студенты и школьники</span>
+          <span class="benefit-chip">Семьи военнослужащих</span>
+          <span class="benefit-chip">Люди с инвалидностью</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 5: Главные театры и площадки-партнёры СПб (Ticketland масштаб) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Театры и площадки Петербурга</h2>
+            <p class="section-sub">От императорских сцен до уютных драматических театров и закрытых особняков.</p>
+          </div>
+          <a href="spiski.html" class="btn btn-outline">Все 25 площадок с адресами →</a>
+        </div>
+
+        <div class="venues-strip">
+          <a href="vip.html" class="venue-tile"><strong>Мариинский театр</strong><span>Театральная пл., 1</span><small>VIP-балет и прологи →</small></a>
+          <a href="vip.html" class="venue-tile"><strong>Михайловский театр</strong><span>пл. Искусств, 1</span><small>Партер, ложи и опера →</small></a>
+          <a href="spiski.html" class="venue-tile"><strong>ТЮЗ им. Брянцева</strong><span>Пионерская пл., 1</span><small>По спискам от 300 ₽ →</small></a>
+          <a href="spiski.html" class="venue-tile"><strong>Театр на Литейном</strong><span>Литейный пр., 51</span><small>По спискам от 300 ₽ →</small></a>
+          <a href="spiski.html" class="venue-tile"><strong>Балтийский дом</strong><span>Александровский парк, 4</span><small>Клубная квота →</small></a>
+          <a href="spiski.html" class="venue-tile"><strong>ДК им. Горького</strong><span>пл. Стачек, 4</span><small>Клубные пригласительные →</small></a>
+          <a href="promo.html" class="venue-tile"><strong>Театр им. Акимова</strong><span>Невский пр., 56</span><small>Скидка −35% по промокоду →</small></a>
+          <a href="excursions.html" class="venue-tile"><strong>Особняк Кельха</strong><span>ул. Чайковского, 28</span><small>Закрытые экскурсии →</small></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 6: Частые вопросы (FAQ) и Гарантии -->
+    <section class="section section--subtle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Частые вопросы и гарантии</h2>
+            <p class="section-sub">Собрали ответы на всё, что обычно спрашивают перед первым заказом.</p>
+          </div>
+          <a href="help.html" class="btn btn-outline">5 видеоинструкций и правила →</a>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Взнос 300 ₽ платится каждый месяц или один раз?</summary>
+            <div class="faq-body">Один раз и навсегда. После оплаты организационного взноса 300 ₽ ваш аккаунт бессрочно получает статус участника клуба и доступ к льготным билетам «По спискам» в 25 театров Петербурга.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Нужно ли распечатывать билет или PDF-купон?</summary>
+            <div class="faq-body">Нет! После оплаты в вашем Личном кабинете и на почте появляется понятная карточка: дата, адрес театра и инструкция. Мы передаём список «ФИО — количество билетов» администратору театра за 2 часа до начала.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли вернуть билет, если поменялись планы?</summary>
+            <div class="faq-body">Да, в Личном кабинете у каждого заказа есть кнопка «Запросить возврат». Заявки рассматриваются по закону о защите прав потребителей (до 10 рабочих дней). Однократный оргвзнос 300 ₽ за вступление в клуб не возвращается.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Чем отличаются билеты «По спискам» от VIP-театра и экскурсий?</summary>
+            <div class="faq-body">«По спискам» — это клубные билеты от 0 до 900 ₽, которые оплачиваются прямо здесь на сайте. VIP-билеты в Мариинский/Михайловский, «Театральные прологи» и редкие экскурсии синхронизированы с ботом @culturgurubot, чтобы исключить двойную бронь мест.</div>
+          </details>
         </div>
       </div>
     </section>

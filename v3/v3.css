@@ -448,6 +448,45 @@ button, input, select, textarea { font-family: inherit; }
 .sub-plan { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
 .sub-plan--featured { background: #19151E; color: #fff; border-color: rgba(229,194,122,0.45); }
 
+/* ---------- Homepage Rich Content Blocks (Club How-it-Works, Venues, FAQ) ---------- */
+.how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
+.how-card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 20px; padding: 26px; box-shadow: var(--shadow-soft); }
+.how-num { font-family: var(--font-serif); font-size: 44px; font-weight: 700; color: var(--accent-crimson); line-height: 1; margin-bottom: 10px; }
+.how-title { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+.how-text { font-size: 15px; color: var(--ink-secondary); margin: 0; }
+.benefit-chips { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.benefit-chip { padding: 8px 16px; border-radius: var(--radius-pill); background: var(--bg-surface); border: 1px solid var(--border-hairline); font-size: 14px; font-weight: 600; color: var(--ink-primary); }
+
+.venues-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.venue-tile {
+  background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 16px;
+  padding: 18px 20px; display: flex; flex-direction: column; gap: 4px;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.venue-tile:hover { transform: translateY(-3px); border-color: var(--accent-crimson); box-shadow: var(--shadow-soft); }
+.venue-tile strong { font-family: var(--font-serif); font-size: 22px; line-height: 1.15; }
+.venue-tile span { font-size: 13.5px; color: var(--ink-secondary); }
+.venue-tile small { font-size: 12px; font-weight: 700; color: var(--accent-crimson); margin-top: 4px; }
+
+.faq-list { display: grid; gap: 12px; max-width: 920px; }
+.faq-item { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 16px; overflow: hidden; }
+.faq-item summary {
+  padding: 18px 22px; font-size: 17px; font-weight: 600; cursor: pointer;
+  list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; font-size: 22px; color: var(--accent-crimson); font-weight: 500; transition: transform 0.2s; }
+.faq-item[open] summary::after { content: '−'; }
+.faq-body { padding: 0 22px 18px; font-size: 15.5px; color: var(--ink-secondary); line-height: 1.58; }
+
+@media (max-width: 1080px) {
+  .how-grid { grid-template-columns: 1fr; }
+  .venues-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .venues-strip { grid-template-columns: 1fr; }
+}
+
 /* ---------- Channels & Footer ---------- */
 .channels-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .channel-card { background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s, transform 0.2s; }
