@@ -516,7 +516,9 @@
         if (!ev) return;
         state.pendingPromoId = ev.id;
         $('#promoModalTitle').textContent = `Промокод: ${ev.venue}`;
-        $('#promoModalSub').textContent = `${ev.title}. Оставьте телефон/e-mail для мгновенного открытия кода на сайте — или заберите его в боте / MAX.`;
+        $('#promoModalSub').textContent = `${ev.title}. Оставьте телефон/e-mail для мгновенного открытия кода на сайте — или получите его прямо в Telegram-боте по персональной ссылке.`;
+        const botLink = `https://t.me/culturgurubot?start=promo_${ev.promoCode.toLowerCase()}`;
+        $('#promoBotBtn').setAttribute('href', botLink);
         openModal('promoModal');
       });
     });
@@ -552,12 +554,12 @@
     }
   });
   $('#promoBotBtn')?.addEventListener('click', () => {
-    if (state.pendingPromoId) { state.unlockedPromos.add(state.pendingPromoId); renderEvents(); }
     closeAllModals();
+    showToast('Промокод выдаётся внутри Telegram-бота после нажатия «Старт»');
   });
   $('#promoMaxBtn')?.addEventListener('click', () => {
-    if (state.pendingPromoId) { state.unlockedPromos.add(state.pendingPromoId); renderEvents(); }
     closeAllModals();
+    showToast('Промокод доступен подписчикам канала в MAX');
   });
 
   function jumpToCategory(cat) {
