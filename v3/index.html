@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="v3.css?v=14" />
+  <link rel="stylesheet" href="v3.css?v=15" />
 </head>
 <body>
 
@@ -55,14 +55,14 @@
               <button type="button" class="btn btn-gold" data-open-modal="clubModal">Вступить в клуб · 300 ₽</button>
             </div>
             <div class="hero-trust tabular">
-              <div><div class="hero-trust-val">25</div><div class="hero-trust-lbl">театров СПб в клубе</div></div>
-              <div><div class="hero-trust-val">2 313</div><div class="hero-trust-lbl">участников клуба</div></div>
-              <div><div class="hero-trust-val">0 ₽</div><div class="hero-trust-lbl">скрытых комиссий</div></div>
+              <div><div class="hero-trust-val" data-odo="25">25</div><div class="hero-trust-lbl">театров СПб в клубе</div></div>
+              <div><div class="hero-trust-val" data-odo="2313">2 313</div><div class="hero-trust-lbl">участников клуба</div></div>
+              <div><div class="hero-trust-val" data-odo="0" data-odo-suffix=" ₽">0 ₽</div><div class="hero-trust-lbl">скрытых комиссий</div></div>
             </div>
           </div>
 
           <aside class="premiere-card" aria-label="Премьера недели">
-            <div class="premiere-media">
+            <div class="premiere-media" data-lens>
               <img class="prem-slide is-active" src="../assets/ballet-vip.jpg" alt="Щелкунчик" />
               <img class="prem-slide" src="../assets/excursion-mansion.jpg" alt="Особняк Кельха" />
               <img class="prem-slide" src="../assets/drama-stage.jpg" alt="Ревизор" />
@@ -260,18 +260,30 @@
         <div class="studio-grid" style="margin-bottom:30px">
           <div>
             <div class="holo-stage">
-              <div class="holo-card" id="homeHoloCard">
+              <div class="holo-card" id="homeHoloCard" title="Нажмите, чтобы перевернуть билет">
                 <div class="holo-sheen"></div>
-                <div class="holo-top"><div class="holo-brand">КультГуру</div><div class="holo-tier">КЛУБНЫЙ БИЛЕТ · СПБ</div></div>
-                <div class="holo-mid">
-                  <div style="font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.12em">Владелец пропуска</div>
-                  <div class="holo-holder" id="homeHoloName">Анна Евгеньевна</div>
+                <div class="holo-flip-inner">
+                  <div class="holo-face">
+                    <div class="holo-top"><div class="holo-brand">КультГуру</div><div class="holo-tier">КЛУБНЫЙ БИЛЕТ · СПБ</div></div>
+                    <div class="holo-mid">
+                      <div style="font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.12em">Владелец пропуска</div>
+                      <div class="holo-holder" id="homeHoloName">Анна Евгеньевна</div>
+                    </div>
+                    <div class="holo-bottom tabular"><span>KG · 2026 · 04294</span><span class="holo-flip-hint">Перевернуть ↻</span></div>
+                  </div>
+                  <div class="holo-face holo-face--back">
+                    <div class="holo-top"><div class="holo-tier" style="color:var(--accent-gold-bright)">ПРОХОД ПО СПИСКАМ</div><div class="holo-flip-hint">Лицевая ↻</div></div>
+                    <div style="font-size:13.5px;line-height:1.45;color:rgba(247,244,238,0.88)">
+                      <strong style="color:#fff;display:block;margin-bottom:4px">Печатать PDF не нужно</strong>
+                      Назовите фамилию администратору за 30 мин до начала. Список передаётся в театр за 2 часа.
+                    </div>
+                    <div class="holo-bottom tabular"><span>25 театров СПб</span><span>8 800 511-97-27</span></div>
+                  </div>
                 </div>
-                <div class="holo-bottom tabular"><span>KG · 2026 · 04294</span><span>25 театров · Взнос 300 ₽</span></div>
               </div>
             </div>
             <div class="field" style="margin-top:14px;max-width:440px">
-              <label for="homeHolderInput">Впишите своё имя — билет обновится мгновенно:</label>
+              <label for="homeHolderInput">Впишите имя или кликните по билету, чтобы перевернуть:</label>
               <input type="text" id="homeHolderInput" value="Анна Евгеньевна" maxlength="32" />
             </div>
           </div>
@@ -448,7 +460,8 @@
 
   <div id="shellFooter"></div>
 
-  <script src="shared.js?v=8"></script>
+  <script src="shared.js?v=9"></script>
+  <script src="motion.js?v=1"></script>
   <script>
     (function () {
       KG3.mountShell('home');
@@ -549,8 +562,13 @@
         const retail = v * 2 * 2200;
         const club = v * 2 * 350 + 300;
         document.getElementById('homeVisitsVal').textContent = `${v} раз${v >= 2 && v <= 4 ? 'а' : ''}`;
-        document.getElementById('homeCalcRetail').textContent = KG3.fmt(retail);
-        document.getElementById('homeCalcSave').textContent = KG3.fmt(Math.max(0, retail - club));
+        if (window.KG3Odo) {
+          window.KG3Odo(document.getElementById('homeCalcRetail'), retail, ' ₽', 280);
+          window.KG3Odo(document.getElementById('homeCalcSave'), Math.max(0, retail - club), ' ₽', 280);
+        } else {
+          document.getElementById('homeCalcRetail').textContent = KG3.fmt(retail);
+          document.getElementById('homeCalcSave').textContent = KG3.fmt(Math.max(0, retail - club));
+        }
       });
       function renderDates() {
         const qd = KG3.MONTHS[activeMonth].quickDates;

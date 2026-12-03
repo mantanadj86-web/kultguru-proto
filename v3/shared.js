@@ -225,6 +225,7 @@ window.KG3 = (function () {
             <span class="v3-ribbon-desc">Отдельные страницы + кружащаяся балерина + сертификаты</span>
           </div>
           <div class="v3-ribbon-links">
+            <button type="button" class="v3-ribbon-btn" id="hallThemeBtn">🌙 Свет в зале</button>
             <a href="../index.html" class="v3-ribbon-btn">v1 Оригинал</a>
             <a href="../v2.html" class="v3-ribbon-btn">v2 Одностраничник</a>
             <a href="admin.html" class="v3-ribbon-btn v3-ribbon-btn--admin">Открыть админку →</a>
@@ -481,6 +482,19 @@ window.KG3 = (function () {
             </div>
           </form>
           <div class="admin-list" id="adminShowsList"></div>
+        </div>
+      </div>
+      <div class="modal-backdrop" id="bisModal">
+        <div class="modal-card modal-card--dark" style="width:min(480px,100%);text-align:center">
+          <button type="button" class="modal-close" data-close-modal>×</button>
+          <div style="font-size:34px;margin-bottom:6px">✦</div>
+          <h3 style="font-family:var(--font-serif);font-size:34px;margin:0 0 8px;color:var(--accent-gold-bright)">Браво! Вы вызвали на бис</h3>
+          <p style="font-size:15px;color:var(--ink-on-dark-muted);margin:0 0 18px">Вы нашли скрытую театральную пасхалку КультГуру! Заберите секретный промокод на скидку:</p>
+          <div style="display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,0.07);border:1px solid rgba(229,194,122,0.45);margin-bottom:16px">
+            <strong style="font-family:monospace;font-size:22px;letter-spacing:0.14em;color:#E5C27A">BIS10</strong>
+            <button type="button" class="btn btn-gold btn-sm" onclick="navigator.clipboard?.writeText('BIS10');KG3.showToast('Секретный промокод BIS10 скопирован!')">Скопировать</button>
+          </div>
+          <p style="font-size:12.5px;color:var(--ink-on-dark-muted);margin:0">Подсказка: 5 кликов по логотипу «К» — такую же пасхалку можно подарить зрителям на запуске!</p>
         </div>
       </div>
       <div class="toast" id="toast"></div>

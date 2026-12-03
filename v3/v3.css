@@ -577,6 +577,130 @@ button, input, select, textarea { font-family: inherit; }
   .venue-dd-panel { width: 100%; }
 }
 
+/* ==========================================================================
+   THEATRICAL MOTION PACK (5 EFFECTS: NIGHT HALL, 3D FLIP TICKET, GLASS LENS,
+   ODOMETER + MAGNETIC CTA, "BIS!" EASTER EGG)
+   ========================================================================== */
+
+/* 1. Night Hall Theme («Гаснет свет в зале» + golden cursor spotlight) */
+html[data-theme="hall"] {
+  --bg-canvas: #100D13;
+  --bg-surface: #1A1520;
+  --bg-subtle: #15111A;
+  --ink-primary: #F7F4EE;
+  --ink-secondary: rgba(247, 244, 238, 0.74);
+  --ink-muted: rgba(247, 244, 238, 0.52);
+  --border-hairline: rgba(229, 194, 122, 0.16);
+  --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-elevated: 0 28px 64px rgba(0, 0, 0, 0.65);
+}
+html[data-theme="hall"] .site-header {
+  background: rgba(16, 13, 19, 0.88);
+  border-color: rgba(229, 194, 122, 0.18);
+}
+html[data-theme="hall"] .nav-link.is-active,
+html[data-theme="hall"] .cat-tab.is-active,
+html[data-theme="hall"] .month-btn.is-active {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #141118;
+}
+body { transition: background-color 0.45s ease, color 0.45s ease; }
+
+.hall-cursor-lamp {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 88;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(420px circle at var(--lx, 50%) var(--ly, 50%), rgba(229, 194, 122, 0.13), transparent 62%);
+}
+html[data-theme="hall"] .hall-cursor-lamp { opacity: 1; }
+
+/* 2. 3D Flip Ticket (Front + Back 180deg spring flip) */
+.holo-card { cursor: pointer; }
+.holo-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+.holo-card.is-flipped .holo-flip-inner { transform: rotateY(180deg); }
+.holo-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.holo-face--back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #211924 0%, #141018 100%);
+  padding: 22px 24px;
+  border-radius: 21px;
+  margin: -24px -26px;
+}
+.holo-flip-hint {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-gold-bright);
+  opacity: 0.9;
+}
+
+/* 3. Optical Glass Lens (hover magnifier on stage/ballet photography) */
+.glass-lens {
+  position: fixed;
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 150;
+  border: 2px solid rgba(229, 194, 122, 0.85);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), inset 0 0 22px rgba(255, 255, 255, 0.22);
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.75);
+  transition: opacity 0.2s ease, transform 0.24s var(--ease-out);
+  will-change: left, top, background-position;
+}
+.glass-lens.is-active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.glass-lens::after {
+  content: '2.1×';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgba(14, 11, 18, 0.78);
+  color: #E5C27A;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* 4. Magnetic Button smooth release */
+.btn-magnetic { will-change: transform; }
+
+/* 5. Easter Egg "Bravo / Bis!" Gold Confetti Canvas */
+.bis-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .glass-lens, .hall-cursor-lamp { display: none !important; }
+}
+
 /* ---------- Channels & Footer ---------- */
 .channels-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .channel-card { background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s, transform 0.2s; }
