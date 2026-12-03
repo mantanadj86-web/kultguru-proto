@@ -824,12 +824,13 @@ window.KG3 = (function () {
       `;
     }
     const isClub = ev.cat === 'club';
+    const discPct = isClub && ev.retailPrice > ev.clubPrice ? Math.round((1 - ev.clubPrice / ev.retailPrice) * 100) : 0;
     return `
       <article class="event-card ${ev.cat === 'vip' ? 'event-card--vip' : ''}">
         <a href="event.html?id=${ev.id}" class="event-media">
           <img src="${ev.img}" alt="${ev.title}" loading="lazy" />
           <div class="event-badges">
-            <span class="badge ${ev.badgeClass}">${ev.badge}</span>
+            <span class="badge ${ev.badgeClass}">${ev.badge}${discPct ? ' · −' + discPct + '%' : ''}</span>
             <span class="badge badge-seats tabular">Осталось ${ev.seats} мест</span>
           </div>
         </a>

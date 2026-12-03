@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="v3.css?v=4" />
+  <link rel="stylesheet" href="v3.css?v=5" />
 </head>
 <body>
 
@@ -41,46 +41,84 @@
       </div>
     </section>
 
-    <!-- Наша первая страница (утверждённый Hero #1) -->
+    <!-- Наша первая страница (полноценный масштабный Hero #1 + 4 подборки Горбилета внутри первого экрана) -->
     <section class="hero" id="heroSection">
       <div class="hero-bg"></div>
       <div class="hero-spotlight"></div>
-      <div class="container hero-grid">
-        <div>
-          <h1 class="hero-title">Петербургский театр — <em>от клубных списков до царских лож</em></h1>
-          <p class="hero-lead">Льготные билеты в 25 театров СПб по разовому взносу 300 ₽, VIP-партер Мариинского, закрытые экскурсии, онлайн-лекторий в записи и подарочные сертификаты.</p>
-          <div class="hero-cta-row">
-            <a href="#afisha" class="btn btn-primary">Выбрать билеты</a>
-            <button type="button" class="btn btn-gold" data-open-modal="clubModal">Вступить в клуб · 300 ₽</button>
+      <div class="container hero-stack">
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">Петербургский театр — <em>от клубных списков до царских лож</em></h1>
+            <p class="hero-lead">Льготные билеты в 25 театров СПб по разовому взносу 300 ₽, VIP-партер Мариинского, закрытые экскурсии, онлайн-лекторий в записи и подарочные сертификаты.</p>
+            <div class="hero-cta-row">
+              <a href="#afisha" class="btn btn-primary">Выбрать билеты</a>
+              <button type="button" class="btn btn-gold" data-open-modal="clubModal">Вступить в клуб · 300 ₽</button>
+            </div>
+            <div class="hero-trust tabular">
+              <div><div class="hero-trust-val">25</div><div class="hero-trust-lbl">театров СПб в клубе</div></div>
+              <div><div class="hero-trust-val">2 313</div><div class="hero-trust-lbl">участников клуба</div></div>
+              <div><div class="hero-trust-val">0 ₽</div><div class="hero-trust-lbl">скрытых комиссий</div></div>
+            </div>
           </div>
-          <div class="hero-trust tabular">
-            <div><div class="hero-trust-val">25</div><div class="hero-trust-lbl">театров СПб в клубе</div></div>
-            <div><div class="hero-trust-val">2 313</div><div class="hero-trust-lbl">участников клуба</div></div>
-            <div><div class="hero-trust-val">0 ₽</div><div class="hero-trust-lbl">скрытых комиссий</div></div>
-          </div>
+
+          <aside class="premiere-card" aria-label="Премьера недели">
+            <div class="premiere-media">
+              <img class="prem-slide is-active" src="../assets/ballet-vip.jpg" alt="Щелкунчик" />
+              <img class="prem-slide" src="../assets/excursion-mansion.jpg" alt="Особняк Кельха" />
+              <img class="prem-slide" src="../assets/drama-stage.jpg" alt="Ревизор" />
+              <span class="premiere-badge" id="premBadge">VIP · Мариинский театр</span>
+              <div class="premiere-nav">
+                <button type="button" class="premiere-arrow" id="premPrev" aria-label="Предыдущая">←</button>
+                <button type="button" class="premiere-arrow" id="premNext" aria-label="Следующая">→</button>
+              </div>
+            </div>
+            <div class="premiere-body">
+              <div class="premiere-meta" id="premMeta">14 декабря · 19:00 · Пролог + балет</div>
+              <h2 class="premiere-title" id="premTitle">Щелкунчик · Царская ложа</h2>
+              <p class="premiere-desc" id="premDesc">Театральный пролог с балетоведом перед спектаклем и лучшие места в партере и ложах бельэтажа.</p>
+              <div class="premiere-footer">
+                <div class="premiere-price tabular" id="premPrice">54 000 ₽ <small>Пролог + лучшие места партера</small></div>
+                <a href="event.html?id=ev-vip-1" class="btn btn-gold btn-sm" id="premLink">Подробнее</a>
+              </div>
+            </div>
+          </aside>
         </div>
 
-        <aside class="premiere-card" aria-label="Премьера недели">
-          <div class="premiere-media">
-            <img class="prem-slide is-active" src="../assets/ballet-vip.jpg" alt="Щелкунчик" />
-            <img class="prem-slide" src="../assets/excursion-mansion.jpg" alt="Особняк Кельха" />
-            <img class="prem-slide" src="../assets/drama-stage.jpg" alt="Ревизор" />
-            <span class="premiere-badge" id="premBadge">VIP · Мариинский театр</span>
-            <div class="premiere-nav">
-              <button type="button" class="premiere-arrow" id="premPrev" aria-label="Предыдущая">←</button>
-              <button type="button" class="premiere-arrow" id="premNext" aria-label="Следующая">→</button>
+        <!-- 4 живые подборки прямо в первом экране (как у Горбилета — 0 пустоты!) -->
+        <div class="hero-collections">
+          <button type="button" class="hc-tile" id="hcWeekend">
+            <img class="hc-thumb" src="../assets/theater-comedy.jpg" alt="" />
+            <div>
+              <div class="hc-tag">Сб · Вс</div>
+              <div class="hc-title">На выходные</div>
+              <div class="hc-sub">Ближайшие вечера</div>
             </div>
-          </div>
-          <div class="premiere-body">
-            <div class="premiere-meta" id="premMeta">14 декабря · 19:00 · Пролог + балет</div>
-            <h2 class="premiere-title" id="premTitle">Щелкунчик · Царская ложа</h2>
-            <p class="premiere-desc" id="premDesc">Театральный пролог с балетоведом перед спектаклем и лучшие места в партере и ложах бельэтажа.</p>
-            <div class="premiere-footer">
-              <div class="premiere-price tabular" id="premPrice">54 000 ₽ <small>Пролог + лучшие места партера</small></div>
-              <a href="event.html?id=ev-vip-1" class="btn btn-gold btn-sm" id="premLink">Подробнее</a>
+          </button>
+          <a href="spiski.html" class="hc-tile">
+            <img class="hc-thumb" src="../assets/drama-stage.jpg" alt="" />
+            <div>
+              <div class="hc-tag">Скидки до 90%</div>
+              <div class="hc-title">Билеты до 500 ₽</div>
+              <div class="hc-sub">25 театров СПб</div>
             </div>
-          </div>
-        </aside>
+          </a>
+          <a href="vip.html" class="hc-tile">
+            <img class="hc-thumb" src="../assets/ballet-vip.jpg" alt="" />
+            <div>
+              <div class="hc-tag">Мариинский · Прологи</div>
+              <div class="hc-title">VIP-балет и ложи</div>
+              <div class="hc-sub">Партер и абонементы</div>
+            </div>
+          </a>
+          <a href="certificates.html" class="hc-tile">
+            <img class="hc-thumb" src="../assets/excursion-mansion.jpg" alt="" />
+            <div>
+              <div class="hc-tag">В подарок</div>
+              <div class="hc-title">Сертификаты</div>
+              <div class="hc-sub">От 3 000 ₽ · 3 открытки</div>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -119,7 +157,7 @@
         <div class="filter-bar">
           <div class="cat-tabs">
             <button type="button" class="cat-tab is-active" data-cat="all">Все ближайшие</button>
-            <button type="button" class="cat-tab" data-cat="club">По спискам</button>
+            <button type="button" class="cat-tab" data-cat="club">До 500 ₽ (По спискам)</button>
             <button type="button" class="cat-tab" data-cat="vip">VIP театр</button>
             <button type="button" class="cat-tab" data-cat="excursion">Экскурсии</button>
           </div>
@@ -191,7 +229,7 @@
 
   <div id="shellFooter"></div>
 
-  <script src="shared.js?v=6"></script>
+  <script src="shared.js?v=7"></script>
   <script>
     (function () {
       KG3.mountShell('home');
@@ -300,6 +338,11 @@
         document.querySelectorAll('.cat-tab').forEach((x) => x.classList.toggle('is-active', x.dataset.cat === 'all'));
         renderDates(); renderGrid();
       };
+      document.getElementById('hcWeekend')?.addEventListener('click', () => {
+        activeMonth = 'dec'; activeDate = 'dec-12'; activeCat = 'all';
+        renderDates(); renderGrid();
+        document.getElementById('afisha').scrollIntoView({ behavior: 'smooth' });
+      });
       window.addEventListener('kg3:state', renderGrid);
       renderDates(); renderGrid();
     })();
