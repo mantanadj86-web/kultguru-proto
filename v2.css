@@ -667,11 +667,11 @@ button, input, select, textarea { font-family: inherit; }
 .footer-legal { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-dark); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 12px; }
 
 /* ---------- Desktop Floating Assistant (@culturgurubot + MAX) ---------- */
-.assistant-widget { position: fixed; right: 20px; bottom: 22px; z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.assistant-widget { position: fixed; right: 20px; bottom: 22px; z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
 .assistant-bubble {
   width: 310px; background: var(--bg-surface); border: 1px solid var(--border-hairline);
   border-radius: 20px; padding: 16px 18px; box-shadow: 0 20px 50px rgba(20, 18, 22, 0.24);
-  transform-origin: bottom right; transition: opacity 0.26s, transform 0.26s var(--ease-out);
+  transform-origin: bottom right; transition: opacity 0.26s, transform 0.26s var(--ease-out); pointer-events: auto;
 }
 .assistant-bubble.is-hidden { opacity: 0; pointer-events: none; transform: scale(0.92) translateY(12px); }
 .assistant-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -683,7 +683,7 @@ button, input, select, textarea { font-family: inherit; }
   display: inline-flex; align-items: center; gap: 9px;
   padding: 12px 18px; border-radius: var(--radius-pill);
   background: var(--bg-dark); color: #fff; border: 1px solid rgba(229, 194, 122, 0.5);
-  box-shadow: 0 14px 34px rgba(20,18,22,0.34); font-size: 13.5px; font-weight: 600; cursor: pointer;
+  box-shadow: 0 14px 34px rgba(20,18,22,0.34); font-size: 13.5px; font-weight: 600; cursor: pointer; pointer-events: auto;
 }
 .assistant-dot { width: 9px; height: 9px; border-radius: 50%; background: #27C983; box-shadow: 0 0 0 4px rgba(39, 201, 131, 0.25); }
 
