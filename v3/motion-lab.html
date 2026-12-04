@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лаборатория моушен-идей — КультГуру</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5; --surface: #FFFFFF; --subtle: #F1EDE5; --dark: #141118;
+      --ink: #18161A; --muted: #5C5764; --crimson: #9E1B32; --gold: #C59B4E; --gold-b: #E5C27A;
+      --emerald: #1F7A5A; --border: rgba(24,22,26,0.1);
+      --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Inter', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); font-size: 16px; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .container { width: min(1220px, 100% - 36px); margin-inline: auto; }
+    .topbar { background: var(--dark); color: #F7F4EE; padding: 14px 0; position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(229,194,122,0.22); }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid transparent; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: transform 0.2s, background 0.2s; text-decoration: none; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #DFBA70, #B48636); color: #16120E; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--ink); }
+    .btn-outline-light { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.24); color: #fff; }
+
+    .hero-lab { padding: 48px 0 28px; }
+    .hero-lab h1 { font-family: var(--serif); font-size: clamp(36px, 4.5vw, 56px); margin: 0 0 10px; line-height: 1.05; }
+    .hero-lab p { font-size: 17px; color: var(--muted); max-width: 720px; margin: 0; }
+
+    .lab-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 26px;
+      padding: 30px; margin-bottom: 28px; box-shadow: 0 14px 36px rgba(24,22,26,0.05);
+    }
+    .lab-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .lab-source { display: inline-block; padding: 4px 11px; border-radius: 99px; background: var(--subtle); font-size: 12px; font-weight: 700; color: var(--crimson); margin-bottom: 6px; }
+    .lab-title { font-family: var(--serif); font-size: 32px; font-weight: 700; margin: 0 0 6px; line-height: 1.08; }
+    .lab-sub { font-size: 15px; color: var(--muted); margin: 0; max-width: 660px; }
+    .pick-btn { padding: 9px 16px; border-radius: 99px; border: 1.5px solid var(--border); background: var(--bg); font-weight: 600; font-size: 13.5px; cursor: pointer; }
+    .pick-btn.is-picked { background: rgba(31,122,90,0.12); border-color: var(--emerald); color: var(--emerald); }
+
+    .stage {
+      background: var(--subtle); border: 1px solid var(--border); border-radius: 20px;
+      padding: 36px 24px; display: grid; place-items: center; min-height: 340px; position: relative; overflow: hidden;
+    }
+    .stage--dark { background: radial-gradient(circle at 50% 25%, #241C2A, #120E16); border-color: rgba(229,194,122,0.22); color: #fff; }
+
+    /* ===== DEMO 1: PAPER ENVELOPE CERTIFICATE (paperanimation.ai) ===== */
+    .env-scene { perspective: 1100px; cursor: pointer; user-select: none; padding-top: 70px; }
+    .envelope { position: relative; width: min(360px, 84vw); height: 220px; background: #EFE6D5; border-radius: 0 0 16px 16px; box-shadow: 0 24px 50px rgba(0,0,0,0.28); }
+    .env-back { position: absolute; inset: 0; background: #E4D7BE; border-radius: 0 0 16px 16px; }
+    .env-letter {
+      position: absolute; left: 16px; right: 16px; bottom: 14px; height: 196px;
+      background: linear-gradient(135deg, #211824, #141018); color: #F7F4EE;
+      border-radius: 14px; border: 1.5px solid var(--gold); padding: 18px 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform: translateY(0); transition: transform 0.75s cubic-bezier(0.22, 1.24, 0.36, 1), box-shadow 0.5s;
+      z-index: 2;
+    }
+    .env-scene.is-open .env-letter { transform: translateY(-112px); box-shadow: 0 22px 44px rgba(0,0,0,0.45); }
+    .env-front {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background: linear-gradient(155deg, transparent 49.5%, #F6EFE2 50%), linear-gradient(205deg, transparent 49.5%, #EFE6D5 50%);
+      border-radius: 0 0 16px 16px; border: 1px solid rgba(130,104,68,0.22);
+    }
+    .env-flap {
+      position: absolute; top: 0; left: 0; right: 0; height: 122px; z-index: 4;
+      background: #F4ECDD; clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s 0.25s;
+      border-top: 1px solid rgba(130,104,68,0.25);
+    }
+    .env-scene.is-open .env-flap { transform: rotateX(175deg); z-index: 1; }
+    .wax-seal {
+      position: absolute; top: 96px; left: 50%; transform: translateX(-50%); z-index: 5;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #C22843, #7D1023);
+      color: var(--gold-b); font-family: var(--serif); font-size: 24px; font-weight: 700;
+      display: grid; place-items: center; border: 2px solid rgba(229,194,122,0.55);
+      box-shadow: 0 8px 18px rgba(78,10,23,0.45); transition: transform 0.35s, opacity 0.35s;
+    }
+    .env-scene.is-open .wax-seal { transform: translateX(-50%) scale(0.4); opacity: 0; }
+
+    /* ===== DEMO 2: THEATER PROGRAM BOOKLET PAGE FLIP ===== */
+    .booklet { position: relative; width: min(560px, 90vw); height: 270px; perspective: 1400px; display: flex; cursor: pointer; user-select: none; }
+    .book-left, .book-right-under {
+      width: 50%; height: 100%; background: #FCF9F2; border: 1px solid rgba(24,22,26,0.14);
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .book-left { border-radius: 14px 0 0 14px; background: linear-gradient(90deg, #F8F3E8, #EDE4D3); }
+    .book-right-under { border-radius: 0 14px 14px 0; }
+    .book-leaf {
+      position: absolute; right: 0; top: 0; width: 50%; height: 100%;
+      transform-origin: left center; transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .booklet.is-turned .book-leaf { transform: rotateY(-180deg); }
+    .leaf-face {
+      position: absolute; inset: 0; backface-visibility: hidden; padding: 22px;
+      border-radius: 0 14px 14px 0; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .leaf-front { background: linear-gradient(135deg, #8F152B, #4E0A17); color: #F7F4EE; border: 1px solid rgba(229,194,122,0.4); }
+    .leaf-back { background: #FCF9F2; color: var(--ink); transform: rotateY(180deg); border-radius: 14px 0 0 14px; border: 1px solid rgba(24,22,26,0.14); }
+
+    /* ===== DEMO 3: 60FPS MOBILE SPRING PILLS + BOTTOM SHEET (60fps.design) ===== */
+    .phone-frame {
+      width: 320px; height: 430px; border-radius: 36px; background: #FAF8F5;
+      border: 8px solid #18161A; box-shadow: 0 28px 60px rgba(0,0,0,0.3);
+      position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 18px 16px;
+    }
+    .spring-tabs {
+      position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+      background: #EAE5DC; padding: 4px; border-radius: 99px; margin-bottom: 16px;
+    }
+    .spring-pill {
+      position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(33.33% - 2.6px);
+      background: #18161A; border-radius: 99px;
+      transition: transform 0.48s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .spring-tab-btn { position: relative; z-index: 2; border: none; background: none; padding: 8px 4px; font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--muted); transition: color 0.25s; }
+    .spring-tab-btn.is-active { color: #fff; }
+    .sheet-backdrop { position: absolute; inset: 0; background: rgba(16,13,19,0.5); opacity: 0; pointer-events: none; transition: opacity 0.28s; z-index: 10; }
+    .phone-frame.sheet-open .sheet-backdrop { opacity: 1; pointer-events: auto; }
+    .bottom-sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 11;
+      background: #fff; border-radius: 24px 24px 0 0; padding: 16px 18px 20px;
+      transform: translateY(105%); transition: transform 0.45s cubic-bezier(0.22, 1.15, 0.36, 1);
+      box-shadow: 0 -16px 40px rgba(0,0,0,0.2);
+    }
+    .phone-frame.sheet-open .bottom-sheet { transform: translateY(0); }
+    .sheet-handle { width: 38px; height: 4px; border-radius: 99px; background: #D8D2C8; margin: 0 auto 12px; }
+
+    /* ===== DEMO 4: TEAR-OFF PAPER TICKET AFTER PAYMENT ===== */
+    .tear-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .tear-ticket { display: flex; width: min(500px, 88vw); filter: drop-shadow(0 18px 34px rgba(0,0,0,0.18)); }
+    .tear-main {
+      flex: 1; background: #FFFDF8; border-radius: 16px 0 0 16px; padding: 20px 22px;
+      border: 1px solid rgba(24,22,26,0.12); border-right: 2px dashed rgba(158,27,50,0.35);
+    }
+    .tear-stub {
+      width: 128px; background: linear-gradient(135deg, var(--crimson), #680E1F); color: #fff;
+      border-radius: 0 16px 16px 0; padding: 18px 14px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+      transform-origin: top left; transition: transform 0.65s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.5s;
+    }
+    .tear-ticket.is-torn .tear-stub { transform: translate(22px, 16px) rotate(13deg); opacity: 0.92; }
+
+    /* ===== DEMO 5: EDITORIAL GIANT-WATERMARK FOOTER (footer.design) ===== */
+    .ed-footer {
+      width: 100%; background: #120F16; color: rgba(247,244,238,0.75); border-radius: 20px;
+      padding: 36px 32px 16px; position: relative; overflow: hidden;
+    }
+    .ed-footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; position: relative; z-index: 2; font-size: 13.5px; }
+    .ed-footer h4 { color: #fff; margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .ed-watermark {
+      font-family: var(--serif); font-size: clamp(54px, 12vw, 152px); font-weight: 700; line-height: 0.85;
+      color: rgba(229, 194, 122, 0.08); text-align: center; letter-spacing: 0.06em;
+      margin-top: 26px; user-select: none; pointer-events: none;
+    }
+    @media (max-width: 760px) { .ed-footer-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <strong style="font-family:var(--serif);font-size:24px;color:var(--gold-b)">КультГуру · Лаборатория моушен-идей</strong>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <span id="pickSummary" style="font-size:13.5px;color:rgba(247,244,238,0.8)">Выбрано: 0 из 5</span>
+        <a href="index.html" class="btn btn-outline-light" style="padding:7px 14px;font-size:13px">← Назад в v3</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-lab">
+      <h1>5 живых идей из подборки — покликай каждую</h1>
+      <p>Собрал реально применимые для театра и балета приёмы из <strong>paperanimation.ai</strong>, <strong>60fps.design</strong>, <strong>beui.dev</strong> и <strong>footer.design</strong>. Отмечай зелёной кнопкой те, которые захочешь перенести в боевой сайт.</p>
+    </section>
+
+    <!-- 1. PAPER ENVELOPE -->
+    <article class="lab-card">
+      <div class="lab-head">
+        <div>
+          <span class="lab-source">Идея №1 · paperanimation.ai (Бумажная графика)</span>
+          <h2 class="lab-title">Раскрывающийся конверт с Подарочным сертификатом</h2>
+          <p class="lab-sub">Кликни по красной сургучной печати «К» — клапан откинется в 3D, и из конверта выедет золотой сертификат. Идеально для страницы сертификатов и подарков к праздникам.</p>
+        </div>
+        <button type="button" class="pick-btn" data-pick="1">Выбрать в проект</button>
+      </div>
+      <div class="stage stage--dark">
+        <div class="env-scene" id="envScene">
+          <div class="envelope">
+            <div class="env-back"></div>
+            <div class="env-letter">
+              <div style="display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:var(--gold-b)"><span>ПОДАРОЧНЫЙ СЕРТИФИКАТ</span><span>№ KG-7801</span></div>
+              <div style="font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.05">Вечер в Мариинском</div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end">
+                <span style="font-size:12px;opacity:.75">Любимой маме · Елене</span>
+                <strong style="font-size:22px;color:var(--gold-b)">10 000 ₽</strong>
+              </div>
+            </div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="wax-seal">К</div>
+          </div>
+          <div style="text-align:center;margin-top:18px;font-size:13px;color:rgba(247,244,238,0.72)">Кликните по конверту, чтобы открыть / закрыть</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. BOOKLET PAGE FLIP -->
+    <article class="lab-card">
+      <div class="lab-head">
+        <div>
+          <span class="lab-source">Идея №2 · paperanimation.ai + Kokonut Page Flip</span>
+          <h2 class="lab-title">Перелистывание театральной программки в 3D</h2>
+          <p class="lab-sub">Кликни по программке — бархатная обложка перелистнётся как настоящий бумажный буклет с программой вечера и адресом театра. Круто для страницы спектакля или VIP-прологов.</p>
+        </div>
+        <button type="button" class="pick-btn" data-pick="2">Выбрать в проект</button>
+      </div>
+      <div class="stage">
+        <div class="booklet" id="booklet">
+          <div class="book-left">
+            <div style="font-size:11px;letter-spacing:.14em;color:var(--crimson);font-weight:700">КУЛЬТГУРУ · СПб</div>
+            <div style="font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.1">Откройте программку вечера →</div>
+            <div style="font-size:12.5px;color:var(--muted)">Кликните в любом месте буклета</div>
+          </div>
+          <div class="book-right-under">
+            <div style="font-size:11px;letter-spacing:.14em;color:var(--crimson);font-weight:700">ДЕЙСТВИЕ II · ПРОХОД</div>
+            <div style="font-size:14px;color:var(--muted)"><strong>Театральная пл., 1</strong><br/>Пролог за 45 мин до начала.<br/>Партер 1–4 ряд · 2 гостя.</div>
+            <div style="font-size:13px;font-weight:700;color:var(--emerald)">✓ Список передан в театр</div>
+          </div>
+          <div class="book-leaf">
+            <div class="leaf-face leaf-front">
+              <div style="font-size:11px;letter-spacing:.16em;color:var(--gold-b)">МАРИИНСКИЙ ТЕАТР</div>
+              <div style="font-family:var(--serif);font-size:32px;font-weight:700;line-height:1">Щелкунчик</div>
+              <div style="font-size:12.5px;opacity:.85">14 декабря · 19:00 · Нажмите →</div>
+            </div>
+            <div class="leaf-face leaf-back">
+              <div style="font-size:11px;letter-spacing:.14em;color:var(--crimson);font-weight:700">ДЕЙСТВИЕ I · ПРОЛОГ</div>
+              <div style="font-size:14px;color:var(--muted)">Вводная беседа с артистом балета о партитуре П. И. Чайковского и скрытых символах постановки.</div>
+              <div style="font-size:12px;color:var(--muted)">← Нажмите, чтобы закрыть</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. 60FPS MOBILE SPRING PILLS + BOTTOM SHEET -->
+    <article class="lab-card">
+      <div class="lab-head">
+        <div>
+          <span class="lab-source">Идея №3 · 60fps.design + beui.dev (Мобильный UX)</span>
+          <h2 class="lab-title">Пружинные мобильные вкладки и 60fps шторка заказа</h2>
+          <p class="lab-sub">Покликай вкладки внутри телефона и нажми «Оформить 2 билета» — шторка выезжает снизу на пружине как в нативном iOS-приложении (70% аудитории заходит с телефона из Telegram/MAX).</p>
+        </div>
+        <button type="button" class="pick-btn" data-pick="3">Выбрать в проект</button>
+      </div>
+      <div class="stage">
+        <div class="phone-frame" id="demoPhone">
+          <div style="font-family:var(--serif);font-size:22px;font-weight:700;margin-bottom:10px">Афиша · СПб</div>
+          <div class="spring-tabs" id="springTabs">
+            <div class="spring-pill" id="springPill"></div>
+            <button type="button" class="spring-tab-btn is-active" data-si="0">Списки</button>
+            <button type="button" class="spring-tab-btn" data-si="1">VIP</button>
+            <button type="button" class="spring-tab-btn" data-si="2">Экскурсии</button>
+          </div>
+          <div id="phoneBody" style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="font-size:11.5px;color:var(--crimson);font-weight:700">12 ДЕК · ТЮЗ ИМ. БРЯНЦЕВА</div>
+              <div style="font-family:var(--serif);font-size:24px;font-weight:700;margin:4px 0">Ревизор</div>
+              <div style="font-size:13px;color:var(--muted)">Осталось 7 мест · По спискам без печати PDF</div>
+            </div>
+            <div>
+              <div style="font-size:20px;font-weight:700;margin-bottom:10px">350 ₽ <span style="font-size:13px;color:#888;text-decoration:line-through">2 400 ₽</span></div>
+              <button type="button" class="btn btn-primary" style="width:100%;padding:11px" id="openSheetBtn">Оформить 2 билета</button>
+            </div>
+          </div>
+          <div class="sheet-backdrop" id="sheetBg"></div>
+          <div class="bottom-sheet">
+            <div class="sheet-handle"></div>
+            <strong style="font-size:17px;display:block;margin-bottom:4px">Быстрое оформление</strong>
+            <div style="font-size:13px;color:var(--muted);margin-bottom:14px">Ревизор · 2 билета · Итого <strong>700 ₽</strong> (СБП / Карта)</div>
+            <button type="button" class="btn btn-primary" style="width:100%" id="closeSheetBtn">Оплатить 700 ₽ (демо)</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. TEAR-OFF TICKET -->
+    <article class="lab-card">
+      <div class="lab-head">
+        <div>
+          <span class="lab-source">Идея №4 · paperanimation.ai + beui.dev</span>
+          <h2 class="lab-title">Отрывной театральный корешок после оплаты</h2>
+          <p class="lab-sub">Эмоциональный момент сразу после оплаты на сайте: нажми «Подтвердить оплату» — корешок эффектно отрывается по линии перфорации, фиксируя ваше место в списке театра.</p>
+        </div>
+        <button type="button" class="pick-btn" data-pick="4">Выбрать в проект</button>
+      </div>
+      <div class="stage">
+        <div class="tear-wrap">
+          <div class="tear-ticket" id="tearTicket">
+            <div class="tear-main">
+              <div style="font-size:11.5px;color:var(--crimson);font-weight:700;letter-spacing:.08em">МЕСТО В СПИСКЕ ПОДТВЕРЖДЕНО</div>
+              <div style="font-family:var(--serif);font-size:28px;font-weight:700;margin:4px 0">Женитьба · Театр на Литейном</div>
+              <div style="font-size:13.5px;color:var(--muted)">13 декабря · 18:00 · Литейный пр., 51<br/>Назовите фамилию администратору за 30 мин до начала.</div>
+            </div>
+            <div class="tear-stub">
+              <span style="font-size:11px;letter-spacing:.12em;color:var(--gold-b)">КОНТРОЛЬ</span>
+              <strong style="font-family:var(--serif);font-size:26px">2 бил.</strong>
+              <span style="font-size:12px;opacity:.85">600 ₽</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="tearBtn">Оторвать корешок (эффект после оплаты)</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. EDITORIAL WATERMARK FOOTER -->
+    <article class="lab-card">
+      <div class="lab-head">
+        <div>
+          <span class="lab-source">Идея №5 · footer.design (Премиальный редакционный подвал)</span>
+          <h2 class="lab-title">Воздушный подвал с гигантской вотермаркой «КУЛЬТГУРУ»</h2>
+          <p class="lab-sub">Чистая 4-колоночная сетка для всех реквизитов, 2 каналов MAX, бота, VK, Оферты и РКН + монументальная полупрозрачная надпись на всю ширину внизу (любимый приём мировых музеев и театров).</p>
+        </div>
+        <button type="button" class="pick-btn" data-pick="5">Выбрать в проект</button>
+      </div>
+      <div class="stage" style="padding:16px">
+        <div class="ed-footer">
+          <div class="ed-footer-grid">
+            <div>
+              <h4>КультГуру · СПб</h4>
+              <div>ИП Шалякина Анна Евгеньевна · ИНН 782000473804 · При поддержке Фонда «Сфера будущего».</div>
+            </div>
+            <div>
+              <h4>Направления</h4>
+              <div>По спискам (300 ₽)<br/>VIP театр и Прологи<br/>Экскурсии · Лекторий<br/>Сертификаты</div>
+            </div>
+            <div>
+              <h4>Мессенджеры</h4>
+              <div>MAX: channel_cultguru<br/>MAX: immersivewalks<br/>Бот: @culturgurubot<br/>VK: vk.ru/cultureguru</div>
+            </div>
+            <div>
+              <h4>Поддержка</h4>
+              <div><strong style="color:var(--gold-b)">8 800 511-97-27</strong><br/>cultguru@mail.ru<br/>Публичная оферта<br/>Реестр РКН ↗</div>
+            </div>
+          </div>
+          <div class="ed-watermark">КУЛЬТГУРУ</div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    // 1. Envelope
+    document.getElementById('envScene').onclick = function () { this.classList.toggle('is-open'); };
+    // 2. Booklet
+    document.getElementById('booklet').onclick = function () { this.classList.toggle('is-turned'); };
+    // 3. Mobile 60fps spring tabs + sheet
+    const phone = document.getElementById('demoPhone');
+    const pill = document.getElementById('springPill');
+    const SAMPLES = [
+      { meta: '12 ДЕК · ТЮЗ ИМ. БРЯНЦЕВА', title: 'Ревизор', sub: 'Осталось 7 мест · По спискам без PDF', price: '350 ₽', old: '2 400 ₽' },
+      { meta: '14 ДЕК · МАРИИНСКИЙ ТЕАТР', title: 'Щелкунчик VIP', sub: 'Пролог + 1–4 ряд партера', price: '54 000 ₽', old: '' },
+      { meta: '15 ДЕК · ОСОБНЯК КЕЛЬХА', title: 'Готический зал', sub: 'Закрытая группа до 14 человек', price: '2 800 ₽', old: '' }
+    ];
+    document.querySelectorAll('.spring-tab-btn').forEach((b) => b.onclick = () => {
+      document.querySelectorAll('.spring-tab-btn').forEach((x) => x.classList.remove('is-active'));
+      b.classList.add('is-active');
+      const idx = Number(b.dataset.si);
+      pill.style.transform = `translateX(${idx * 100}%)`;
+      const s = SAMPLES[idx];
+      document.getElementById('phoneBody').innerHTML = `
+        <div><div style="font-size:11.5px;color:var(--crimson);font-weight:700">${s.meta}</div>
+        <div style="font-family:var(--serif);font-size:24px;font-weight:700;margin:4px 0">${s.title}</div>
+        <div style="font-size:13px;color:var(--muted)">${s.sub}</div></div>
+        <div><div style="font-size:20px;font-weight:700;margin-bottom:10px">${s.price} ${s.old ? `<span style="font-size:13px;color:#888;text-decoration:line-through">${s.old}</span>` : ''}</div>
+        <button type="button" class="btn btn-primary" style="width:100%;padding:11px" onclick="document.getElementById('demoPhone').classList.add('sheet-open')">Оформить</button></div>`;
+    });
+    document.getElementById('openSheetBtn').onclick = () => phone.classList.add('sheet-open');
+    document.getElementById('sheetBg').onclick = () => phone.classList.remove('sheet-open');
+    document.getElementById('closeSheetBtn').onclick = () => phone.classList.remove('sheet-open');
+    // 4. Tear ticket
+    document.getElementById('tearBtn').onclick = () => document.getElementById('tearTicket').classList.toggle('is-torn');
+    // Pick counter
+    document.querySelectorAll('.pick-btn').forEach((b) => b.onclick = () => {
+      b.classList.toggle('is-picked');
+      b.textContent = b.classList.contains('is-picked') ? '✓ Берём в проект' : 'Выбрать в проект';
+      const cnt = document.querySelectorAll('.pick-btn.is-picked').length;
+      document.getElementById('pickSummary').textContent = `Выбрано: ${cnt} из 5`;
+    });
+  </script>
+</body>
+</html>
